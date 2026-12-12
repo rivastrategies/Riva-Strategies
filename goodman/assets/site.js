@@ -4,25 +4,76 @@ if(toggle&&nav){
  toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open);});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){toggle.setAttribute('aria-expanded','false');nav.classList.remove('open');toggle.focus();}});
 }
+
+// Leave both constants empty until a verified delivery URL is configured for this preview.
+// Parts Inquiry Only posts to PARTS_FORM_ENDPOINT. Every other inquiry posts to SUPPORT_FORM_ENDPOINT.
+const SUPPORT_FORM_ENDPOINT="";
+const PARTS_FORM_ENDPOINT="";
+
 const form=document.querySelector('#service-form');
 if(form){
  const selected=new URLSearchParams(location.search).get('service');
  if(selected&&[...form.elements.service.options].some(o=>o.value===selected))form.elements.service.value=selected;
- let message='';
- form.addEventListener('submit',e=>{
+ const status=document.querySelector('#form-status');
+ const pendingText=document.querySelector('#form-pending-message').textContent.trim();
+ const button=form.querySelector('button[type="submit"]');
+ const buttonLabel=button.innerHTML;
+ form.addEventListener('submit',async e=>{
   e.preventDefault();
   if(!form.reportValidity())return;
-  const d=Object.fromEntries(new FormData(form));
-  const service=form.elements.service.selectedOptions[0].textContent;
-  message=`Goodman Environmental,\n\nPlease review the following service inquiry:\n\nService: ${service}\nFacility: ${d.location.trim()}\nCompany: ${d.company.trim()||'Not provided'}\n\nEquipment And Project Details:\n${d.details.trim()}\n\nName: ${d.name.trim()}\nEmail: ${d.email.trim()}\nPhone: ${d.phone.trim()||'Not provided'}\n`;
-  document.querySelector('#email-content').textContent=message;
-  document.querySelector('#open-email').href='mailto:rick@goodmanenvironmental.com?subject='+encodeURIComponent('Service Inquiry — '+service)+'&body='+encodeURIComponent(message);
-  const preview=document.querySelector('#email-preview');preview.hidden=false;preview.focus();preview.scrollIntoView({behavior:'smooth',block:'center'});
-  document.querySelector('#copy-status').textContent='';
- });
- document.querySelector('#copy-request').addEventListener('click',async()=>{
-  const status=document.querySelector('#copy-status');
-  try{await navigator.clipboard.writeText(message);status.textContent='Copied. Paste the request into an email to Goodman Environmental.';}
-  catch{status.textContent='Select and copy the request above, then paste it into an email to Goodman Environmental.';}
+  status.hidden=false;
+  status.className='form-status';
+  status.textContent='';
+  const data=Object.fromEntries(new FormData(form));
+  const inquiry=form.elements.service.value;
+  const inquiryLabel=form.elements.service.selectedOptions[0].textContent.trim();
+  const parts=inquiry==='parts-inquiry';
+  const endpoint=(parts?PARTS_FORM_ENDPOINT:SUPPORT_FORM_ENDPOINT).trim();
+  if(!endpoint){
+   status.classList.add('error');
+   status.textContent=pendingText;
+   return;
+  }
+  const email=data.email.trim();
+  const payload={
+   name:data.name.trim(),
+   company:(data.company||'').trim(),
+   email,
+   _replyto:email,
+   reply_to:email,
+   phone:(data.phone||'').trim(),
+   location:data.location.trim(),
+   inquiry_type:inquiry,
+   inquiry_label:inquiryLabel,
+   details:data.details.trim(),
+   _subject:(parts?'Parts inquiry':'Service request')+' — '+inquiryLabel
+  };
+  button.disabled=true;
+  button.textContent='Sending…';
+  try{
+   const response=await fetch(endpoint,{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify(payload)
+   });
+   if(response.ok){
+    status.classList.add('success');
+    status.textContent=parts
+     ?'Your parts inquiry was received. GEI will reply to the email address you entered.'
+     :'Your service request was received. GEI will reply to the email address you entered.';
+    form.reset();
+    if(selected&&[...form.elements.service.options].some(o=>o.value===selected))form.elements.service.value=selected;
+   }else{
+    status.classList.add('error');
+    const desk=parts?'parts@goodmanenvironmental.com':'support@goodmanenvironmental.com';
+    status.textContent='The request was not accepted (HTTP '+response.status+'). Nothing was confirmed as delivered. Please email '+desk+' directly.';
+   }
+  }catch{
+   status.classList.add('error');
+   status.textContent='The request could not be delivered. Please email support@goodmanenvironmental.com, or parts@goodmanenvironmental.com for a parts-only inquiry.';
+  }finally{
+   button.disabled=false;
+   button.innerHTML=buttonLabel;
+  }
  });
 }
