@@ -522,17 +522,48 @@ footer{background:var(--paper); border-top:1px solid var(--line-soft); padding:v
 .foot-col a:hover, .foot-col a:focus-visible{color:var(--navy);}
 .foot-legal{margin-top:var(--u3); padding-top:var(--u2); border-top:1px solid var(--line-soft); font-size:.8rem; color:#565C69;}
 </style>
+<!-- TODO: add confirmed streetAddress/addressLocality/postalCode once Jordan confirms -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      "@type": ["Organization", "ProfessionalService"],
       "@id": "https://rivastrategies.com/#organization",
       "name": "Riva Strategies",
       "url": "https://rivastrategies.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://rivastrategies.com/images/riva_landscape_1600x900.png",
+        "width": 1600,
+        "height": 900
+      },
       "email": "growth@rivastrategies.com",
       "telephone": "+1-832-905-0570",
+      "description": "Strategy, technology, marketing and business systems for organizations ready to remove growth constraints.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressRegion": "TX",
+        "addressCountry": "US"
+      },
+      "areaServed": [
+        {
+          "@type": "AdministrativeArea",
+          "name": "Houston–Gulf Coast region"
+        },
+        {
+          "@type": "State",
+          "name": "Texas"
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        }
+      ],
+      "sameAs": [
+        "https://www.facebook.com/rivastrategies",
+        "https://x.com/RivaStrategies"
+      ],
       "department": [
         {
           "@type": "Organization",
@@ -657,7 +688,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="hero-copy">
     <div class="wrap">
       <h1>Riva Strategies Builds And Runs The Growth System Between Attention And Revenue.</h1>
-      <p>We diagnose where growth is breaking, then build and run the search, paid, CRM, and follow-up systems that turn attention into revenue the business can trace, not another report.</p>
+      <p>Riva Strategies is a growth strategy and operating partner. We diagnose where growth is breaking, then build and run the search, paid, CRM, and follow-up systems that turn attention into revenue the business can trace. Riva Strategies does this work directly or through its three divisions: Riva Service Partners, Riva Hospitality Partners, and Riva Represents.</p>
       <div class="hero-actions">
         <a class="hero-cta hero-cta-primary" href="#contact">Find where growth is breaking <span class="arrow" aria-hidden="true">&#8594;</span></a>
         <a class="hero-cta hero-cta-secondary" href="#capabilities">See how Riva works</a>
