@@ -2,7 +2,7 @@
 
 > Riva Strategies is a growth strategy and operating partner that diagnoses where growth is breaking, then builds and runs the systems that turn attention into revenue.
 
-Riva coordinates strategy, technology, marketing, and operations for organizations based in the Houston–Gulf Coast region, serving clients throughout Texas and across the United States. Work is delivered directly or through Riva Service Partners, Riva Hospitality Partners, and Riva Represents.
+Riva is based in the Houston–Gulf Coast region and coordinates strategy, technology, marketing, and operations for clients throughout Texas and across the United States. Work is delivered directly or through Riva Service Partners, Riva Hospitality Partners, and Riva Represents.
 
 ## Services
 
@@ -30,10 +30,9 @@ Riva coordinates strategy, technology, marketing, and operations for organizatio
 ## Company
 
 - [Home](https://rivastrategies.com/): How Riva Strategies builds and runs the growth system between attention and revenue.
-- [About](https://rivastrategies.com/about-us/): What Riva Strategies is, how the divisions fit, and where the firm works.
 - [FAQ](https://rivastrategies.com/faq/): Answers on audits, divisions, engagement stages, implementation, and service area.
 - [Privacy Policy](https://rivastrategies.com/privacy-policy/): How Riva Strategies collects, uses, and protects information.
 
 ## Contact
 
-- [Contact](https://rivastrategies.com/contact/): Start a growth systems review. Phone 832-905-0570. Email growth@rivastrategies.com.
+- [Contact](https://rivastrategies.com/#contact): Start a growth systems review. Phone 832-905-0570. Email growth@rivastrategies.com.
