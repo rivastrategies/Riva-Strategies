@@ -10,28 +10,11 @@ import os
 from pathlib import Path
 import html
 
-from gtm import inject_gtm
-
 ROOT = Path(os.environ.get("RIVA_BUILD_ROOT", Path(__file__).resolve().parents[1]))
 BASE = "https://rivastrategies.com"
 PHONE = "832-905-0570"
 EMAIL = "growth@rivastrategies.com"
 ORG = BASE + "/#organization"
-
-METRICOOL = """<script>
-(function () {
-  var host = window.location.hostname;
-  if (host !== 'rivastrategies.com' && host !== 'www.rivastrategies.com') return;
-  var script = document.createElement('script');
-  script.src = 'https://tracker.metricool.com/resources/be.js';
-  script.async = true;
-  script.onload = function () {
-    if (window.beTracker) window.beTracker.t({ hash: 'c264559c75063c826db960f70f3fd547' });
-  };
-  document.head.appendChild(script);
-})();
-</script>
-"""
 
 DATA = json.loads(r"""{
   "industries": {
@@ -558,8 +541,8 @@ def head(title, description, path, schema, image=None, metricool=False, css_quer
     depth = len([part for part in path.strip("/").split("/") if part])
     asset_prefix = "../" * depth
     image = image or f"{BASE}/images/riva_landscape_1600x900.png"
-    tracker = "\n" + METRICOOL.rstrip("\n") if metricool else ""
     return f"""<head>
+  <script src="/assets/consent.js"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{esc(title)}</title>
@@ -582,7 +565,7 @@ def head(title, description, path, schema, image=None, metricool=False, css_quer
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{asset_prefix}assets/site.css{css_query}" />
-  <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False, indent=2)}</script>{tracker}
+  <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False, indent=2)}</script>
 </head>"""
 
 
@@ -606,7 +589,7 @@ def footer(contact_href="/contact/"):
     <div><h3>Riva Strategies</h3><p>Strategy, technology, marketing and business systems for organizations ready to remove constraints and build durable growth.</p><div class="local-note"><span>⌖</span><span>Based in the Houston–Gulf Coast region. Serving clients throughout Texas and across the United States.</span></div></div>
     <div><h3>Divisions</h3><ul><li><a href="/rivahospitality/">Riva Hospitality Partners</a></li><li><a href="/riva-service-partners/">Riva Service Partners</a></li><li><a href="/riva-reps/">Riva Represents</a></li></ul></div>
     <div><h3>Start Here</h3><ul><li><a href="/services/#audits">Digital Visibility Audit</a></li><li><a href="/services/#audits">Growth Systems Audit</a></li><li><a href="/services/#protocols">Recovery Protocol</a></li><li><a href="/services/#protocols">Business Operating System</a></li></ul></div>
-    <div><h3>Connect</h3><ul><li><a href="tel:+18329050570">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{contact_href}">Contact Riva</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li></ul></div>
+    <div><h3>Connect</h3><ul><li><a href="tel:+18329050570">{PHONE}</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{contact_href}">Contact Riva</a></li><li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms/">Terms Of Service</a></li><li><a href="/accessibility/">Accessibility Statement</a></li><li><button type="button" data-cookie-settings>Cookie Settings</button></li></ul></div>
   </div>
   <div class="footer-bottom"><span>© 2026 Riva Strategies. All rights reserved.</span><span>Houston–Gulf Coast · Texas · United States</span></div>
 </div></footer>
@@ -648,16 +631,21 @@ def page_schema(title, description, path, kind="WebPage"):
 
 
 def shell(title, description, path, schema, active, main, mobile_contact="/contact/", footer_contact="/contact/", image=None, metricool=False, css_query=""):
+    if 'id="main"' not in main:
+        if main.startswith("<main>"):
+            main = '<main id="main">' + main[len("<main>"):]
+        elif main.startswith("<main "):
+            main = '<main id="main" ' + main[len("<main "):]
     document = (
         "<!DOCTYPE html>\n<html lang=\"en\">\n"
         + head(title, description, path, schema, image=image, metricool=metricool, css_query=css_query)
-        + "\n<body>\n"
+        + "\n<body>\n<a class=\"skip\" href=\"#main\">Skip To Main Content</a>\n"
         + header(active, mobile_contact)
         + main
         + footer(footer_contact)
         + "\n</body>\n</html>\n"
     )
-    return inject_gtm(document)
+    return document
 
 
 def industry_page(slug, data):
@@ -699,7 +687,7 @@ def industry_page(slug, data):
     ])
     cards = data["cards"]
     methods = data["method"]
-    main = f"""<main>
+    main = f"""<main id="main">
 <div class="wrap breadcrumb"><a href="/">Home</a> / <a href="/industries/">Industries</a> / {esc(data['name'])}</div>
 <section class="hero"><div class="wrap"><div class="eyebrow">Industry Growth Systems</div><h1>{esc(data['h1'])}</h1><p>{esc(data['lead'])}</p><div class="actions"><a class="button" href="/contact/">Discuss Your Constraint</a><a class="button light" href="/industries/">All Industries</a></div></div></section>
 <section class="section soft"><div class="wrap"><div class="eyebrow">The Market</div><h2>{esc(data['market_h2'])}</h2><p class="section-intro">{esc(data['market_p'])}</p><div class="chips">{''.join(f'<span class="chip">{esc(item)}</span>' for item in data['sub'])}</div></div></section>
@@ -707,18 +695,18 @@ def industry_page(slug, data):
 <section class="section blue"><div class="wrap"><div class="eyebrow">Shared Capabilities</div><h2>{esc(data['cap_h2'])}</h2><p class="section-intro">{esc(data['cap_p'])}</p><div class="grid four"><div class="card dark"><h3>Visibility</h3><p>{esc(cards['visibility'])}</p></div><div class="card dark"><h3>Demand</h3><p>{esc(cards['demand'])}</p></div><div class="card dark"><h3>Systems</h3><p>{esc(cards['systems'])}</p></div><div class="card dark"><h3>Intelligence</h3><p>{esc(cards['intelligence'])}</p></div></div></div></section>
 <section class="section"><div class="wrap"><div class="eyebrow">Riva Method</div><h2>Discover → Engineer → Execute → Optimize</h2><div class="grid four"><div class="card"><span class="number">1</span><h3>Discover</h3><p>{esc(methods[0])}</p></div><div class="card"><span class="number">2</span><h3>Engineer</h3><p>{esc(methods[1])}</p></div><div class="card"><span class="number">3</span><h3>Execute</h3><p>{esc(methods[2])}</p></div><div class="card"><span class="number">4</span><h3>Optimize</h3><p>{esc(methods[3])}</p></div></div><div class="proof" style="margin-top:34px">{data['proof']}</div></div></section>
 <section class="section soft faq"><div class="wrap"><div class="eyebrow">Questions</div><h2>{esc(data['faq_h2'])}</h2>{''.join(f'<details><summary>{esc(question)}</summary><p>{esc(answer)}</p></details>' for question, answer in faq)}</div></section>
-<section class="cta"><div class="wrap"><h2>{esc(data['cta_h2'])}</h2><p>{esc(data['outcome'])}</p><div class="actions" style="justify-content:center"><a class="button" href="/contact/">Start a Conversation</a><a class="button outline" href="/services/#audits">Compare Riva Audits</a></div></div></section>
+<section class="cta"><div class="wrap"><h2>{esc(data['cta_h2'])}</h2><p>{esc(data['outcome'])}</p><div class="actions" style="justify-content:center"><a class="button" href="/contact/">Start A Conversation</a><a class="button outline" href="/services/#audits">Compare Riva Audits</a></div></div></section>
 </main>"""
     document = (
         "<!DOCTYPE html>\n<html lang=\"en\">\n"
         + head(data["title"], data["desc"], path, schema)
-        + "\n<body>"
+        + "\n<body>\n<a class=\"skip\" href=\"#main\">Skip To Main Content</a>\n"
         + header("industries")
         + main
         + footer()
         + "</body>\n</html>\n"
     )
-    return inject_gtm(document)
+    return document
 
 
 def build_services():
@@ -747,13 +735,20 @@ def build_faq():
     return shell(meta["title"], meta["desc"], meta["path"], schema, "faq", DATA["pages"]["faq"], metricool=True)
 
 
+PRIVACY_MAIN = """<main id="main"><section class="hero light"><div class="wrap"><div class="eyebrow">Legal</div><h1>Privacy Policy</h1><p>Effective December 17, 2026</p></div></section><section class="section"><div class="wrap" style="max-width:820px"><p class="section-intro">This policy describes how Riva Strategies collects, uses, and shares information on rivastrategies.com, including Riva Service Partners, Riva Hospitality Partners, Riva Represents, RivaPR, and RivaAIO. Riva Strategies is a service-area business serving Greater Houston, the Texas Gulf Coast, and Texas, and it also supports clients elsewhere in the United States.</p><h2>Information You Give Us</h2><p class="section-intro">The growth systems review form on the home page asks for your name, work email, company, website (optional), primary growth constraint, division or industry, phone (optional), current marketing and sales systems, what is happening right now, the outcome you want, timing (optional), and preferred contact method (optional). That form does not send the information to a Riva server. It opens your email application with a message addressed to growth@rivastrategies.com. You can also copy the same text. The message is sent only if you send it.</p><p class="section-intro">The RivaAIO subscription request form at /aio/ asks for your full name, work email, company, website, annual company revenue band, plan interest, priority services and markets, and an optional note about what you want to improve. A required checkbox records that you agree Riva may use these details to evaluate and respond. A hidden honeypot field is used only to reduce spam. The form does not activate a subscription or take a payment. Submissions are sent to the RivaAIO request endpoint at rivaaio.jordanvsmith.chatgpt.site so Riva can review the request.</p><p class="section-intro">If you email growth@rivastrategies.com or pr@rivastrategies.com, or call 832-905-0570, we receive what you choose to send or say.</p><h2>Analytics That Load Only After Accept</h2><p class="section-intro">Google Tag Manager (container GTM-N6K5CFV7), Google Analytics 4 (measurement ID G-X7VPW9LP87), and Metricool (tracker.metricool.com) load only after you click Accept. Tag Manager is what loads Google Analytics 4. Those tools receive online identifiers, an approximate location derived from your IP address, device and browser data, pages viewed, and events such as a growth-review email draft. Riva Service Partners pages use a separate Metricool site identifier from the rest of rivastrategies.com. Decline, withdrawal, and a browser Global Privacy Control signal keep all three unloaded.</p><h2>Hosting And Page Delivery</h2><p class="section-intro">GitHub Pages hosts the site and receives standard server logs, including IP address, user agent, and the requested page. Google Fonts delivers typefaces. The industries page and the page-not-found page also load Tailwind from a content-delivery network and Lucide icons from unpkg. Those requests transmit your IP address so the files can be delivered. They are not advertising tags. Your cookie choice is stored in this browser in localStorage under the key riva-consent for 180 days and is not sent to a Riva server.</p><h2>How We Use Information</h2><p class="section-intro">We use information to respond to inquiries, evaluate RivaAIO requests, prepare proposals and agreements, deliver requested work, operate and secure the site, measure visits when you allow analytics, and keep ordinary business and accounting records.</p><h2>How We Share Information</h2><p class="section-intro">Riva Strategies does not sell personal information. Analytics tools run only with consent and are the only website tools that can support measurement of visits. We share information with these processors for the purpose described: GitHub Pages, for hosting; Google, for Google Fonts and, after Accept, Google Tag Manager and Google Analytics 4; Metricool, after Accept; the RivaAIO request endpoint at rivaaio.jordanvsmith.chatgpt.site, when you submit that form; Intuit QuickBooks, if you later accept a recurring-payment invitation for RivaAIO (card details are entered on QuickBooks, not on this site); your own email provider, when you send a message; and the Tailwind and unpkg networks, for styling and icons on the pages that use them. We may also share information if the law requires it or to protect the rights and safety of Riva, our clients, or others.</p><h2>Cookies And Consent</h2><p class="section-intro">The site does not need a tracking cookie to operate. Your choice is stored in localStorage for 180 days. Non-essential cookies, including Google Analytics cookies such as _ga and _gid and identifiers set by Metricool, are set only after you click Accept. Cookie Settings in the footer of every page lets you change or withdraw that choice. Decline and withdrawal stop further loading and clear the non-essential cookies this site can delete in this browser. Cookies stored on another company's domain can be removed in your browser settings. If your browser sends Global Privacy Control, we treat that signal as a decline of non-essential tracking and of any sale or sharing for targeted advertising.</p><h2>How Long We Keep Information</h2><p class="section-intro">A consent choice stays in your browser for 180 days, or until you change it or clear site data. Email inquiries are kept as long as needed to respond, to provide the service you asked for, and to meet accounting or legal duties. RivaAIO request records are kept through review and scoping and, if you subscribe, through the service and ordinary accounting retention. Google Analytics 4 and Metricool keep measurement data under their own settings. Withdrawing consent stops new collection from this browser. It does not erase copies already stored in those accounts.</p><h2>Your Rights</h2><p class="section-intro">You may ask to access, correct, or delete personal information you submitted, and you may ask us to stop non-transactional emails. You may withdraw analytics consent at any time with Cookie Settings. Where a state privacy law applies, including in Texas, you may also appeal a denial of a privacy request. We will not discriminate against you for making a request. Email jordan@rivastrategies.com. We will respond, and we may ask for enough information to confirm the request is yours.</p><h2>Children</h2><p class="section-intro">This site is not directed to children under 13, and we do not knowingly collect personal information from them. If you believe a child submitted personal information, email jordan@rivastrategies.com and we will delete it.</p><h2>Security</h2><p class="section-intro">We use reasonable administrative and technical safeguards. No internet transmission or storage method is completely secure.</p><h2>Changes To This Policy</h2><p class="section-intro">We will post updates on this page and change the effective date. This policy is effective December 17, 2026.</p><h2>Contact</h2><p class="section-intro">Riva Strategies. Service area: Greater Houston, the Texas Gulf Coast, and Texas. Privacy requests: <a href="mailto:jordan@rivastrategies.com">jordan@rivastrategies.com</a>. Business inquiries: <a href="mailto:growth@rivastrategies.com">growth@rivastrategies.com</a>. Phone: <a href="tel:+18329050570">832-905-0570</a>.</p></div></section></main>"""
+
+
 def build_privacy():
     meta = DATA["meta"]["privacy"]
-    schema = page_schema(meta["title"], meta["desc"], meta["path"], "WebPage")
+    schema = page_schema("Privacy Policy | Riva Strategies", meta["desc"], meta["path"], "WebPage")
     image = BASE + "/assets/v2/og-riva-strategies.jpg"
     return shell(
-        meta["title"], meta["desc"], meta["path"], schema, "",
-        DATA["pages"]["privacy"],
+        "Privacy Policy | Riva Strategies",
+        meta["desc"],
+        meta["path"],
+        schema,
+        "",
+        PRIVACY_MAIN,
         mobile_contact="/#contact",
         footer_contact="/#contact",
         image=image,

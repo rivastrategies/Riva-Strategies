@@ -12,6 +12,7 @@
   let busy = false;
 
   function track(event, values = {}) {
+    if (!window.RivaConsent || !window.RivaConsent.allowed()) return;
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({event, product: 'RivaAIO', ...values});
   }

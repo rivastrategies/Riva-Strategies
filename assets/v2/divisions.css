@@ -193,6 +193,8 @@ footer { background: #0d1524; color: #b9c1ce; padding-block: 3.2rem; }
 footer strong { color: #fff; }
 footer nav { display: grid; gap: .55rem; }
 footer a { color: #d5dbe5; }
+footer button[data-cookie-settings] { background: none; border: 0; padding: 0; color: #d5dbe5; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: .15em; }
+footer nav.riva-legal { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; margin-top: 1.25rem; }
 
 /* RivaPR is a focused service line inside the Riva growth system. Its page
    uses the established division language while giving the editorial process

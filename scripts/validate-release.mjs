@@ -12,6 +12,8 @@ const releasePages = [
   'rivahospitality/index.html',
   'riva-reps/index.html',
   'privacy-policy/index.html',
+  'terms/index.html',
+  'accessibility/index.html',
 ];
 const errors = [];
 
@@ -33,7 +35,12 @@ for (const file of releasePages) {
   if (!/<meta name="description" content="[^"]{70,}/i.test(html)) fail(file, 'missing a useful meta description');
   if (!/<link rel="canonical" href="https:\/\/rivastrategies\.com\//i.test(html)) fail(file, 'canonical is missing or inconsistent');
   if (/—/.test(html)) fail(file, 'contains an em dash');
-  if (/jordan@rivastrategies\.com/i.test(html)) fail(file, 'contains the retired personal email');
+  const legalPages = new Set(['privacy-policy/index.html', 'terms/index.html', 'accessibility/index.html']);
+  if (!legalPages.has(file) && /jordan@rivastrategies\.com/i.test(html)) fail(file, 'contains the retired personal email');
+  if (/<(?:script|iframe|noscript)\b[^>]*(?:googletagmanager|metricool|gtag\/js)|googletagmanager\.com\/(?:gtm|ns)|tracker\.metricool\.com\/resources/i.test(html)) fail(file, 'contains an ungated tracker');
+  if (!html.includes('/assets/consent.js')) fail(file, 'missing consent loader');
+  if (!html.includes('href="/terms/"') || !html.includes('href="/accessibility/"') || !html.includes('data-cookie-settings')) fail(file, 'missing legal footer links');
+  if (!html.includes('Skip To Main Content')) fail(file, 'missing skip link');
   if (/\$100M\+|42% Avg|250\+ Systems/i.test(html)) fail(file, 'contains an unverified legacy metric');
 
   for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)) {
@@ -53,7 +60,7 @@ if (!fs.existsSync(og)) fail('index.html', 'missing social image');
 if (fs.existsSync(og) && fs.statSync(og).size > 1_000_000) fail('index.html', 'social image exceeds 1 MB');
 
 const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
-for (const required of ['/riva-service-partners/', '/riva-service-partners/services/', '/riva-service-partners/growth-platform/', '/riva-service-partners/management/', '/riva-pr/', '/rivahospitality/', '/riva-reps/', '/privacy-policy/']) {
+for (const required of ['/riva-service-partners/', '/riva-service-partners/services/', '/riva-service-partners/growth-platform/', '/riva-service-partners/management/', '/riva-pr/', '/rivahospitality/', '/riva-reps/', '/privacy-policy/', '/terms/', '/accessibility/']) {
   if (!sitemap.includes(`https://rivastrategies.com${required}`)) fail('sitemap.xml', `missing ${required}`);
 }
 

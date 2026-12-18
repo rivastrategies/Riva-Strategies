@@ -1,14 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-N6K5CFV7');</script>
-<!-- End Google Tag Manager -->
-  <meta charset="UTF-8" />
+<script src="/assets/consent.js"></script>
+
+<meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Page Not Found | Riva Strategies</title>
   <link rel="icon" type="image/png" href="/images/favicon.png">
@@ -21,6 +16,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <style>
     :root { --riva-blue: #0A2F73; --riva-gold: #C9A24D; --riva-gold-dark: #B08A3C; }
     body { font-family: 'Inter', sans-serif; }
+    .skip { position: absolute; left: -999px; top: 0; z-index: 100; background: var(--riva-blue); color: #fff; padding: .75rem 1rem; font-weight: 800; text-decoration: none; }
+    .skip:focus, .skip:focus-visible { left: .75rem; top: .75rem; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--riva-gold); outline-offset: 3px; box-shadow: 0 0 0 2px var(--riva-blue); }
+    footer button[data-cookie-settings] { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: .15em; }
     .text-riva-blue { color: var(--riva-blue); }
     .bg-riva-blue { background-color: var(--riva-blue); }
     .text-riva-gold { color: var(--riva-gold); }
@@ -29,12 +28,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </head>
 
 <body class="bg-white text-gray-800 antialiased min-h-screen flex flex-col">
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N6K5CFV7"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
+<a class="skip" href="#main">Skip To Main Content</a>
 
-  <!-- HEADER -->
+<!-- HEADER -->
   <header class="w-full py-5 border-b border-gray-100">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex justify-between items-center">
@@ -53,10 +49,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </header>
 
   <!-- 404 CONTENT -->
-  <main class="flex-grow flex items-center justify-center py-24">
+  <main class="flex-grow flex items-center justify-center py-24" id="main">
     <div class="max-w-2xl mx-auto px-4 text-center">
       <div class="text-riva-gold mb-8">
-        <i data-lucide="alert-circle" class="w-20 h-20 mx-auto"></i>
+        <i data-lucide="alert-circle" class="w-20 h-20 mx-auto" aria-hidden="true"></i>
       </div>
       <h1 class="text-8xl font-black text-riva-blue mb-4">404</h1>
       <h2 class="text-3xl font-bold text-gray-700 mb-6">Page Not Found</h2>
@@ -91,6 +87,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-white/30">
         © 2024 Riva Strategies. All rights reserved.
       </p>
+      <nav class="riva-legal" aria-label="Legal"><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms Of Service</a><a href="/accessibility/">Accessibility Statement</a><button type="button" data-cookie-settings>Cookie Settings</button></nav>
     </div>
   </footer>
 

@@ -1,13 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-N6K5CFV7');</script>
-<!-- End Google Tag Manager -->
+<script src="/assets/consent.js"></script>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Riva Strategies | Growth Strategy &amp; Operating Partner</title>
@@ -52,6 +47,7 @@ p{margin:0;}
 a:focus-visible, button:focus-visible{outline:3px solid var(--navy); outline-offset:3px;}
 .skip{position:absolute; left:-999px; background:var(--navy); color:#fff; padding:.8rem 1.2rem; z-index:50; text-decoration:none; font-size:.95rem;}
 .skip:focus{left:var(--u3); top:var(--u2);}
+footer button[data-cookie-settings]{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:.15em}
 
 /* ---------- Masthead: slim, editorial spacing, no dividers, whitespace does the work ---------- */
 .masthead{background:var(--paper); border-bottom:1px solid var(--line-soft);}
@@ -592,26 +588,11 @@ footer{background:var(--paper); border-top:1px solid var(--line-soft); padding:v
   ]
 }
 </script>
-<script>
-(function () {
-  var host = window.location.hostname;
-  if (host !== 'rivastrategies.com' && host !== 'www.rivastrategies.com') return;
-  var script = document.createElement('script');
-  script.src = 'https://tracker.metricool.com/resources/be.js';
-  script.async = true;
-  script.onload = function () {
-    if (window.beTracker) window.beTracker.t({ hash: 'c264559c75063c826db960f70f3fd547' });
-  };
-  document.head.appendChild(script);
-})();
-</script>
+
 </head>
 <body>
-<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N6K5CFV7"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
-<a class="skip" href="#main">Skip to content</a>
+
+<a class="skip" href="#main">Skip To Main Content</a>
 
 <header class="masthead" id="top">
   <div class="wrap masthead-row">
@@ -944,7 +925,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               </select>
             </div>
           </div>
-          <p class="intake-trust">Your details are used only to evaluate and respond to this request. Review our <a href="/privacy-policy/">privacy policy</a>.</p>
+          <p class="intake-trust">Your details are used only to evaluate and respond to this request. Review our <a href="/privacy-policy/">Privacy Policy</a>.</p>
           <div class="intake-actions">
             <button type="button" class="btn-ghost" id="intake-back">Back</button>
             <button type="button" class="btn-primary" id="intake-submit">Prepare Review Email</button>
@@ -995,8 +976,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       if(!valid) return;
       step1.hidden = true;
       step2.hidden = false;
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({event:'growth_review_step_1_complete'});
+      if (window.RivaConsent) window.RivaConsent.event('growth_review_step_1_complete');
       var firstField = step2.querySelector('input, select, textarea');
       if(firstField) firstField.focus();
     });
@@ -1031,12 +1011,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         'Timing: ' + (data.get('timing') || ''),
         'Preferred contact method: ' + (data.get('contactmethod') || '')
       ];
-      window.dataLayer = window.dataLayer || [];
       // Email composition is intent, never a successfully received lead.
-      // The legacy GTM growth_review_email_intent trigger maps to generate_lead.
-      // Avoid that trigger until a verified server-side receipt exists.
-      function trackDraft(){ window.dataLayer.push(arguments); }
-      trackDraft('event', 'growth_review_email_draft_open', {send_to:'G-X7VPW9LP87', form_id:'growth_review'});
+      // The event is sent only after the visitor has accepted analytics.
+      if (window.RivaConsent) window.RivaConsent.event('growth_review_email_draft_open', {form_id:'growth_review'});
       summary.value = lines.join('\n');
       window.location.href = 'mailto:growth@rivastrategies.com?subject=' + encodeURIComponent('Growth systems review request from ' + (data.get('company') || data.get('name') || 'website visitor')) + '&body=' + encodeURIComponent(lines.join('\n'));
       step2.hidden = true;
@@ -1073,7 +1050,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <ul>
           <li><a href="mailto:growth@rivastrategies.com">growth@rivastrategies.com</a></li>
           <li><a href="tel:+18329050570">832-905-0570</a></li>
-          <li><a href="/privacy-policy/">Privacy Policy</a></li>
+          <li><a href="/privacy-policy/">Privacy Policy</a></li><li><a href="/terms/">Terms Of Service</a></li><li><a href="/accessibility/">Accessibility Statement</a></li><li><button type="button" data-cookie-settings>Cookie Settings</button></li>
         </ul>
       </div>
     </div>
