@@ -1,45 +1,58 @@
-"""Shared Google Tag Manager markup for the static Riva website."""
+"""Consent-gated analytics for the static Riva website.
+
+Google Tag Manager and Metricool are not written into HTML. assets/consent.js
+injects them only after an explicit Accept choice.
+"""
 
 import re
 
 
-CONTAINER_ID = "GTM-N6K5CFV7"
+CONSENT_TAG = '<script src="/assets/consent.js"></script>'
 
-HEAD_SNIPPET = f"""<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':
-new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-}})(window,document,'script','dataLayer','{CONTAINER_ID}');</script>
-<!-- End Google Tag Manager -->"""
+TRACKER_PATTERNS = (
+    re.compile(
+        r"[ \t]*<!-- Google Tag Manager -->\s*<script>.*?</script>\s*<!-- End Google Tag Manager -->\s*",
+        re.DOTALL,
+    ),
+    re.compile(
+        r"[ \t]*<!-- Google Tag Manager \(noscript\) -->\s*<noscript>.*?</noscript>\s*<!-- End Google Tag Manager \(noscript\) -->\s*",
+        re.DOTALL,
+    ),
+    re.compile(
+        r"[ \t]*<noscript>\s*<iframe[^>]+googletagmanager\.com/ns\.html[^>]*>\s*</iframe>\s*</noscript>\s*",
+        re.DOTALL | re.IGNORECASE,
+    ),
+    re.compile(
+        r"<script>\s*\(function \(\) \{\s*var host = window\.location\.hostname;.*?tracker\.metricool\.com.*?</script>\s*",
+        re.DOTALL,
+    ),
+)
 
-BODY_SNIPPET = f"""<!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={CONTAINER_ID}"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->"""
+
+def strip_trackers(document: str) -> str:
+    """Remove hardcoded GTM and Metricool loaders."""
+    for pattern in TRACKER_PATTERNS:
+        document = pattern.sub("\n", document)
+    return document
+
+
+def ensure_consent(document: str) -> str:
+    """Reference the shared consent loader once, without loading any tracker."""
+    document = strip_trackers(document)
+    if "/assets/consent.js" in document:
+        return document
+    document, count = re.subn(
+        r"(<head(?:\s[^>]*)?>)",
+        rf"\1\n{CONSENT_TAG}",
+        document,
+        count=1,
+        flags=re.IGNORECASE,
+    )
+    if count != 1:
+        raise ValueError("HTML document must contain one opening head tag")
+    return document
 
 
 def inject_gtm(document: str) -> str:
-    """Insert GTM once, first in head and first in body."""
-    if CONTAINER_ID in document:
-        return document
-
-    document, head_count = re.subn(
-        r"(<head(?:\s[^>]*)?>)",
-        rf"\1\n{HEAD_SNIPPET}",
-        document,
-        count=1,
-        flags=re.IGNORECASE,
-    )
-    document, body_count = re.subn(
-        r"(<body(?:\s[^>]*)?>)",
-        rf"\1\n{BODY_SNIPPET}",
-        document,
-        count=1,
-        flags=re.IGNORECASE,
-    )
-
-    if head_count != 1 or body_count != 1:
-        raise ValueError("HTML document must contain one opening head and body tag")
-
-    return document
+    """Backward-compatible name. Installs the consent gate, not a GTM snippet."""
+    return ensure_consent(document)

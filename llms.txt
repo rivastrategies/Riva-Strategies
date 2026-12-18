@@ -32,6 +32,8 @@ Riva is based in the Houston–Gulf Coast region and coordinates strategy, techn
 - [Home](https://rivastrategies.com/): How Riva Strategies builds and runs the growth system between attention and revenue.
 - [FAQ](https://rivastrategies.com/faq/): Answers on audits, divisions, engagement stages, implementation, and service area.
 - [Privacy Policy](https://rivastrategies.com/privacy-policy/): How Riva Strategies collects, uses, and protects information.
+- [Terms Of Service](https://rivastrategies.com/terms/): Terms for using the Riva Strategies website.
+- [Accessibility Statement](https://rivastrategies.com/accessibility/): WCAG 2.1 Level AA target and how to report a barrier.
 
 ## Contact
 
