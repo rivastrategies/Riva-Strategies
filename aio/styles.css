@@ -47,6 +47,7 @@ h3{font-size:1.12rem;line-height:1.35;letter-spacing:-.01em;font-weight:500}
 .scroll-hero__hint{position:absolute;right:max(2rem,calc((100% - 1240px)/2));bottom:2rem;z-index:2;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#c9d6ea;opacity:calc(1 - var(--p,0) * 2.5)}
 
 /* Overview */
+.overview{background:var(--pale)}
 .overview-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
 .overview-copy p+p{margin-top:1.1rem}
 .overview-copy{font-size:1.08rem;color:#33425a}
@@ -57,8 +58,6 @@ h3{font-size:1.12rem;line-height:1.35;letter-spacing:-.01em;font-weight:500}
 .steps p{color:#3f4d60}
 
 /* Pattern 4: Touchable Surface */
-.surface{background:var(--dark);color:#dfe5ef}
-.surface h2{color:#fff}
 .surface-head{max-width:none;display:grid;grid-template-columns:1fr 1fr;column-gap:4rem;margin-bottom:3.5rem}
 .surface-head .kicker{grid-column:1/-1}
 .surface-intro{font-size:1.05rem;color:#c3ccdb;align-self:end}
