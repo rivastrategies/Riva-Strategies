@@ -79,3 +79,30 @@
   var wipes = document.querySelectorAll('[data-wipe]');
   for (var w = 0; w < wipes.length; w++) initWipe(wipes[w]);
 })();
+
+/* ---------- Concept v3: theme toggle (system preference until the visitor chooses) ---------- */
+(function () {
+  'use strict';
+  var btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  var root = document.documentElement;
+  var dark = window.matchMedia('(prefers-color-scheme: dark)');
+  function current() {
+    var t = root.getAttribute('data-theme');
+    if (t === 'light' || t === 'dark') return t;
+    return dark.matches ? 'dark' : 'light';
+  }
+  function sync() {
+    var isDark = current() === 'dark';
+    btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+    btn.setAttribute('aria-label', isDark ? 'Light Mode' : 'Dark Mode');
+  }
+  btn.addEventListener('click', function () {
+    var next = current() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('rivaaio-theme', next); } catch (e) {}
+    sync();
+  });
+  dark.addEventListener && dark.addEventListener('change', sync);
+  sync();
+})();
