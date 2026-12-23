@@ -21,7 +21,7 @@
     document.querySelector('#selected-plan').textContent = {basic:'Basic', enhanced:'Enhanced+', advice:'Plan consultation'}[plan.value];
     document.querySelector('#selected-price').textContent = plan.value === 'enhanced' ? '$1,000 / month' : plan.value === 'advice' ? 'We will help you choose' : small ? '$250 / month Small Business Rate' : '$500 / month standard rate';
     document.querySelector('#rate-note').textContent = plan.value === 'basic' ? (small ? 'Subject to qualification for businesses with under $1 million in annual revenue.' : 'The $250/month rate is for qualifying businesses with under $1 million in annual revenue.') : 'Scope and terms are confirmed before any recurring payment is authorized.';
-    button.textContent = plan.value === 'advice' ? 'Request a plan consultation' : 'Request subscription setup';
+    (button.querySelector('.button__label') || button).textContent = plan.value === 'advice' ? 'Request A Plan Consultation' : 'Request Subscription Setup';
   }
   plan.addEventListener('change', updatePlan);
   revenue.addEventListener('change', updatePlan);
