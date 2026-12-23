@@ -17,10 +17,9 @@
     window.dataLayer.push({event, product: 'RivaAIO', ...values});
   }
   function updatePlan() {
-    const small = revenue.value === 'under1';
     document.querySelector('#selected-plan').textContent = {basic:'Basic', enhanced:'Enhanced+', advice:'Plan consultation'}[plan.value];
-    document.querySelector('#selected-price').textContent = plan.value === 'enhanced' ? '$1,000 / month' : plan.value === 'advice' ? 'We will help you choose' : small ? '$250 / month Small Business Rate' : '$500 / month standard rate';
-    document.querySelector('#rate-note').textContent = plan.value === 'basic' ? (small ? 'Subject to qualification for businesses with under $1 million in annual revenue.' : 'The $250/month rate is for qualifying businesses with under $1 million in annual revenue.') : 'Scope and terms are confirmed before any recurring payment is authorized.';
+    document.querySelector('#selected-price').textContent = plan.value === 'enhanced' ? '$1,000 / month' : plan.value === 'advice' ? 'We will help you choose' : '$250 / month for 12 months';
+    document.querySelector('#rate-note').textContent = plan.value === 'basic' ? 'Q1 Launch Offer: sign up by March 31, 2027. The regular $500/month rate starts in Month 13. Open to any local business.' : 'Scope and terms are confirmed before any recurring payment is authorized.';
     (button.querySelector('.button__label') || button).textContent = plan.value === 'advice' ? 'Request A Plan Consultation' : 'Request Subscription Setup';
   }
   plan.addEventListener('change', updatePlan);
