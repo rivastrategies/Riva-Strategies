@@ -1,96 +1,167 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script src="/assets/consent.js"></script>
-
-<meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Page Not Found | Riva Strategies</title>
+  <meta name="description" content="The requested page is not on rivastrategies.com. Return home, or continue to Capabilities, Industries, or Contact.">
+  <meta name="robots" content="noindex, follow">
   <link rel="icon" type="image/png" href="/images/favicon.png">
-  <meta name="robots" content="noindex" />
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest"></script>
-
-  <style>
-    :root { --riva-blue: #0A2F73; --riva-gold: #C9A24D; --riva-gold-dark: #B08A3C; }
-    body { font-family: 'Inter', sans-serif; }
-    .skip { position: absolute; left: -999px; top: 0; z-index: 100; background: var(--riva-blue); color: #fff; padding: .75rem 1rem; font-weight: 800; text-decoration: none; }
-    .skip:focus, .skip:focus-visible { left: .75rem; top: .75rem; }
-    a:focus-visible, button:focus-visible { outline: 3px solid var(--riva-gold); outline-offset: 3px; box-shadow: 0 0 0 2px var(--riva-blue); }
-    footer button[data-cookie-settings] { background: none; border: 0; padding: 0; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: .15em; }
-    .text-riva-blue { color: var(--riva-blue); }
-    .bg-riva-blue { background-color: var(--riva-blue); }
-    .text-riva-gold { color: var(--riva-gold); }
-    .bg-riva-gold { background-color: var(--riva-gold); }
-  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/redesign/flagship.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Page Not Found | Riva Strategies",
+    "url": "https://rivastrategies.com/404.html",
+    "description": "The requested page is not on rivastrategies.com.",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Riva Strategies",
+      "url": "https://rivastrategies.com/"
+    },
+    "about": {
+      "@type": "Organization",
+      "@id": "https://rivastrategies.com/#organization",
+      "name": "Riva Strategies",
+      "url": "https://rivastrategies.com/",
+      "telephone": "+1-832-905-0570",
+      "areaServed": [
+        { "@type": "AdministrativeArea", "name": "Houston and Gulf Coast region" },
+        { "@type": "State", "name": "Texas" },
+        { "@type": "Country", "name": "United States" }
+      ]
+    }
+  }
+  </script>
 </head>
+<body>
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
 
-<body class="bg-white text-gray-800 antialiased min-h-screen flex flex-col">
-<a class="skip" href="#main">Skip To Main Content</a>
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="/" aria-label="Riva Strategies Home">
+        <img class="brand-logo" src="/assets/redesign/riva-logo-twotone-dark.png" alt="Riva Strategies" width="168" height="36">
+      </a>
 
-<!-- HEADER -->
-  <header class="w-full py-5 border-b border-gray-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center">
-        <a href="/" class="flex items-center">
-          <img src="/images/Untitled Design - 1 - Edited.png" alt="Riva Strategies" class="h-16 w-auto" />
-        </a>
-        <nav class="hidden md:flex space-x-8 items-center">
-          <a href="/" class="text-sm font-semibold text-gray-500 hover:text-riva-blue">Home</a>
-          <a href="/services/" class="text-sm font-semibold text-gray-500 hover:text-riva-blue">Services</a>
-          <a href="/industries/" class="text-sm font-semibold text-gray-500 hover:text-riva-blue">Industries</a>
-          <a href="/faq/" class="text-sm font-semibold text-gray-500 hover:text-riva-blue">FAQ</a>
-          <a href="/contact/" class="px-6 py-3 rounded-sm text-xs font-bold uppercase tracking-widest bg-riva-gold text-riva-blue">Contact</a>
-        </nav>
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <a href="/services/">Services</a>
+        <a href="/industries/">Industries</a>
+        <a href="/about-us/">About Us</a>
+        <a href="/riva-pr/">RivaPR</a>
+        <a href="/rivaaio/">RivaAIO</a>
+        <a href="/reviews/">Reviews</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary" href="/contact/">Request Review</a>
+        <button class="mobile-menu-btn" type="button" id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-drawer">Menu</button>
       </div>
+    </div>
+    <div class="mobile-drawer" id="mobile-drawer">
+      <nav aria-label="Mobile Navigation">
+        <a href="/">Home</a>
+        <a href="/services/">Services</a>
+        <a href="/industries/">Industries</a>
+        <a href="/about-us/">About Us</a>
+        <a href="/riva-pr/">RivaPR</a>
+        <a href="/rivaaio/">RivaAIO</a>
+        <a href="/reviews/">Reviews</a>
+        <a href="/contact/">Contact</a>
+        <a href="/press/">Press</a>
+        <a href="/faq/">FAQ</a>
+      </nav>
     </div>
   </header>
 
-  <!-- 404 CONTENT -->
-  <main class="flex-grow flex items-center justify-center py-24" id="main">
-    <div class="max-w-2xl mx-auto px-4 text-center">
-      <div class="text-riva-gold mb-8">
-        <i data-lucide="alert-circle" class="w-20 h-20 mx-auto" aria-hidden="true"></i>
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="wrap-narrow">
+        <p class="recovery-code" aria-hidden="true">404</p>
+        <h1>Page Not Found</h1>
+        <p class="lead">The page you requested is not on this site, or it has moved. Use one of the paths below to continue.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/">Return Home</a>
+        </div>
       </div>
-      <h1 class="text-8xl font-black text-riva-blue mb-4">404</h1>
-      <h2 class="text-3xl font-bold text-gray-700 mb-6">Page Not Found</h2>
-      <p class="text-lg text-gray-500 mb-10 leading-relaxed">
-        The page you're looking for doesn't exist or has been moved. Let's get you back on track.
-      </p>
-      <div class="flex flex-col sm:flex-row gap-4 justify-center">
-        <a href="/" class="px-8 py-4 bg-riva-gold text-riva-blue rounded-sm font-bold text-xs uppercase tracking-widest hover:bg-riva-gold-dark transition-all">
-          Go Home
-        </a>
-        <a href="/contact/" class="px-8 py-4 border-2 border-riva-blue text-riva-blue rounded-sm font-bold text-xs uppercase tracking-widest hover:bg-blue-50 transition-all">
-          Contact Us
-        </a>
+    </section>
+
+    <section class="band band-gallery">
+      <div class="wrap-narrow">
+        <div class="section-head-single">
+          <h2>Continue From Here</h2>
+        </div>
+        <ul class="recovery-links">
+          <li><a href="/">Home <span>Firm overview and growth systems</span></a></li>
+          <li><a href="/services/">Capabilities <span>Audits, services, and operating protocols</span></a></li>
+          <li><a href="/industries/">Industries <span>Ten sector practices</span></a></li>
+          <li><a href="/contact/">Contact <span>Request a growth systems review</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img class="brand-logo" src="/assets/redesign/riva-logo-twotone-dark.png" alt="Riva Strategies" width="168" height="36" loading="lazy">
+          <p>Building Brands. Building Systems. Building Momentum. Marketing, web engineering, and AI-search firm serving organizations across Texas and the United States.</p>
+          <p style="margin-top:8px;">Service Area: Houston, Gulf Coast, Clear Lake, League City, Texas, and Nationwide.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Firm</h3>
+          <ul>
+            <li><a href="/services/">Services</a></li>
+            <li><a href="/industries/">Industries</a></li>
+            <li><a href="/about-us/">About Us</a></li>
+            <li><a href="/reviews/">Reviews</a></li>
+            <li><a href="/press/">Press Releases</a></li>
+            <li><a href="/faq/">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Divisions</h3>
+          <ul>
+            <li><a href="/riva-pr/">RivaPR</a></li>
+            <li><a href="/rivaaio/">RivaAIO</a></li>
+            <li><a href="/riva-hospitality-partners/">Riva Hospitality Partners</a></li>
+            <li><a href="/riva-service-partners/">Riva Service Partners</a></li>
+            <li><a href="/riva-reps/">Riva Represents</a></li>
+            <li><a href="/riva-revenue-audit/">Riva Audits</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Connect</h3>
+          <ul>
+            <li><a href="tel:+18329050570">832-905-0570</a></li>
+            <li><a href="mailto:growth@rivastrategies.com">growth@rivastrategies.com</a></li>
+            <li><a href="mailto:pr@rivastrategies.com">pr@rivastrategies.com</a></li>
+            <li><a href="/contact/">Contact Page</a></li>
+            <li><button type="button" id="open-cookie-settings">Cookie Preferences</button></li>
+          </ul>
+        </div>
       </div>
 
-      <div class="mt-16 pt-10 border-t border-gray-100">
-        <p class="text-sm text-gray-400 mb-6">Or explore these pages:</p>
-        <div class="flex flex-wrap justify-center gap-4">
-          <a href="/services/" class="text-sm font-semibold text-riva-blue hover:text-riva-gold transition-colors">Services</a>
-          <span class="text-gray-300">•</span>
-          <a href="/industries/" class="text-sm font-semibold text-riva-blue hover:text-riva-gold transition-colors">Industries</a>
-          <span class="text-gray-300">•</span>
-          <a href="/faq/" class="text-sm font-semibold text-riva-blue hover:text-riva-gold transition-colors">FAQ</a>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Riva Strategies. All Rights Reserved.</span>
+        <div class="footer-legal">
+          <a href="/privacy-policy/">Privacy Policy</a>
+          <a href="/terms/">Terms Of Service</a>
+          <a href="/accessibility/">Accessibility Statement</a>
         </div>
       </div>
     </div>
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="bg-riva-blue text-white py-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-white/30">
-        © 2024 Riva Strategies. All rights reserved.
-      </p>
-      <nav class="riva-legal" aria-label="Legal"><a href="/press/">Press Releases</a><a href="/privacy-policy/">Privacy Policy</a><a href="/terms/">Terms Of Service</a><a href="/accessibility/">Accessibility Statement</a><button type="button" data-cookie-settings>Cookie Settings</button></nav>
-    </div>
   </footer>
 
-  <script>lucide.createIcons();</script>
+  <script src="/assets/redesign/flagship.js"></script>
+  <script src="/assets/consent.js"></script>
 </body>
 </html>
