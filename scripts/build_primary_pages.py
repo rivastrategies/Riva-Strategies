@@ -540,7 +540,7 @@ def head(title, description, path, schema, image=None, metricool=False, css_quer
     url = BASE + path
     depth = len([part for part in path.strip("/").split("/") if part])
     asset_prefix = "../" * depth
-    image = image or f"{BASE}/images/riva_landscape_1600x900.png"
+    image = image or f"{BASE}/og-share.jpg"
     return f"""<head>
   <script src="/assets/consent.js"></script>
   <meta charset="UTF-8" />
@@ -549,13 +549,17 @@ def head(title, description, path, schema, image=None, metricool=False, css_quer
   <meta name="description" content="{esc(description)}" />
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
   <link rel="canonical" href="{url}" />
-  <link rel="icon" type="image/png" href="{asset_prefix}images/favicon.png" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Riva Strategies" />
   <meta property="og:title" content="{esc(title)}" />
   <meta property="og:description" content="{esc(description)}" />
   <meta property="og:url" content="{url}" />
   <meta property="og:image" content="{image}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Riva Strategies" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{esc(title)}" />
