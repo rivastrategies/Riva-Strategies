@@ -158,7 +158,7 @@
             <p class="price-line">$250 / Month For 12 Months</p>
             <p><strong>Q1 Launch Offer:</strong> Sign up by March 31, 2027 to lock in $250/month for 12 months (50% off the regular $500/month rate, which starts in Month 13). Open to any local business.</p>
             <p>Riva improves agreed website and service pages, corrects business and listing information, and implements and validates structured data. Monthly visibility checks guide what we optimize next.</p>
-            <div style="margin-top:24px;"><a class="btn btn-primary" href="#get-started">Start With Basic</a></div>
+            <div style="margin-top:24px;"><a class="btn btn-primary" href="#get-started" data-plan-interest="basic">Start With Basic</a></div>
           </div>
 
           <div class="split-block">
@@ -166,7 +166,7 @@
             <p class="price-line">$1,000 / Month</p>
             <p>For businesses with a wider service offering or more complex markets.</p>
             <p>Riva delivers a broader optimization scope, more page-level implementation, and a faster review cycle, with weekly visibility checks across supported AI search tools.</p>
-            <div style="margin-top:24px;"><a class="btn btn-ghost-light" href="#get-started">Explore Enhanced+</a></div>
+            <div style="margin-top:24px;"><a class="btn btn-ghost-light" href="#get-started" data-plan-interest="enhanced">Explore Enhanced+</a></div>
           </div>
         </div>
       </div>
@@ -182,7 +182,7 @@
           <p class="section-intro">Start your subscription request, or ask us to help you choose. No payment is taken through this form. Scope and terms are confirmed before you receive a QuickBooks recurring-payment invitation.</p>
         </div>
 
-        <form class="form-panel" id="aio-signup-form" data-endpoint="https://rivaaio.jordanvsmith.chatgpt.site/rivaaio/api/requests">
+        <form class="form-panel" id="aio-signup-form">
           <input type="hidden" name="campaign_id" value="">
           <div style="position:absolute;left:-9999px;" aria-hidden="true"><label>Leave Empty<input type="text" name="website_hp" tabindex="-1" autocomplete="off"></label></div>
           <div class="form-grid">
@@ -212,9 +212,9 @@
             <div class="field field-full"><label for="a-markets">Priority Services And Markets</label><input id="a-markets" name="markets" type="text" required></div>
             <div class="field field-full"><label for="a-notes">What Would You Like To Improve? (Optional)</label><textarea id="a-notes" name="notes"></textarea></div>
           </div>
-          <p class="form-note">By requesting setup, you agree Riva Strategies may use these details to evaluate and respond to your request. Review our <a href="/privacy-policy/" style="color:var(--accent);text-decoration:underline;">Privacy Policy</a>.</p>
+          <p class="form-note">Clicking Prepare Subscription Request Email opens a prefilled email to growth@rivastrategies.com and shows a copyable summary. Send that email yourself to complete the request. No payment is taken on this page. By preparing a request, you agree Riva Strategies may use these details to evaluate and respond. Review our <a href="/privacy-policy/" style="color:var(--accent);text-decoration:underline;">Privacy Policy</a>.</p>
           <div class="form-actions">
-            <button class="btn btn-primary" type="submit">Request Subscription Setup</button>
+            <button class="btn btn-primary" type="submit">Prepare Subscription Request Email</button>
             <a class="btn btn-ghost-light" href="tel:+18329050570">Call 832-905-0570</a>
           </div>
         </form>
@@ -222,9 +222,12 @@
         <div class="brief-box" id="aio-status-box" hidden>
           <h3>Subscription Request Prepared</h3>
           <p class="form-note" id="aio-status-text"></p>
+          <pre id="aio-brief-text"></pre>
           <div class="form-actions">
-            <a class="btn btn-primary" id="aio-mailto-link" href="mailto:growth@rivastrategies.com">Open Email App</a>
+            <button class="btn btn-primary" type="button" id="aio-copy-brief-btn">Copy Request Details</button>
+            <a class="btn btn-ghost-light" id="aio-mailto-link" href="mailto:growth@rivastrategies.com">Open Email App</a>
           </div>
+          <p class="form-note" id="aio-copy-status" aria-live="polite"></p>
         </div>
       </div>
     </section>
@@ -308,10 +311,84 @@
   var form = document.getElementById('aio-signup-form');
   var statusBox = document.getElementById('aio-status-box');
   var statusText = document.getElementById('aio-status-text');
+  var briefText = document.getElementById('aio-brief-text');
+  var copyBtn = document.getElementById('aio-copy-brief-btn');
+  var copyStatus = document.getElementById('aio-copy-status');
+  var planSelect = document.getElementById('a-plan');
   if (!form) return;
+
+  function normalizePlanInterest(raw) {
+    var value = String(raw || '').trim().toLowerCase();
+    if (!value) return '';
+    if (value === 'basic' || value.indexOf('basic') === 0) return 'basic';
+    if (value === 'enhanced' || value === 'enhanced+' || value.indexOf('enhanced') === 0) return 'enhanced';
+    return '';
+  }
+
+  function applyPlanInterest(planKey) {
+    if (!planSelect || !planKey) return;
+    var needle = planKey === 'enhanced' ? 'Enhanced+' : 'Basic';
+    for (var i = 0; i < planSelect.options.length; i++) {
+      var option = planSelect.options[i];
+      if (option.value.indexOf(needle) === 0 || option.text.indexOf(needle) === 0) {
+        planSelect.selectedIndex = i;
+        planSelect.dispatchEvent(new Event('change', { bubbles: true }));
+        return;
+      }
+    }
+  }
+
+  function planFromLocation() {
+    var params = new URLSearchParams(window.location.search);
+    var fromQuery = normalizePlanInterest(params.get('plan'));
+    if (fromQuery) return fromQuery;
+    var hash = String(window.location.hash || '').replace(/^#/, '');
+    var hashPlan = hash.match(/(?:^|[?&])plan=([^&]+)/i);
+    if (hashPlan) return normalizePlanInterest(decodeURIComponent(hashPlan[1]));
+    if (/enhanced/i.test(hash)) return 'enhanced';
+    if (/basic/i.test(hash) && /(get-started|plan)/i.test(hash)) return 'basic';
+    return '';
+  }
+
+  function writePlanToUrl(planKey) {
+    try {
+      var url = new URL(window.location.href);
+      url.searchParams.set('plan', planKey);
+      url.hash = 'get-started';
+      window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    } catch (e) {}
+  }
+
+  function syncPlanFromLocation() {
+    var planKey = planFromLocation();
+    if (planKey) applyPlanInterest(planKey);
+  }
+
+  document.querySelectorAll('[data-plan-interest]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var planKey = normalizePlanInterest(link.getAttribute('data-plan-interest'));
+      if (!planKey) return;
+      e.preventDefault();
+      applyPlanInterest(planKey);
+      writePlanToUrl(planKey);
+      var target = document.getElementById('get-started');
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (planSelect) planSelect.focus();
+    });
+  });
+
+  window.addEventListener('hashchange', syncPlanFromLocation);
+  syncPlanFromLocation();
+
+  if (window.RivaCampaign && typeof window.RivaCampaign.sync === 'function') {
+    window.RivaCampaign.sync();
+  }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (window.RivaCampaign && typeof window.RivaCampaign.sync === 'function') {
+      window.RivaCampaign.sync();
+    }
     var fd = new FormData(form);
     if ((fd.get('website_hp') || '').toString().trim() !== '') return;
     var payload = {
@@ -340,12 +417,28 @@
     ].filter(Boolean).join('\n');
 
     var mailtoUrl = 'mailto:growth@rivastrategies.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    statusText.textContent = 'Request prepared for ' + payload.company + ' (' + payload.plan + '). No payment has been taken. Send the prepared email to growth@rivastrategies.com or call 832-905-0570 to confirm scope and receive a QuickBooks recurring-payment invitation.';
+    statusText.textContent = 'This request has not been sent yet. Your email app should open with a prefilled message to growth@rivastrategies.com. Send that email yourself, or copy the summary below. No payment has been taken. Call 832-905-0570 to confirm scope and receive a QuickBooks recurring-payment invitation.';
+    if (briefText) briefText.textContent = body;
     var mailLink = document.getElementById('aio-mailto-link');
     if (mailLink) mailLink.setAttribute('href', mailtoUrl);
     statusBox.hidden = false;
     window.location.href = mailtoUrl;
   });
+
+  if (copyBtn && briefText) {
+    copyBtn.addEventListener('click', function () {
+      var text = briefText.textContent || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          if (copyStatus) copyStatus.textContent = 'Request details copied to clipboard.';
+        }, function () {
+          if (copyStatus) copyStatus.textContent = 'Select and copy the summary above.';
+        });
+      } else if (copyStatus) {
+        copyStatus.textContent = 'Select and copy the summary above.';
+      }
+    });
+  }
 })();
 
   </script>
