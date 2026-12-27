@@ -566,15 +566,14 @@
     /* 3. SHOW OUR ABILITIES LIVE (Multi-Vertical Showcase) */
     .vertical-tabs {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      overflow-x: auto;
       padding-bottom: 8px;
       margin-bottom: 28px;
-      scrollbar-width: none;
     }
-    .vertical-tabs::-webkit-scrollbar { display: none; }
     .vertical-tab {
-      flex: 0 0 auto;
+      flex: 0 1 auto;
+      max-width: 100%;
       font-family: var(--font-body);
       font-size: 14.5px;
       font-weight: 500;
@@ -584,6 +583,7 @@
       background: #ffffff;
       color: var(--ink-dark-muted);
       cursor: pointer;
+      white-space: nowrap;
       transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
     .vertical-tab:hover { color: var(--ink-dark); border-color: rgba(16, 21, 30, 0.28); }
@@ -672,6 +672,7 @@
       border-bottom: 1px solid var(--border-light);
     }
     .vertical-index-link {
+      min-width: 0;
       padding: 18px 16px 18px 0;
       text-decoration: none;
       display: flex;
@@ -680,8 +681,9 @@
       border-right: 1px solid var(--border-light);
       transition: color 0.18s ease;
     }
-    .vertical-index-link:not(:first-child) { padding-left: 16px; }
-    .vertical-index-link:last-child { border-right: 0; }
+    .vertical-index-link:not(:nth-child(4n+1)) { padding-left: 16px; }
+    .vertical-index-link:nth-child(4n) { border-right: 0; }
+    .vertical-index-link:nth-child(n+5) { border-top: 1px solid var(--border-light); }
     .vertical-index-link strong {
       font-family: var(--font-display);
       font-size: 15px;
@@ -1049,12 +1051,12 @@
       }
       .showcase-photo { min-height: 320px; }
       .vertical-index-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .vertical-index-link:nth-child(2) { border-right: 0; }
-      .vertical-index-link:nth-child(3), .vertical-index-link:nth-child(4) {
-        border-top: 1px solid var(--border-light);
-        padding-left: 0;
-      }
-      .vertical-index-link:nth-child(4) { padding-left: 16px; }
+      .vertical-index-link:nth-child(4n) { border-right: 1px solid var(--border-light); }
+      .vertical-index-link:nth-child(2n) { border-right: 0; }
+      .vertical-index-link:nth-child(4n+1) { padding-left: 16px; }
+      .vertical-index-link:nth-child(2n+1) { padding-left: 0; }
+      .vertical-index-link:nth-child(n+3) { border-top: 1px solid var(--border-light); }
+      .vertical-index-link:nth-child(n+5) { border-top: 1px solid var(--border-light); }
     }
 
     @media (max-width: 720px) {
@@ -1092,13 +1094,14 @@
         overflow: hidden;
         text-overflow: ellipsis;
       }
-      .vertical-index-strip { grid-template-columns: minmax(0, 1fr); }
-      .vertical-index-link {
-        border-right: 0;
-        padding: 14px 0 !important;
-        border-top: 1px solid var(--border-light);
+      .vertical-tab {
+        font-size: 13.5px;
+        padding: 10px 14px;
       }
-      .vertical-index-link:first-child { border-top: 0; }
+      .vertical-index-link {
+        padding-top: 14px;
+        padding-bottom: 14px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1254,7 +1257,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="showcase-heading">See How Riva Designs And Engineers For Your Industry</h2>
-          <p>Prospects should not have to guess what our firm can build for their category. Inspect live multi-section concepts from the Riva Design Menu across four core verticals.</p>
+          <p>Prospects should not have to guess what our firm can build for their category. Inspect live multi-section concepts from the Riva Design Menu across eight specialized verticals.</p>
         </div>
 
         <div class="vertical-tabs" role="tablist" aria-label="Industry Vertical Showcase">
@@ -1262,6 +1265,10 @@
           <button class="vertical-tab" type="button" role="tab" aria-selected="false" data-vertical="contractor">Contractor And Trades</button>
           <button class="vertical-tab" type="button" role="tab" aria-selected="false" data-vertical="outdoor">Outdoor Living And Marine</button>
           <button class="vertical-tab" type="button" role="tab" aria-selected="false" data-vertical="b2b">B2B And Industrial</button>
+          <button class="vertical-tab" type="button" role="tab" aria-selected="false" data-vertical="medical">Medical And MedSpa</button>
+          <button class="vertical-tab" type="button" role="tab" aria-selected="false" data-vertical="automotive">Automotive And Glass</button>
+          <button class="vertical-tab" type="button" role="tab" aria-selected="false" data-vertical="legal">Legal And Advisory</button>
+          <button class="vertical-tab" type="button" role="tab" aria-selected="false" data-vertical="realestate">Real Estate</button>
         </div>
 
         <div class="showcase-stage" role="tabpanel" aria-live="polite">
@@ -1303,6 +1310,22 @@
           <a class="vertical-index-link" href="https://riva-design-menu.vercel.app/b2b-firm/" target="_blank" rel="noopener noreferrer">
             <strong>B2B And Industrial Menu</strong>
             <span>Advisory, logistics, supply, industrial</span>
+          </a>
+          <a class="vertical-index-link" href="https://riva-design-menu.vercel.app/medical-medspa/" target="_blank" rel="noopener noreferrer">
+            <strong>Medical And MedSpa Menu</strong>
+            <span>Clinics, dental groups, medspas, aesthetics</span>
+          </a>
+          <a class="vertical-index-link" href="https://riva-design-menu.vercel.app/automotive-glass/" target="_blank" rel="noopener noreferrer">
+            <strong>Automotive And Glass Menu</strong>
+            <span>Auto glass, detailing, collision, fleet shops</span>
+          </a>
+          <a class="vertical-index-link" href="https://riva-design-menu.vercel.app/legal-accounting/" target="_blank" rel="noopener noreferrer">
+            <strong>Legal And Advisory Menu</strong>
+            <span>Law firms, CPAs, tax, wealth advisory</span>
+          </a>
+          <a class="vertical-index-link" href="https://riva-design-menu.vercel.app/real-estate/" target="_blank" rel="noopener noreferrer">
+            <strong>Real Estate Menu</strong>
+            <span>Luxury estates, coastal, modern, ranch</span>
           </a>
         </div>
       </div>
@@ -1801,6 +1824,66 @@
           liveUrl: 'https://riva-design-menu.vercel.app/b2b-firm/',
           liveText: 'Open B2B Firm Menu',
           divUrl: '/industries/manufacturing-logistics/',
+          divText: 'Explore Sector Practice'
+        },
+        medical: {
+          img: '/assets/redesign/medical-medspa-hero.webp',
+          alt: 'Marble hammam spa interior from the Riva Design Menu medical and medspa concepts',
+          title: 'Medical, Dental And MedSpa Concepts',
+          desc: 'Clinical authority paired with frictionless patient intake, treatment education, and high-trust conversion flows built for medical practices, dental groups, and aesthetic studios.',
+          specs: [
+            ['Design Directions', 'Four Distinct Visual Systems'],
+            ['Signature Focus', 'Patient Booking And Treatment Clarity'],
+            ['Sector Practice', 'Healthcare And Medical']
+          ],
+          liveUrl: 'https://riva-design-menu.vercel.app/medical-medspa/',
+          liveText: 'Open Medical Menu',
+          divUrl: '/industries/healthcare-medical/',
+          divText: 'Explore Sector Practice'
+        },
+        automotive: {
+          img: '/assets/redesign/automotive-glass-hero.webp',
+          alt: 'White Ford performance truck on a sunlit road from the Riva Design Menu automotive concepts',
+          title: 'Automotive, Auto Glass And Detailing Concepts',
+          desc: 'High-contrast shop authority paired with rapid quote estimators, mobile dispatch booking, and fleet service routing for auto glass, collision, and detailing operators.',
+          specs: [
+            ['Design Directions', 'Four Distinct Visual Systems'],
+            ['Signature Focus', 'Fast Quotes And Mobile Dispatch'],
+            ['Sector Practice', 'Local Field And Specialty Services']
+          ],
+          liveUrl: 'https://riva-design-menu.vercel.app/automotive-glass/',
+          liveText: 'Open Automotive Menu',
+          divUrl: '/industries/local-field-services/',
+          divText: 'Explore Sector Practice'
+        },
+        legal: {
+          img: '/assets/redesign/legal-accounting-hero.webp',
+          alt: 'Advisory desk with financial statements, cash, and a calculator from the Riva Design Menu legal concepts',
+          title: 'Law Firms, CPAs And Financial Advisory Concepts',
+          desc: 'Institutional restraint paired with practice-area clarity, credential proof, and confidential consultation intake built for trial firms, CPA practices, and wealth advisors.',
+          specs: [
+            ['Design Directions', 'Four Distinct Visual Systems'],
+            ['Signature Focus', 'Authority Proof And Confidential Intake'],
+            ['Sector Practice', 'Professional Services']
+          ],
+          liveUrl: 'https://riva-design-menu.vercel.app/legal-accounting/',
+          liveText: 'Open Legal And Advisory Menu',
+          divUrl: '/industries/professional-services/',
+          divText: 'Explore Sector Practice'
+        },
+        realestate: {
+          img: '/assets/redesign/real-estate-hero.webp',
+          alt: 'Coastal cliffside residence above the ocean from the Riva Design Menu real estate concepts',
+          title: 'Real Estate And Luxury Developments Concepts',
+          desc: 'Architectural photography paired with private tour scheduling, neighborhood positioning, and high-value listing showcases for luxury brokerages, ranches, and developments.',
+          specs: [
+            ['Design Directions', 'Four Distinct Visual Systems'],
+            ['Signature Focus', 'Private Showings And Listing Authority'],
+            ['Sector Practice', 'Real Estate And Development']
+          ],
+          liveUrl: 'https://riva-design-menu.vercel.app/real-estate/',
+          liveText: 'Open Real Estate Menu',
+          divUrl: '/industries/real-estate-development/',
           divText: 'Explore Sector Practice'
         }
       };
