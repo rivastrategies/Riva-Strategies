@@ -272,6 +272,9 @@
   if (!form) return;
 
   function buildBrief() {
+    if (window.RivaCampaign && typeof window.RivaCampaign.sync === 'function') {
+      window.RivaCampaign.sync();
+    }
     var fd = new FormData(form);
     var cid = (fd.get('campaign_id') || '').toString().trim();
     var lines = [

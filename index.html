@@ -1568,6 +1568,7 @@
   </footer>
 
   <script src="/assets/consent.js"></script>
+  <script src="/assets/redesign/flagship.js"></script>
   <script>
     (function () {
       'use strict';
@@ -1900,19 +1901,48 @@
             }
           }
           if (notes) {
-            notes.value = ['Scope Modeler Selection:', 'Vertical: ' + v.name, 'Primary Focus: ' + f.label, 'Investment Tier: ' + t.name, '', 'Additional context: '].join('\n');
+            var scopeStart = '--- Scope Modeler Summary ---';
+            var scopeEnd = '--- End Scope Modeler Summary ---';
+            var scopeBlock = [
+              scopeStart,
+              'Vertical: ' + v.name,
+              'Primary Focus: ' + f.label,
+              'Investment Tier: ' + t.name,
+              scopeEnd
+            ].join('\n');
+            var existing = notes.value || '';
+            var startIdx = existing.indexOf(scopeStart);
+            var endIdx = existing.indexOf(scopeEnd);
+            if (startIdx !== -1 && endIdx !== -1 && endIdx > startIdx) {
+              notes.value = existing.slice(0, startIdx) + scopeBlock + existing.slice(endIdx + scopeEnd.length);
+            } else if (!existing.trim()) {
+              notes.value = scopeBlock;
+            } else {
+              notes.value = existing.replace(/\s+$/, '') + '\n\n' + scopeBlock;
+            }
           }
           document.getElementById('consultation').scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth' });
           document.getElementById('f-name').focus();
         });
       }
 
-      /* Campaign ID (?cid= or ?utm_campaign=) capture -> uppercase hidden field */
-      var params = new URLSearchParams(window.location.search);
-      var rawCid = params.get('cid') || params.get('utm_campaign') || '';
-      var cleanCid = rawCid.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+      /* Campaign ID (?cid= or ?utm_campaign=) capture, persist, and restore */
       var cidField = document.getElementById('f-cid');
-      if (cidField && cleanCid) cidField.value = cleanCid;
+      var syncedCid = '';
+      if (window.RivaCampaign && typeof window.RivaCampaign.sync === 'function') {
+        syncedCid = window.RivaCampaign.sync() || '';
+      } else {
+        var params = new URLSearchParams(window.location.search);
+        var rawCid = params.get('cid') || params.get('utm_campaign') || '';
+        var cleanCid = String(rawCid).trim().toUpperCase().replace(/[^A-Z0-9-]/g, '');
+        if (/^[A-Z0-9]+(?:-[A-Z0-9]+){2,}$/.test(cleanCid)) {
+          try { sessionStorage.setItem('riva_cid', cleanCid); } catch (e) {}
+          syncedCid = cleanCid;
+        } else {
+          try { syncedCid = sessionStorage.getItem('riva_cid') || ''; } catch (e) { syncedCid = ''; }
+        }
+      }
+      if (cidField && syncedCid) cidField.value = syncedCid;
 
       /* Consultation Form Handler (preserves live mailto:growth@rivastrategies.com workflow) */
       var form = document.getElementById('review-form');
@@ -1925,6 +1955,9 @@
         form.addEventListener('submit', function (e) {
           e.preventDefault();
           if (!form.reportValidity()) return;
+          if (window.RivaCampaign && typeof window.RivaCampaign.sync === 'function') {
+            window.RivaCampaign.sync();
+          }
           var fd = new FormData(form);
           var company = String(fd.get('company') || '').trim();
           var cid = String(fd.get('cid') || '').trim();
