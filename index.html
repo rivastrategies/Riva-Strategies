@@ -667,7 +667,7 @@
     .vertical-index-strip {
       margin-top: 28px;
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       border-top: 1px solid var(--border-light);
       border-bottom: 1px solid var(--border-light);
     }
@@ -681,9 +681,9 @@
       border-right: 1px solid var(--border-light);
       transition: color 0.18s ease;
     }
-    .vertical-index-link:not(:nth-child(4n+1)) { padding-left: 16px; }
-    .vertical-index-link:nth-child(4n) { border-right: 0; }
-    .vertical-index-link:nth-child(n+5) { border-top: 1px solid var(--border-light); }
+    .vertical-index-link:not(:nth-child(3n+1)) { padding-left: 16px; }
+    .vertical-index-link:nth-child(3n) { border-right: 0; }
+    .vertical-index-link:nth-child(n+4) { border-top: 1px solid var(--border-light); }
     .vertical-index-link strong {
       font-family: var(--font-display);
       font-size: 15px;
@@ -1050,13 +1050,21 @@
         grid-template-columns: minmax(0, 1fr);
       }
       .showcase-photo { min-height: 320px; }
-      .vertical-index-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .vertical-index-link:nth-child(4n) { border-right: 1px solid var(--border-light); }
-      .vertical-index-link:nth-child(2n) { border-right: 0; }
-      .vertical-index-link:nth-child(4n+1) { padding-left: 16px; }
-      .vertical-index-link:nth-child(2n+1) { padding-left: 0; }
-      .vertical-index-link:nth-child(n+3) { border-top: 1px solid var(--border-light); }
-      .vertical-index-link:nth-child(n+5) { border-top: 1px solid var(--border-light); }
+      .vertical-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .vertical-tab {
+        width: 100%;
+        text-align: center;
+        padding-inline: 10px;
+        white-space: normal;
+      }
+      .vertical-index-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .vertical-index-link:nth-child(3n) { border-right: 0; }
+      .vertical-index-link:nth-child(3n+1) { padding-left: 0; }
+      .vertical-index-link:not(:nth-child(3n+1)) { padding-left: 16px; }
+      .vertical-index-link:nth-child(n+4) { border-top: 1px solid var(--border-light); }
     }
 
     @media (max-width: 720px) {
@@ -1094,14 +1102,23 @@
         overflow: hidden;
         text-overflow: ellipsis;
       }
+      .vertical-tabs {
+        display: flex;
+        flex-wrap: wrap;
+      }
       .vertical-tab {
+        width: auto;
         font-size: 13.5px;
         padding: 10px 14px;
       }
-      .vertical-index-link {
-        padding-top: 14px;
-        padding-bottom: 14px;
+      .vertical-index-strip { grid-template-columns: minmax(0, 1fr); }
+      .vertical-index-link,
+      .vertical-index-link:not(:nth-child(3n+1)),
+      .vertical-index-link:nth-child(3n+1) {
+        padding: 14px 0;
+        border-right: 0;
       }
+      .vertical-index-link:nth-child(n+2) { border-top: 1px solid var(--border-light); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1257,7 +1274,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="showcase-heading">See How Riva Designs And Engineers For Your Industry</h2>
-          <p>Prospects should not have to guess what our firm can build for their category. Inspect live multi-section concepts from the Riva Design Menu across eight specialized verticals.</p>
+          <p>Prospects should not have to guess what our firm can build for their category. Inspect live multi-section concepts from the Riva Design Menu across nine specialized verticals.</p>
         </div>
 
         <div class="vertical-tabs" role="tablist" aria-label="Industry Vertical Showcase">
@@ -1269,6 +1286,7 @@
           <button class="vertical-tab" type="button" role="tab" aria-selected="false" data-vertical="automotive">Automotive And Glass</button>
           <button class="vertical-tab" type="button" role="tab" aria-selected="false" data-vertical="legal">Legal And Advisory</button>
           <button class="vertical-tab" type="button" role="tab" aria-selected="false" data-vertical="realestate">Real Estate</button>
+          <button class="vertical-tab" type="button" role="tab" aria-selected="false" data-vertical="events">Events And Catering</button>
         </div>
 
         <div class="showcase-stage" role="tabpanel" aria-live="polite">
@@ -1326,6 +1344,10 @@
           <a class="vertical-index-link" href="https://riva-design-menu.vercel.app/real-estate/" target="_blank" rel="noopener noreferrer">
             <strong>Real Estate Menu</strong>
             <span>Luxury estates, coastal, modern, ranch</span>
+          </a>
+          <a class="vertical-index-link" href="https://riva-design-menu.vercel.app/events-catering/" target="_blank" rel="noopener noreferrer">
+            <strong>Events And Catering Menu</strong>
+            <span>Venues, catering, weddings, corporate events</span>
           </a>
         </div>
       </div>
@@ -1884,6 +1906,21 @@
           liveUrl: 'https://riva-design-menu.vercel.app/real-estate/',
           liveText: 'Open Real Estate Menu',
           divUrl: '/industries/real-estate-development/',
+          divText: 'Explore Sector Practice'
+        },
+        events: {
+          img: '/assets/redesign/events-catering-hero.webp',
+          alt: 'Candlelit banquet hall with dressed tables from the Riva Design Menu events and catering concepts',
+          title: 'Events, Catering And Venues Concepts',
+          desc: 'Editorial venue atmosphere paired with guest-count package estimators, tasting builders, and corporate event routing built for caterers, estate venues, and planners.',
+          specs: [
+            ['Design Directions', 'Four Distinct Visual Systems'],
+            ['Signature Focus', 'Guest Estimators And Private Bookings'],
+            ['Sector Practice', 'Events And Hospitality']
+          ],
+          liveUrl: 'https://riva-design-menu.vercel.app/events-catering/',
+          liveText: 'Open Events Menu',
+          divUrl: '/industries/hospitality-food-service/',
           divText: 'Explore Sector Practice'
         }
       };
