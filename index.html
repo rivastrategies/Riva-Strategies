@@ -1050,6 +1050,16 @@
         grid-template-columns: minmax(0, 1fr);
       }
       .showcase-photo { min-height: 320px; }
+      .vertical-tabs {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .vertical-tab {
+        width: 100%;
+        text-align: center;
+        padding-inline: 10px;
+        white-space: normal;
+      }
       .vertical-index-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .vertical-index-link:nth-child(3n) { border-right: 0; }
       .vertical-index-link:nth-child(3n+1) { padding-left: 0; }
@@ -1092,7 +1102,12 @@
         overflow: hidden;
         text-overflow: ellipsis;
       }
+      .vertical-tabs {
+        display: flex;
+        flex-wrap: wrap;
+      }
       .vertical-tab {
+        width: auto;
         font-size: 13.5px;
         padding: 10px 14px;
       }
