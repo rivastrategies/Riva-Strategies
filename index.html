@@ -565,25 +565,26 @@
 
     /* 3. SHOW OUR ABILITIES LIVE (Multi-Vertical Showcase) */
     .vertical-tabs {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       gap: 8px;
       padding-bottom: 8px;
       margin-bottom: 28px;
     }
     .vertical-tab {
-      flex: 0 1 auto;
+      width: 100%;
       max-width: 100%;
       font-family: var(--font-body);
       font-size: 14.5px;
       font-weight: 500;
-      padding: 12px 18px;
+      padding: 12px 10px;
       border-radius: 10px;
       border: 1px solid var(--border-light);
       background: #ffffff;
       color: var(--ink-dark-muted);
       cursor: pointer;
-      white-space: nowrap;
+      text-align: center;
+      white-space: normal;
       transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
     }
     .vertical-tab:hover { color: var(--ink-dark); border-color: rgba(16, 21, 30, 0.28); }
@@ -667,13 +668,13 @@
     .vertical-index-strip {
       margin-top: 28px;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       border-top: 1px solid var(--border-light);
       border-bottom: 1px solid var(--border-light);
     }
     .vertical-index-link {
       min-width: 0;
-      padding: 18px 16px 18px 0;
+      padding: 18px 14px 18px 0;
       text-decoration: none;
       display: flex;
       flex-direction: column;
@@ -681,18 +682,20 @@
       border-right: 1px solid var(--border-light);
       transition: color 0.18s ease;
     }
-    .vertical-index-link:not(:nth-child(3n+1)) { padding-left: 16px; }
-    .vertical-index-link:nth-child(3n) { border-right: 0; }
-    .vertical-index-link:nth-child(n+4) { border-top: 1px solid var(--border-light); }
+    .vertical-index-link:not(:nth-child(5n+1)) { padding-left: 14px; }
+    .vertical-index-link:nth-child(5n) { border-right: 0; }
+    .vertical-index-link:nth-child(n+6) { border-top: 1px solid var(--border-light); }
     .vertical-index-link strong {
       font-family: var(--font-display);
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 500;
       color: var(--ink-dark);
+      line-height: 1.3;
     }
     .vertical-index-link span {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--ink-dark-muted);
+      line-height: 1.4;
     }
     .vertical-index-link:hover strong { color: var(--accent); }
 
@@ -1052,7 +1055,7 @@
       .showcase-photo { min-height: 320px; }
       .vertical-tabs {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .vertical-tab {
         width: 100%;
@@ -1060,11 +1063,13 @@
         padding-inline: 10px;
         white-space: normal;
       }
-      .vertical-index-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .vertical-index-link:nth-child(3n) { border-right: 0; }
-      .vertical-index-link:nth-child(3n+1) { padding-left: 0; }
-      .vertical-index-link:not(:nth-child(3n+1)) { padding-left: 16px; }
-      .vertical-index-link:nth-child(n+4) { border-top: 1px solid var(--border-light); }
+      .vertical-index-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .vertical-index-link:nth-child(5n) { border-right: 1px solid var(--border-light); }
+      .vertical-index-link:nth-child(2n) { border-right: 0; }
+      .vertical-index-link:nth-child(5n+1) { padding-left: 14px; }
+      .vertical-index-link:nth-child(2n+1) { padding-left: 0; }
+      .vertical-index-link:not(:nth-child(2n+1)) { padding-left: 16px; }
+      .vertical-index-link:nth-child(n+3) { border-top: 1px solid var(--border-light); }
     }
 
     @media (max-width: 720px) {
@@ -1103,22 +1108,28 @@
         text-overflow: ellipsis;
       }
       .vertical-tabs {
-        display: flex;
-        flex-wrap: wrap;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .vertical-tab {
-        width: auto;
+        width: 100%;
         font-size: 13.5px;
-        padding: 10px 14px;
+        padding: 10px 12px;
       }
-      .vertical-index-strip { grid-template-columns: minmax(0, 1fr); }
+      .vertical-index-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .vertical-index-link,
-      .vertical-index-link:not(:nth-child(3n+1)),
-      .vertical-index-link:nth-child(3n+1) {
-        padding: 14px 0;
-        border-right: 0;
+      .vertical-index-link:not(:nth-child(2n+1)),
+      .vertical-index-link:nth-child(2n+1),
+      .vertical-index-link:nth-child(5n+1) {
+        padding: 14px 12px 14px 0;
+        border-right: 1px solid var(--border-light);
       }
-      .vertical-index-link:nth-child(n+2) { border-top: 1px solid var(--border-light); }
+      .vertical-index-link:nth-child(2n) { border-right: 0; padding-right: 0; }
+      .vertical-index-link:nth-child(2n+1) { padding-left: 0; }
+      .vertical-index-link:not(:nth-child(2n+1)) { padding-left: 12px; }
+      .vertical-index-link:nth-child(n+3) { border-top: 1px solid var(--border-light); }
+      .vertical-index-link strong { font-size: 14px; }
+      .vertical-index-link span { font-size: 12px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1274,7 +1285,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="showcase-heading">See How Riva Designs And Engineers For Your Industry</h2>
-          <p>Prospects should not have to guess what our firm can build for their category. Inspect live multi-section concepts from the Riva Design Menu across nine specialized verticals.</p>
+          <p id="showcase-intro">Prospects should not have to guess what our firm can build for their category. Inspect live multi-section concepts from the Riva Design Menu across <span data-vertical-count-word>ten</span> specialized verticals.</p>
         </div>
 
         <div class="vertical-tabs" role="tablist" aria-label="Industry Vertical Showcase">
@@ -1287,6 +1298,7 @@
           <button class="vertical-tab" type="button" role="tab" aria-selected="false" data-vertical="legal">Legal And Advisory</button>
           <button class="vertical-tab" type="button" role="tab" aria-selected="false" data-vertical="realestate">Real Estate</button>
           <button class="vertical-tab" type="button" role="tab" aria-selected="false" data-vertical="events">Events And Catering</button>
+          <button class="vertical-tab" type="button" role="tab" aria-selected="false" data-vertical="homeservices">Home Services</button>
         </div>
 
         <div class="showcase-stage" role="tabpanel" aria-live="polite">
@@ -1348,6 +1360,10 @@
           <a class="vertical-index-link" href="https://riva-design-menu.vercel.app/events-catering/" target="_blank" rel="noopener noreferrer">
             <strong>Events And Catering Menu</strong>
             <span>Venues, catering, weddings, corporate events</span>
+          </a>
+          <a class="vertical-index-link" href="https://riva-design-menu.vercel.app/home-services/" target="_blank" rel="noopener noreferrer">
+            <strong>Home Services Menu</strong>
+            <span>Roofing, solar, foundations, pest control</span>
           </a>
         </div>
       </div>
@@ -1922,8 +1938,30 @@
           liveText: 'Open Events Menu',
           divUrl: '/industries/hospitality-food-service/',
           divText: 'Explore Sector Practice'
+        },
+        homeservices: {
+          img: '/assets/redesign/home-services-hero.webp',
+          alt: 'Roofers installing a solar array on a shingled roof from the Riva Design Menu home services concepts',
+          title: 'Home Services Concepts',
+          desc: 'Websites for roofing, solar, foundation repair, and pest control companies, with estimate tools, service area details, and booking for inspections.',
+          specs: [
+            ['Design Directions', 'Four Distinct Visual Systems'],
+            ['Signature Focus', 'Estimates And Inspection Bookings'],
+            ['Sector Practice', 'Home Services']
+          ],
+          liveUrl: 'https://riva-design-menu.vercel.app/home-services/',
+          liveText: 'Open Home Services Menu',
+          divUrl: '/industries/local-field-services/',
+          divText: 'Explore Sector Practice'
         }
       };
+
+      var verticalCount = document.querySelectorAll('.vertical-tab').length;
+      var verticalCountWords = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+      var verticalCountWord = verticalCountWords[verticalCount] || String(verticalCount);
+      document.querySelectorAll('[data-vertical-count-word]').forEach(function (el) {
+        el.textContent = verticalCountWord;
+      });
 
       var vTabs = document.querySelectorAll('.vertical-tab');
       vTabs.forEach(function (tab) {
