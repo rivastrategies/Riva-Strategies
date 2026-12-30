@@ -1,0 +1,27 @@
+name = "riva-lead-endpoint"
+main = "src/index.js"
+compatibility_date = "2026-12-30"
+workers_dev = true
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+
+[vars]
+ALLOWED_ORIGINS = "https://rivastrategies.com,https://rivastrategies.github.io"
+LEAD_TO = "jordan@rivastrategies.com"
+LEAD_FROM = "leads@rivastrategies.com"
+RATE_LIMIT_MAX = "8"
+RATE_LIMIT_WINDOW_SEC = "600"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "riva-leads"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+
+[[send_email]]
+name = "LEAD_MAILER"
+destination_address = "jordan@rivastrategies.com"
+allowed_sender_addresses = ["leads@rivastrategies.com"]

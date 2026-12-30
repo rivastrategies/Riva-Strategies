@@ -22,6 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="canonical" href="https://rivastrategies.com/aio/">
   <link rel="stylesheet" href="/assets/redesign/flagship.css">
   <style>
   .aio-slider-wrap { border: 1px solid var(--border-dark); border-radius: var(--radius-outer); background: var(--bg-graphite); padding: clamp(20px, 3vw, 32px); }
@@ -57,7 +58,7 @@
         <a href="/industries/">Industries</a>
         <a href="/about-us/">About Us</a>
         <a href="/riva-pr/">RivaPR</a>
-        <a href="/rivaaio/" aria-current="page">RivaAIO</a>
+        <a href="/aio/" aria-current="page">RivaAIO</a>
         <a href="/reviews/">Reviews</a>
         <a href="/contact/">Contact</a>
       </nav>
@@ -74,7 +75,7 @@
       <a href="/industries/">Industries</a>
       <a href="/about-us/">About Us</a>
       <a href="/riva-pr/">RivaPR</a>
-      <a href="/rivaaio/">RivaAIO</a>
+      <a href="/aio/">RivaAIO</a>
       <a href="/reviews/">Reviews</a>
       <a href="/contact/">Contact</a>
       <a href="/press/">Press</a>
@@ -200,7 +201,7 @@
           <p class="section-intro">Start your subscription request, or ask us to help you choose. No payment is taken through this form. Scope and terms are confirmed before you receive a QuickBooks recurring-payment invitation.</p>
         </div>
 
-        <form class="form-panel" id="aio-signup-form">
+        <form class="form-panel" id="aio-signup-form" data-lead-form="aio_signup" data-status-box="aio-status-box" data-success-message="Thank you. Riva Strategies received your RivaAIO request. No payment has been taken. Scope and terms are confirmed before any QuickBooks invitation.">
           <input type="hidden" name="campaign_id" value="">
           <div style="position:absolute;left:-9999px;" aria-hidden="true"><label>Leave Empty<input type="text" name="website_hp" tabindex="-1" autocomplete="off"></label></div>
           <div class="form-grid">
@@ -230,23 +231,20 @@
             <div class="field field-full"><label for="a-markets">Priority Services And Markets</label><input id="a-markets" name="markets" type="text" required></div>
             <div class="field field-full"><label for="a-notes">What Would You Like To Improve? (Optional)</label><textarea id="a-notes" name="notes"></textarea></div>
           </div>
-          <p class="form-note">Clicking Prepare Subscription Request Email opens a prefilled email to growth@rivastrategies.com and shows a copyable summary. Send that email yourself to complete the request. No payment is taken on this page. By preparing a request, you agree Riva Strategies may use these details to evaluate and respond. Review our <a href="/privacy-policy/" style="color:var(--accent);text-decoration:underline;">Privacy Policy</a>.</p>
+          <p class="form-note">Submitting this form sends your request to Riva Strategies. No payment is taken on this page. By sending a request, you agree Riva Strategies may use these details to evaluate and respond. Review our <a href="/privacy-policy/" style="color:var(--accent);text-decoration:underline;">Privacy Policy</a>.</p>
           <p class="aio-offer-line-form">Q1 Offer: $250/mo for 12 months, available through March 31, 2027.</p>
           <div class="form-actions">
-            <button class="btn btn-primary" type="submit">Prepare Subscription Request Email</button>
+            <button class="btn btn-primary" type="submit">Request Subscription Setup</button>
             <a class="btn btn-ghost-light" href="tel:+18329050570">Call 832-905-0570</a>
           </div>
         </form>
 
-        <div class="brief-box" id="aio-status-box" hidden>
-          <h3>Subscription Request Prepared</h3>
-          <p class="form-note" id="aio-status-text"></p>
-          <pre id="aio-brief-text"></pre>
+        <div class="brief-box" id="aio-status-box" hidden role="status" aria-live="polite">
+          <h3 data-status-heading>Request Received</h3>
+          <p class="form-note" id="aio-status-text" data-status-text></p>
           <div class="form-actions">
-            <button class="btn btn-primary" type="button" id="aio-copy-brief-btn">Copy Request Details</button>
-            <a class="btn btn-ghost-light" id="aio-mailto-link" href="mailto:growth@rivastrategies.com">Open Email App</a>
+            <a class="btn btn-ghost-light" data-mailto-fallback hidden style="display:none;" href="mailto:growth@rivastrategies.com">Email The Request Instead</a>
           </div>
-          <p class="form-note" id="aio-copy-status" aria-live="polite"></p>
         </div>
       </div>
     </section>
@@ -277,8 +275,8 @@
           <h3>Divisions</h3>
           <ul>
             <li><a href="/riva-pr/">RivaPR</a></li>
-            <li><a href="/rivaaio/">RivaAIO</a></li>
-            <li><a href="/riva-hospitality-partners/">Riva Hospitality Partners</a></li>
+            <li><a href="/aio/">RivaAIO</a></li>
+            <li><a href="/rivahospitality/">Riva Hospitality Partners</a></li>
             <li><a href="/riva-service-partners/">Riva Service Partners</a></li>
             <li><a href="/riva-reps/">Riva Represents</a></li>
             <li><a href="/riva-revenue-audit/">Riva Audits</a></li>
@@ -309,6 +307,7 @@
   </footer>
 
   <script src="/assets/redesign/flagship.js"></script>
+  <script src="/assets/lead-form.js"></script>
   <script>
 
 (function () {
@@ -328,11 +327,6 @@
   }
 
   var form = document.getElementById('aio-signup-form');
-  var statusBox = document.getElementById('aio-status-box');
-  var statusText = document.getElementById('aio-status-text');
-  var briefText = document.getElementById('aio-brief-text');
-  var copyBtn = document.getElementById('aio-copy-brief-btn');
-  var copyStatus = document.getElementById('aio-copy-status');
   var planSelect = document.getElementById('a-plan');
   if (!form) return;
 
@@ -403,61 +397,11 @@
     window.RivaCampaign.sync();
   }
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
+  form.addEventListener('submit', function () {
     if (window.RivaCampaign && typeof window.RivaCampaign.sync === 'function') {
       window.RivaCampaign.sync();
     }
-    var fd = new FormData(form);
-    if ((fd.get('website_hp') || '').toString().trim() !== '') return;
-    var payload = {
-      name: (fd.get('name') || '').toString().trim(),
-      email: (fd.get('email') || '').toString().trim(),
-      company: (fd.get('company') || '').toString().trim(),
-      website: (fd.get('website') || '').toString().trim(),
-      revenue: (fd.get('revenue') || '').toString().trim(),
-      plan: (fd.get('plan') || '').toString().trim(),
-      markets: (fd.get('markets') || '').toString().trim(),
-      notes: (fd.get('notes') || '').toString().trim(),
-      campaign_id: (fd.get('campaign_id') || '').toString().trim()
-    };
-    var subject = 'RivaAIO Subscription Request: ' + payload.company + ' (' + payload.plan + ')';
-    var body = [
-      'RivaAIO Subscription Setup Request',
-      'Full Name: ' + payload.name,
-      'Work Email: ' + payload.email,
-      'Company: ' + payload.company,
-      'Website: ' + payload.website,
-      'Annual Company Revenue: ' + payload.revenue,
-      'Plan Interest: ' + payload.plan,
-      'Priority Services And Markets: ' + payload.markets,
-      'Notes: ' + (payload.notes || 'None'),
-      payload.campaign_id ? ('Campaign ID: ' + payload.campaign_id) : ''
-    ].filter(Boolean).join('\n');
-
-    var mailtoUrl = 'mailto:growth@rivastrategies.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    statusText.textContent = 'This request has not been sent yet. Your email app should open with a prefilled message to growth@rivastrategies.com. Send that email yourself, or copy the summary below. No payment has been taken. Call 832-905-0570 to confirm scope and receive a QuickBooks recurring-payment invitation.';
-    if (briefText) briefText.textContent = body;
-    var mailLink = document.getElementById('aio-mailto-link');
-    if (mailLink) mailLink.setAttribute('href', mailtoUrl);
-    statusBox.hidden = false;
-    window.location.href = mailtoUrl;
   });
-
-  if (copyBtn && briefText) {
-    copyBtn.addEventListener('click', function () {
-      var text = briefText.textContent || '';
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () {
-          if (copyStatus) copyStatus.textContent = 'Request details copied to clipboard.';
-        }, function () {
-          if (copyStatus) copyStatus.textContent = 'Select and copy the summary above.';
-        });
-      } else if (copyStatus) {
-        copyStatus.textContent = 'Select and copy the summary above.';
-      }
-    });
-  }
 })();
 
   </script>

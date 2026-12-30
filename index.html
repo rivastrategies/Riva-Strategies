@@ -1160,6 +1160,7 @@
       .dock-label-short { display: inline; }
     }
   </style>
+  <link rel="canonical" href="https://rivastrategies.com/">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip To Main Content</a>
@@ -1175,7 +1176,7 @@
         <a href="#showcase">Live Work</a>
         <a href="#modeler">Scope Modeler</a>
         <a href="/riva-pr/">RivaPR</a>
-        <a href="/rivaaio/">RivaAIO</a>
+        <a href="/aio/">RivaAIO</a>
         <a href="/reviews/">Reviews</a>
         <a href="/contact/">Contact</a>
       </nav>
@@ -1195,7 +1196,7 @@
       <a href="/services/">Services</a>
       <a href="/industries/">Industries</a>
       <a href="/riva-pr/">RivaPR</a>
-      <a href="/rivaaio/">RivaAIO</a>
+      <a href="/aio/">RivaAIO</a>
       <a href="/reviews/">Reviews</a>
       <a href="/press/">Press</a>
       <a href="/contact/">Contact</a>
@@ -1335,7 +1336,7 @@
             </div>
             <div class="showcase-actions">
               <a class="btn btn-primary" id="sc-live-link" href="/webdesign/hospitality/" target="_blank" rel="noopener noreferrer">Open Hospitality Menu</a>
-              <a class="btn btn-ghost-dark" id="sc-division-link" href="/riva-hospitality-partners/">View Division Page</a>
+              <a class="btn btn-ghost-dark" id="sc-division-link" href="/rivahospitality/">View Division Page</a>
             </div>
           </div>
         </div>
@@ -1497,8 +1498,8 @@
                 <p>Dedicated operating divisions cover hospitality, local service trades, public relations, AI search optimization, and talent representation.</p>
                 <div class="inline-links">
                   <a href="/riva-pr/">RivaPR</a>
-                  <a href="/rivaaio/">RivaAIO</a>
-                  <a href="/riva-hospitality-partners/">Hospitality Partners</a>
+                  <a href="/aio/">RivaAIO</a>
+                  <a href="/rivahospitality/">Hospitality Partners</a>
                   <a href="/riva-service-partners/">Service Partners</a>
                   <a href="/riva-reps/">Riva Represents</a>
                 </div>
@@ -1546,8 +1547,9 @@
             </ul>
           </div>
 
-          <form class="intake-form" id="review-form" novalidate>
+          <form class="intake-form" id="review-form" data-lead-form="growth_review" data-status-box="form-confirm" data-success-event="growth_review_email_draft_open" data-success-message="Thank you. Riva Strategies received your Growth Systems Review request and will follow up." novalidate>
             <input type="hidden" name="cid" id="f-cid" value="">
+            <div style="position:absolute;left:-9999px;" aria-hidden="true"><label>Leave Empty<input type="text" name="website_hp" tabindex="-1" autocomplete="off"></label></div>
             <div class="form-row">
               <div class="field">
                 <label for="f-name">Your Name</label>
@@ -1585,19 +1587,15 @@
             </div>
 
             <div class="form-actions">
-              <button type="submit" class="btn btn-primary" id="intake-submit">Prepare Review Email</button>
+              <button type="submit" class="btn btn-primary" id="intake-submit">Send Review Request</button>
               <a class="btn btn-ghost-light" href="tel:+18329050570">Call 832-905-0570</a>
             </div>
             <p class="form-trust">Your details are used solely to review and respond to this inquiry. See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
 
-            <div class="form-confirm" id="form-confirm" hidden>
-              <p style="margin:0 0 10px;font-size:14px;font-weight:500;">Your review brief is ready. Your email client has been pre-filled, or copy the brief below and send it to <a href="mailto:growth@rivastrategies.com">growth@rivastrategies.com</a>.</p>
-              <label for="intake-summary" class="skip-link">Prepared Review Request</label>
-              <textarea id="intake-summary" rows="8" readonly></textarea>
-              <div class="form-actions" style="margin-top:12px;">
-                <button type="button" class="btn btn-ghost-light" id="intake-copy">Copy Brief</button>
-                <span id="intake-copy-status" style="font-size:13.5px;color:var(--ink-dark-muted);" aria-live="polite"></span>
-              </div>
+            <div class="form-confirm" id="form-confirm" hidden role="status" aria-live="polite">
+              <p data-status-heading style="margin:0 0 10px;font-size:16px;font-weight:600;">Request Received</p>
+              <p data-status-text style="margin:0 0 10px;font-size:14px;font-weight:500;"></p>
+              <p style="margin:0;"><a data-mailto-fallback hidden style="display:none;" href="mailto:growth@rivastrategies.com">Email The Request Instead</a></p>
             </div>
           </form>
         </div>
@@ -1637,8 +1635,8 @@
           <h3>Divisions</h3>
           <ul>
             <li><a href="/riva-pr/">RivaPR</a></li>
-            <li><a href="/rivaaio/">RivaAIO</a></li>
-            <li><a href="/riva-hospitality-partners/">Riva Hospitality Partners</a></li>
+            <li><a href="/aio/">RivaAIO</a></li>
+            <li><a href="/rivahospitality/">Riva Hospitality Partners</a></li>
             <li><a href="/riva-service-partners/">Riva Service Partners</a></li>
             <li><a href="/riva-reps/">Riva Represents</a></li>
           </ul>
@@ -1669,6 +1667,7 @@
 
   <script src="/assets/consent.js"></script>
   <script src="/assets/redesign/flagship.js"></script>
+  <script src="/assets/lead-form.js"></script>
   <script>
     (function () {
       'use strict';
@@ -1760,7 +1759,7 @@
           title: 'Local SEO And RivaAIO',
           desc: 'Buyers now compare providers across Google Search, Google Maps, and AI answer engines. We structure technical schema, local landing pages, and verified citation signals so your company shows up where high-intent decisions happen.',
           feeds: 'Consistent inbound search demand and stronger citation authority across AI answers.',
-          linkHref: '/rivaaio/',
+          linkHref: '/aio/',
           linkText: 'Explore RivaAIO',
           items: [
             'Technical site architecture, structured schema, and local service-area pages',
@@ -1842,7 +1841,7 @@
           ],
           liveUrl: '/webdesign/hospitality/',
           liveText: 'Open Hospitality Menu',
-          divUrl: '/riva-hospitality-partners/',
+          divUrl: '/rivahospitality/',
           divText: 'View Division Page'
         },
         contractor: {
@@ -2156,61 +2155,6 @@
       }
       if (cidField && syncedCid) cidField.value = syncedCid;
 
-      /* Consultation Form Handler (preserves live mailto:growth@rivastrategies.com workflow) */
-      var form = document.getElementById('review-form');
-      var confirmBox = document.getElementById('form-confirm');
-      var summaryEl = document.getElementById('intake-summary');
-      var copyBtn = document.getElementById('intake-copy');
-      var copyStatus = document.getElementById('intake-copy-status');
-
-      if (form) {
-        form.addEventListener('submit', function (e) {
-          e.preventDefault();
-          if (!form.reportValidity()) return;
-          if (window.RivaCampaign && typeof window.RivaCampaign.sync === 'function') {
-            window.RivaCampaign.sync();
-          }
-          var fd = new FormData(form);
-          var company = String(fd.get('company') || '').trim();
-          var cid = String(fd.get('cid') || '').trim();
-          var lines = [
-            'Growth Systems Review Request',
-            'Name: ' + String(fd.get('name') || '').trim(),
-            'Work Email: ' + String(fd.get('email') || '').trim(),
-            'Company: ' + company,
-            'Website: ' + (String(fd.get('website') || '').trim() || 'Not Provided'),
-            'Primary Focus: ' + String(fd.get('constraint') || '').trim(),
-            'Campaign ID: ' + (cid || 'DIRECT'),
-            '',
-            'Notes:',
-            String(fd.get('notes') || '').trim() || 'None provided.'
-          ];
-          var bodyText = lines.join('\n');
-          if (summaryEl) summaryEl.value = bodyText;
-          if (confirmBox) confirmBox.hidden = false;
-          if (window.RivaConsent && typeof window.RivaConsent.event === 'function') {
-            window.RivaConsent.event('growth_review_email_draft_open', { form_id: 'growth_review', campaign_id: cid || 'DIRECT' });
-          }
-          var subject = 'Growth Systems Review Request From ' + (company || 'Prospective Client') + (cid ? ' [' + cid + ']' : '');
-          window.location.href = 'mailto:growth@rivastrategies.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(bodyText);
-        });
-      }
-
-      if (copyBtn && summaryEl) {
-        copyBtn.addEventListener('click', function () {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(summaryEl.value).then(function () {
-              copyStatus.textContent = 'Brief copied to clipboard.';
-            }, function () {
-              summaryEl.select();
-              copyStatus.textContent = 'Select and copy the brief above.';
-            });
-          } else {
-            summaryEl.select();
-            copyStatus.textContent = 'Select and copy the brief above.';
-          }
-        });
-      }
     })();
   </script>
 </body>
