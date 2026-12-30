@@ -190,6 +190,61 @@
       white-space: nowrap;
     }
     .primary-nav a:hover, .primary-nav a:focus-visible { color: var(--ink-light); }
+    .nav-dropdown { position: relative; }
+    .nav-dropdown-toggle {
+      appearance: none;
+      background: none;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      color: var(--ink-light-muted);
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .nav-dropdown-toggle:hover,
+    .nav-dropdown-toggle:focus-visible,
+    .nav-dropdown-toggle[aria-expanded="true"] { color: var(--ink-light); }
+    .nav-dropdown-toggle::after {
+      content: '';
+      display: inline-block;
+      width: 0;
+      height: 0;
+      margin-left: 6px;
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-top: 5px solid currentColor;
+      vertical-align: middle;
+    }
+    .nav-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 12px);
+      left: 0;
+      min-width: 260px;
+      padding: 10px;
+      background: rgba(9, 12, 17, 0.98);
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      z-index: 920;
+      display: grid;
+      gap: 2px;
+    }
+    .nav-dropdown-menu[hidden] { display: none; }
+    .nav-dropdown-menu a {
+      display: flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: var(--ink-light);
+    }
+    .nav-dropdown-menu a:hover,
+    .nav-dropdown-menu a:focus-visible {
+      background: rgba(255, 255, 255, 0.08);
+    }
 
     .header-actions {
       display: flex;
@@ -268,6 +323,15 @@
       padding: 10px 0;
       border-bottom: 1px solid var(--border-dark);
     }
+    .mobile-nav-label {
+      grid-column: 1 / -1;
+      margin: 8px 0 0;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-light-muted);
+    }
 
     /* 1. HERO (100dvh, Swiss Grid, Full-Bleed Architectural Frame, Zero Voids) */
     .hero {
@@ -280,7 +344,7 @@
       justify-content: space-between;
       overflow: hidden;
       padding-top: 96px;
-      padding-bottom: 112px;
+      padding-bottom: 168px;
     }
     .hero-media {
       position: absolute;
@@ -1149,6 +1213,60 @@
       .vertical-index-link span { font-size: 12px; }
     }
 
+    /* Compact cookie bar so homepage hero copy stays readable on desktop */
+    .riva-consent {
+      padding: 0 !important;
+      background: transparent !important;
+    }
+    .riva-consent__panel {
+      max-width: none !important;
+      margin: 0 !important;
+      display: flex !important;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 18px;
+      padding: 10px 20px !important;
+      border-left: 0 !important;
+      border-right: 0 !important;
+      border-bottom: 0 !important;
+      box-shadow: 0 -8px 24px rgba(8, 27, 69, 0.16) !important;
+    }
+    .riva-consent__title {
+      margin: 0 !important;
+      font-size: 0.95rem !important;
+      flex: 0 0 auto;
+    }
+    .riva-consent p {
+      margin: 0 !important;
+      font-size: 0.9rem !important;
+      line-height: 1.4 !important;
+      flex: 1 1 280px;
+    }
+    .riva-consent__actions {
+      margin-top: 0 !important;
+      flex: 0 0 auto;
+    }
+    .riva-consent__actions button {
+      min-height: 40px !important;
+      min-width: 6.5rem !important;
+      padding: 0.45rem 0.9rem !important;
+    }
+    @media (min-width: 981px) {
+      .hero { padding-bottom: 148px; }
+    }
+    @media (max-width: 720px) {
+      .hero { padding-bottom: 228px; }
+      .riva-consent__actions {
+        width: 100%;
+        display: flex !important;
+        flex-direction: row !important;
+      }
+      .riva-consent__actions button {
+        flex: 1 1 0;
+        width: auto !important;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; animation: none !important; }
@@ -1175,8 +1293,17 @@
         <a href="#system">The System</a>
         <a href="#showcase">Live Work</a>
         <a href="#modeler">Scope Modeler</a>
-        <a href="/riva-pr/">RivaPR</a>
-        <a href="/aio/">RivaAIO</a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-toggle" type="button" id="nav-divisions-btn" aria-expanded="false" aria-controls="nav-divisions-menu">Divisions</button>
+          <div class="nav-dropdown-menu" id="nav-divisions-menu" hidden>
+            <a href="/riva-service-partners/">Riva Service Partners</a>
+            <a href="/rivahospitality/">Riva Hospitality Partners</a>
+            <a href="/riva-reps/">Riva Represents</a>
+            <a href="/riva-pr/">RivaPR</a>
+            <a href="/aio/">RivaAIO</a>
+            <a href="/riva-revenue-audit/">Riva Audits</a>
+          </div>
+        </div>
         <a href="/reviews/">Reviews</a>
         <a href="/contact/">Contact</a>
       </nav>
@@ -1195,8 +1322,13 @@
       <a href="#modeler">Scope Modeler</a>
       <a href="/services/">Services</a>
       <a href="/industries/">Industries</a>
+      <p class="mobile-nav-label">Divisions</p>
+      <a href="/riva-service-partners/">Riva Service Partners</a>
+      <a href="/rivahospitality/">Riva Hospitality Partners</a>
+      <a href="/riva-reps/">Riva Represents</a>
       <a href="/riva-pr/">RivaPR</a>
       <a href="/aio/">RivaAIO</a>
+      <a href="/riva-revenue-audit/">Riva Audits</a>
       <a href="/reviews/">Reviews</a>
       <a href="/press/">Press</a>
       <a href="/contact/">Contact</a>
@@ -1303,7 +1435,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="showcase-heading">See How Riva Designs And Engineers For Your Industry</h2>
-          <p id="showcase-intro">Prospects should not have to guess what our firm can build for their category. Inspect live multi-section concepts from the Riva Design Menu across <span data-vertical-count-word>eleven</span> specialized verticals.</p>
+          <p id="showcase-intro">These are Concept Samples from the Riva Design Menu, not live client businesses. Open a vertical to inspect the sample sites across <span data-vertical-count-word>eleven</span> specialized categories.</p>
         </div>
 
         <div class="vertical-tabs" role="tablist" aria-label="Industry Vertical Showcase">
@@ -1326,9 +1458,10 @@
           </div>
           <div class="showcase-copy">
             <div>
-              <h3 id="sc-title">Hospitality And Dining Concepts</h3>
+              <h3 id="sc-title">Hospitality And Dining Concept Samples</h3>
               <p id="sc-desc">Editorial atmosphere paired with direct reservation paths, private dining inquiry flows, and fast mobile menus built for restaurants, bars, and multi-unit hospitality groups.</p>
               <ul class="showcase-specs" id="sc-specs">
+                <li><span>Sample Type</span><strong>Concept Sample</strong></li>
                 <li><span>Design Directions</span><strong>Four Distinct Visual Systems</strong></li>
                 <li><span>Signature Focus</span><strong>Direct Reservations And Private Events</strong></li>
                 <li><span>Riva Division</span><strong>Riva Hospitality Partners</strong></li>
@@ -1341,56 +1474,56 @@
           </div>
         </div>
 
-        <p class="showcase-note">Interactive concepts on the Riva Design Menu demonstrate visual range, mobile engineering, and conversion architecture across each category.</p>
+        <p class="showcase-note">Each Design Menu site is a Concept Sample. These samples show visual range, mobile engineering, and conversion architecture. They are not client businesses, and they should not be treated as live company listings.</p>
 
         <div class="vertical-index-strip" aria-label="Direct Links To Vertical Menus">
           <a class="vertical-index-link" href="/webdesign/hospitality/" target="_blank" rel="noopener noreferrer">
             <strong>Hospitality Menu</strong>
-            <span>Restaurants, bars, catering, venues</span>
+            <span>Concept Sample: restaurants, bars, venues</span>
           </a>
           <a class="vertical-index-link" href="/webdesign/contractor/" target="_blank" rel="noopener noreferrer">
             <strong>Contractor Menu</strong>
-            <span>HVAC, mechanical, civil, service fleets</span>
+            <span>Concept Sample: HVAC, mechanical, civil</span>
           </a>
           <a class="vertical-index-link" href="/webdesign/outdoor/" target="_blank" rel="noopener noreferrer">
             <strong>Outdoor Living Menu</strong>
-            <span>Pools, marine, landscaping, custom builds</span>
+            <span>Concept Sample: pools, marine, outdoor</span>
           </a>
           <a class="vertical-index-link" href="/webdesign/b2b-firm/" target="_blank" rel="noopener noreferrer">
             <strong>B2B And Industrial Menu</strong>
-            <span>Advisory, logistics, supply, industrial</span>
+            <span>Concept Sample: advisory, logistics, industrial</span>
           </a>
           <a class="vertical-index-link" href="/webdesign/medical-medspa/" target="_blank" rel="noopener noreferrer">
             <strong>Medical And MedSpa Menu</strong>
-            <span>Clinics, dental groups, medspas, aesthetics</span>
+            <span>Concept Sample: clinics, dental, medspas</span>
           </a>
           <a class="vertical-index-link" href="/webdesign/automotive-glass/" target="_blank" rel="noopener noreferrer">
             <strong>Automotive And Glass Menu</strong>
-            <span>Auto glass, detailing, collision, fleet shops</span>
+            <span>Concept Sample: auto glass, detailing, fleet</span>
           </a>
           <a class="vertical-index-link" href="/webdesign/legal-accounting/" target="_blank" rel="noopener noreferrer">
             <strong>Legal And Advisory Menu</strong>
-            <span>Law firms, CPAs, tax, wealth advisory</span>
+            <span>Concept Sample: law, CPA, wealth advisory</span>
           </a>
           <a class="vertical-index-link" href="/webdesign/real-estate/" target="_blank" rel="noopener noreferrer">
             <strong>Real Estate Menu</strong>
-            <span>Luxury estates, coastal, modern, ranch</span>
+            <span>Concept Sample: estates, coastal, ranch</span>
           </a>
           <a class="vertical-index-link" href="/webdesign/events-catering/" target="_blank" rel="noopener noreferrer">
             <strong>Events And Catering Menu</strong>
-            <span>Venues, catering, weddings, corporate events</span>
+            <span>Concept Sample: venues, catering, events</span>
           </a>
           <a class="vertical-index-link" href="/webdesign/home-services/" target="_blank" rel="noopener noreferrer">
             <strong>Home Services Menu</strong>
-            <span>Roofing, solar, foundations, pest control</span>
+            <span>Concept Sample: roofing, solar, foundations</span>
           </a>
           <a class="vertical-index-link" href="/webdesign/fitness-wellness/" target="_blank" rel="noopener noreferrer">
             <strong>Fitness And Wellness Menu</strong>
-            <span>Pilates, yoga, training, recovery</span>
+            <span>Concept Sample: Pilates, yoga, training</span>
           </a>
           <a class="vertical-index-link" href="/webdesign/" target="_blank" rel="noopener noreferrer">
             <strong>Full Design Menu</strong>
-            <span>Browse every industry and style</span>
+            <span>Concept Samples across every vertical</span>
           </a>
         </div>
       </div>
@@ -1434,9 +1567,9 @@
               <fieldset>
                 <legend>Monthly Marketing Investment Tier</legend>
                 <div class="choice-grid cols-3" data-input="tier">
-                  <button class="choice-btn" type="button" aria-pressed="false" data-value="foundation">$2.5K To $5K</button>
-                  <button class="choice-btn" type="button" aria-pressed="true" data-value="growth">$5K To $10K</button>
-                  <button class="choice-btn" type="button" aria-pressed="false" data-value="partner">$10K Plus</button>
+                  <button class="choice-btn" type="button" aria-pressed="false" data-value="foundation">$2,500 To $5,000</button>
+                  <button class="choice-btn" type="button" aria-pressed="true" data-value="growth">$5,000 To $10,000</button>
+                  <button class="choice-btn" type="button" aria-pressed="false" data-value="partner">$10,000 Plus</button>
                 </div>
               </fieldset>
             </div>
@@ -1666,6 +1799,7 @@
   </footer>
 
   <script src="/assets/consent.js"></script>
+  <script src="/assets/nav-divisions.js"></script>
   <script src="/assets/redesign/flagship.js"></script>
   <script src="/assets/lead-form.js"></script>
   <script>
@@ -1832,9 +1966,10 @@
         hospitality: {
           img: '/assets/redesign/vertical-hospitality.webp',
           alt: 'Hospitality editorial restaurant environment from the Riva Design Menu',
-          title: 'Hospitality And Dining Concepts',
+          title: 'Hospitality And Dining Concept Samples',
           desc: 'Editorial atmosphere paired with direct reservation paths, private dining inquiry flows, and fast mobile menus built for restaurants, bars, and multi-unit hospitality groups.',
           specs: [
+            ['Sample Type', 'Concept Sample'],
             ['Design Directions', 'Four Distinct Visual Systems'],
             ['Signature Focus', 'Direct Reservations And Private Events'],
             ['Riva Division', 'Riva Hospitality Partners']
@@ -1847,9 +1982,10 @@
         contractor: {
           img: '/assets/redesign/vertical-contractor.webp',
           alt: 'Heavy civil and commercial contractor environment from the Riva Design Menu',
-          title: 'Contractor And Service Trades',
+          title: 'Contractor And Service Trades Concept Samples',
           desc: 'High-trust industrial presentation with interactive service-area selectors, emergency dispatch cues, and rapid quote workflows built for HVAC, mechanical, electrical, and civil contractors.',
           specs: [
+            ['Sample Type', 'Concept Sample'],
             ['Design Directions', 'Four Distinct Visual Systems'],
             ['Signature Focus', 'Quote Intake And Service Area Coverage'],
             ['Riva Division', 'Riva Service Partners']
@@ -1862,9 +1998,10 @@
         outdoor: {
           img: '/assets/redesign/vertical-outdoor.webp',
           alt: 'Architectural outdoor living and pool environment from the Riva Design Menu',
-          title: 'Outdoor Living And Marine',
+          title: 'Outdoor Living And Marine Concept Samples',
           desc: 'Architectural photography and tactile project planners engineered for custom pool builders, marine service providers, and high-ticket residential outdoor specialists.',
           specs: [
+            ['Sample Type', 'Concept Sample'],
             ['Design Directions', 'Four Distinct Visual Systems'],
             ['Signature Focus', 'Visual Proof And Project Scope Planners'],
             ['Sector Practice', 'Local Field And Specialty Services']
@@ -1877,9 +2014,10 @@
         b2b: {
           img: '/assets/redesign/vertical-b2b.webp',
           alt: 'Industrial switchgear and B2B engineering facility from the Riva Design Menu',
-          title: 'B2B And Industrial Firms',
+          title: 'B2B And Industrial Firm Concept Samples',
           desc: 'Precision Swiss and dark telemetry layouts featuring interactive RFQ spec selectors, retainer modelers, and SKU fulfillment estimators for industrial, advisory, and logistics companies.',
           specs: [
+            ['Sample Type', 'Concept Sample'],
             ['Design Directions', 'Four Distinct Visual Systems'],
             ['Signature Focus', 'RFQ Architecture And Technical Credibility'],
             ['Sector Practice', 'Manufacturing, Logistics, Advisory']
@@ -1892,9 +2030,10 @@
         medical: {
           img: '/assets/redesign/medical-medspa-hero.webp',
           alt: 'Marble hammam spa interior from the Riva Design Menu medical and medspa concepts',
-          title: 'Medical, Dental And MedSpa Concepts',
+          title: 'Medical, Dental And MedSpa Concept Samples',
           desc: 'Clinical authority paired with frictionless patient intake, treatment education, and high-trust conversion flows built for medical practices, dental groups, and aesthetic studios.',
           specs: [
+            ['Sample Type', 'Concept Sample'],
             ['Design Directions', 'Four Distinct Visual Systems'],
             ['Signature Focus', 'Patient Booking And Treatment Clarity'],
             ['Sector Practice', 'Healthcare And Medical']
@@ -1907,9 +2046,10 @@
         automotive: {
           img: '/assets/redesign/automotive-glass-hero.webp',
           alt: 'White Ford performance truck on a sunlit road from the Riva Design Menu automotive concepts',
-          title: 'Automotive, Auto Glass And Detailing Concepts',
+          title: 'Automotive, Auto Glass And Detailing Concept Samples',
           desc: 'High-contrast shop authority paired with rapid quote estimators, mobile dispatch booking, and fleet service routing for auto glass, collision, and detailing operators.',
           specs: [
+            ['Sample Type', 'Concept Sample'],
             ['Design Directions', 'Four Distinct Visual Systems'],
             ['Signature Focus', 'Fast Quotes And Mobile Dispatch'],
             ['Sector Practice', 'Local Field And Specialty Services']
@@ -1922,9 +2062,10 @@
         legal: {
           img: '/assets/redesign/legal-accounting-hero.webp',
           alt: 'Advisory desk with financial statements, cash, and a calculator from the Riva Design Menu legal concepts',
-          title: 'Law Firms, CPAs And Financial Advisory Concepts',
+          title: 'Law Firms, CPAs And Financial Advisory Concept Samples',
           desc: 'Institutional restraint paired with practice-area clarity, credential proof, and confidential consultation intake built for trial firms, CPA practices, and wealth advisors.',
           specs: [
+            ['Sample Type', 'Concept Sample'],
             ['Design Directions', 'Four Distinct Visual Systems'],
             ['Signature Focus', 'Authority Proof And Confidential Intake'],
             ['Sector Practice', 'Professional Services']
@@ -1937,9 +2078,10 @@
         realestate: {
           img: '/assets/redesign/real-estate-hero.webp',
           alt: 'Coastal cliffside residence above the ocean from the Riva Design Menu real estate concepts',
-          title: 'Real Estate And Luxury Developments Concepts',
+          title: 'Real Estate And Luxury Developments Concept Samples',
           desc: 'Architectural photography paired with private tour scheduling, neighborhood positioning, and high-value listing showcases for luxury brokerages, ranches, and developments.',
           specs: [
+            ['Sample Type', 'Concept Sample'],
             ['Design Directions', 'Four Distinct Visual Systems'],
             ['Signature Focus', 'Private Showings And Listing Authority'],
             ['Sector Practice', 'Real Estate And Development']
@@ -1952,9 +2094,10 @@
         events: {
           img: '/assets/redesign/events-catering-hero.webp',
           alt: 'Candlelit banquet hall with dressed tables from the Riva Design Menu events and catering concepts',
-          title: 'Events, Catering And Venues Concepts',
+          title: 'Events, Catering And Venues Concept Samples',
           desc: 'Editorial venue atmosphere paired with guest-count package estimators, tasting builders, and corporate event routing built for caterers, estate venues, and planners.',
           specs: [
+            ['Sample Type', 'Concept Sample'],
             ['Design Directions', 'Four Distinct Visual Systems'],
             ['Signature Focus', 'Guest Estimators And Private Bookings'],
             ['Sector Practice', 'Events And Hospitality']
@@ -1967,9 +2110,10 @@
         homeservices: {
           img: '/assets/redesign/home-services-hero.webp',
           alt: 'Roofers installing a solar array on a shingled roof from the Riva Design Menu home services concepts',
-          title: 'Home Services Concepts',
+          title: 'Home Services Concept Samples',
           desc: 'Websites for roofing, solar, foundation repair, and pest control companies, with estimate tools, service area details, and booking for inspections.',
           specs: [
+            ['Sample Type', 'Concept Sample'],
             ['Design Directions', 'Four Distinct Visual Systems'],
             ['Signature Focus', 'Estimates And Inspection Bookings'],
             ['Sector Practice', 'Home Services']
@@ -1982,9 +2126,10 @@
         fitness: {
           img: '/assets/redesign/fitness-wellness-hero.webp',
           alt: 'Pilates studio with reformers from the Riva Design Menu fitness and wellness concepts',
-          title: 'Fitness And Wellness Concepts',
+          title: 'Fitness And Wellness Concept Samples',
           desc: 'Websites for Pilates and yoga studios, training gyms, and recovery lounges, with class schedules, membership details, and appointment booking.',
           specs: [
+            ['Sample Type', 'Concept Sample'],
             ['Design Directions', 'Four Distinct Visual Systems'],
             ['Signature Focus', 'Class Schedules And Bookings'],
             ['Sector Practice', 'Fitness And Wellness']
@@ -2062,9 +2207,9 @@
         }
       };
       var tierLabels = {
-        foundation: { name: 'Foundation Track ($2.5K To $5K Monthly)', note: 'Focused single-constraint build with clean staging preview and essential search hygiene.' },
-        growth: { name: 'Growth Engine ($5K To $10K Monthly)', note: 'Connected web engineering, local SEO and RivaAIO, plus unified Campaign ID attribution.' },
-        partner: { name: 'Full Operating Partner ($10K Plus Monthly)', note: 'Full-stack web, search, paid acquisition, RivaPR authority, and weekly executive operating cadence.' }
+        foundation: { name: 'Foundation Track ($2,500 To $5,000 Monthly)', note: 'Focused single-constraint build with clean staging preview and essential search hygiene.' },
+        growth: { name: 'Growth Engine ($5,000 To $10,000 Monthly)', note: 'Connected web engineering, local SEO and RivaAIO, plus unified Campaign ID attribution.' },
+        partner: { name: 'Full Operating Partner ($10,000 Plus Monthly)', note: 'Full-stack web, search, paid acquisition, RivaPR authority, and weekly executive operating cadence.' }
       };
 
       function renderModel() {
