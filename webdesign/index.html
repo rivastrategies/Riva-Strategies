@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Riva Design Menu | Studio Website Archetypes By Riva Strategies</title>
+  <meta name="description" content="Explore eleven studio-grade website verticals built by Riva Strategies: Hospitality, Contractor, Outdoor Living, B2B Industrial, Medical And MedSpa, Automotive And Glass, Law Firms, CPAs And Financial Advisory, Real Estate And Luxury Developments, Events, Catering And Venues, Home Services, and Fitness And Wellness.">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    :root {
+      --bg: #F6F7F9;
+      --ink: #111316;
+      --ink-muted: #4A505A;
+      --surface-alt: #ECEFF3;
+      --accent: #FF5A1F;
+      --accent-ink: #111316;
+      --line: rgba(17, 19, 22, 0.13);
+      --glass-bg: rgba(246, 247, 249, 0.82);
+      --glass-solid: #111316;
+      --glass-solid-ink: #F6F7F9;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .hub-header {
+      border-bottom: 1px solid var(--line);
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .hub-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .hub-brand {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+    .hub-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.875rem;
+    }
+    .hub-nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .hub-nav a:hover {
+      color: var(--ink);
+    }
+    .hub-hero {
+      padding: clamp(64px, 10vw, 132px) 0 clamp(48px, 6vw, 84px);
+      border-bottom: 1px solid var(--line);
+    }
+    .hub-title {
+      font-size: clamp(2.75rem, 8.2vw, 7.2rem);
+      font-weight: 500;
+      line-height: 0.95;
+      letter-spacing: -0.045em;
+      margin: 0 0 28px;
+      max-width: 14ch;
+    }
+    .hub-hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 36px;
+      align-items: end;
+    }
+    .hub-lead {
+      font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+      color: var(--ink-muted);
+      margin: 0;
+      max-width: 52ch;
+      line-height: 1.55;
+    }
+    .hub-meta-list {
+      display: grid;
+      gap: 10px;
+      border-left: 1px solid var(--line);
+      padding-left: 24px;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+    .hub-meta-list strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* Editorial Archetype Directory (Open Swiss Grid Rows, Not Boxed Cards) */
+    .archetype-section {
+      padding: clamp(48px, 6vw, 88px) 0 0;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-head h2 {
+      font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      margin: 0;
+    }
+    .section-head p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--ink-muted);
+    }
+    .archetype-row {
+      display: grid;
+      grid-template-columns: 1.15fr 1.2fr 0.95fr auto;
+      gap: 28px;
+      align-items: center;
+      padding: clamp(28px, 4vw, 44px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .archetype-name {
+      font-size: clamp(1.4rem, 2.2vw, 1.95rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      margin: 0 0 6px;
+    }
+    .archetype-brand {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+    .archetype-desc {
+      margin: 0 0 10px;
+      font-size: 0.9375rem;
+      color: var(--ink-muted);
+      max-width: 46ch;
+    }
+    .archetype-spec {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink);
+      margin: 0;
+    }
+    .swatch-block {
+      display: grid;
+      gap: 8px;
+    }
+    .swatch-bar {
+      display: flex;
+      height: 26px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .swatch-60 { width: 60%; }
+    .swatch-30 { width: 30%; }
+    .swatch-10 { width: 10%; }
+    .swatch-codes {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+    .launch-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: var(--radius-inner);
+      background: var(--ink);
+      color: var(--bg);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .launch-btn:hover {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    /* Pre-Wired Baseline Grid */
+    .baseline-section {
+      padding: clamp(56px, 7vw, 96px) 0 0;
+    }
+    .baseline-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+      padding-top: 28px;
+    }
+    .baseline-item {
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+    }
+    .baseline-item h3 {
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+    }
+    .baseline-item p {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    @media (max-width: 1020px) {
+      .archetype-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      .baseline-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 720px) {
+      .hub-header-inner {
+        flex-wrap: wrap;
+      }
+      .hub-nav {
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+      .hub-hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .hub-meta-list {
+        border-left: none;
+        border-top: 1px solid var(--line);
+        padding-left: 0;
+        padding-top: 18px;
+      }
+      .archetype-row {
+        grid-template-columns: 1fr;
+      }
+      .baseline-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Riva Design Menu",
+    "description": "Eleven studio-grade starter website verticals built by Riva Strategies for hospitality, contractors, outdoor living, B2B industrial, medical and medspa, automotive and glass, law, CPA, and financial advisory firms, real estate and luxury developments, events, catering, and venues, home services, and fitness and wellness.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Riva Strategies",
+      "telephone": "+1-832-905-0570",
+      "url": "https://rivastrategies.com"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <header class="hub-header">
+    <div class="container hub-header-inner">
+      <a class="hub-brand" href="/webdesign/">Riva Strategies Design Menu</a>
+      <nav class="hub-nav" aria-label="Primary Navigation">
+        <a href="/webdesign/hospitality/">Hospitality</a>
+        <a href="/webdesign/contractor/">Contractor</a>
+        <a href="/webdesign/outdoor/">Outdoor Living</a>
+        <a href="/webdesign/b2b-firm/">B2B Industrial</a>
+        <a href="/webdesign/medical-medspa/">Medical And MedSpa</a>
+        <a href="/webdesign/automotive-glass/">Automotive And Glass</a>
+        <a href="/webdesign/legal-accounting/">Law And CPA</a>
+        <a href="/webdesign/real-estate/">Real Estate</a>
+        <a href="/webdesign/events-catering/">Events And Catering</a>
+        <a href="/webdesign/home-services/">Home Services</a>
+        <a href="/webdesign/fitness-wellness/">Fitness And Wellness</a>
+        <a href="tel:+18329050570">832-905-0570</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hub-hero">
+      <div class="container">
+        <h1 class="hub-title">Riva Design Menu</h1>
+        <div class="hub-hero-grid">
+          <p class="hub-lead">Forty-four full multi-section starter website templates across eleven client verticals, built by Riva Strategies, a digital marketing and web development firm. Every vertical offers four distinct visual directions with real editorial photography, tactile interactivity, and sub-second load performance.</p>
+          <div class="hub-meta-list">
+            <div><strong>Direct Line:</strong> <a href="tel:+18329050570">832-905-0570</a></div>
+            <div><strong>Architecture:</strong> Zero-Bloat Static HTML, CSS, And Vanilla JS</div>
+            <div><strong>Baseline Included:</strong> WCAG 2.1 AA, Consent-Gated Tracking, JSON-LD</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="archetype-section" aria-labelledby="archetypes-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="archetypes-heading">Eleven Verticals, Forty-Four Live Styles</h2>
+          <p>Select any vertical below to compare four distinct full multi-section website directions side by side.</p>
+        </div>
+
+        <article class="archetype-row">
+          <div>
+            <h3 class="archetype-name">Hospitality And Dining</h3>
+            <p class="archetype-brand">4 Distinct Styles Available</p>
+          </div>
+          <div>
+            <p class="archetype-desc">Compare four polar-opposite full multi-section restaurant directions: Dark Moody Editorial, Warm Heritage Classic, Crisp Coastal Minimal, and Bold High-Contrast Graphic.</p>
+            <p class="archetype-spec">Includes: Prep-To-Plated Wipe, Wine Pairing Explorer, Live Oyster Board, And Happy Hour Switcher</p>
+          </div>
+          <div class="swatch-block">
+            <div class="swatch-bar" aria-label="Quanova Group 23 UMAVO Ramen 60 30 10 palette">
+              <span class="swatch-60" style="background:#1B1A1D"></span>
+              <span class="swatch-30" style="background:#CBD5DE"></span>
+              <span class="swatch-10" style="background:#F23A1E"></span>
+            </div>
+            <div class="swatch-codes">Group 23 UMAVO Ramen<br>60% #1B1A1D | 30% #CBD5DE | 10% #F23A1E</div>
+          </div>
+          <div>
+            <a class="launch-btn" href="/webdesign/hospitality/">Compare 4 Styles</a>
+          </div>
+        </article>
+
+        <article class="archetype-row">
+          <div>
+            <h3 class="archetype-name">Contractor And Trades</h3>
+            <p class="archetype-brand">4 Distinct Styles Available</p>
+          </div>
+          <div>
+            <p class="archetype-desc">Compare four polar-opposite full multi-section contractor directions: Industrial Precision, Dark Heavy Civil, Warm Craftsmanship, and Clean Service Fleet.</p>
+            <p class="archetype-spec">Includes: Blueprint Wipe, Live Accent Swap, Tonnage Estimator, Build Timeline, And Dispatch Selector</p>
+          </div>
+          <div class="swatch-block">
+            <div class="swatch-bar" aria-label="Quanova Group 20 Blaze Orange 60 30 10 palette">
+              <span class="swatch-60" style="background:#E9ECEF"></span>
+              <span class="swatch-30" style="background:#111316"></span>
+              <span class="swatch-10" style="background:#FF5A1F"></span>
+            </div>
+            <div class="swatch-codes">Group 20 Blaze Orange (+2 Swaps)<br>60% #E9ECEF | 30% #111316 | 10% #FF5A1F</div>
+          </div>
+          <div>
+            <a class="launch-btn" href="/webdesign/contractor/">Compare 4 Styles</a>
+          </div>
+        </article>
+
+        <article class="archetype-row">
+          <div>
+            <h3 class="archetype-name">Pool, Marine And Outdoor Living</h3>
+            <p class="archetype-brand">4 Distinct Styles Available</p>
+          </div>
+          <div>
+            <p class="archetype-desc">Compare four polar-opposite full multi-section outdoor living directions: Architectural Mist, Resort Night Twilight, Mediterranean Villa, and Coastal Marine Modern.</p>
+            <p class="archetype-spec">Includes: Pool Blueprint Wipe, Twilight Lighting Switcher, Outdoor Kitchen Explorer, And Marine Selector</p>
+          </div>
+          <div class="swatch-block">
+            <div class="swatch-bar" aria-label="Quanova Group 22 Velora 60 30 10 palette">
+              <span class="swatch-60" style="background:#DCEEEF"></span>
+              <span class="swatch-30" style="background:#1F2E3D"></span>
+              <span class="swatch-10" style="background:#FFB020"></span>
+            </div>
+            <div class="swatch-codes">Group 22 Velora<br>60% #DCEEEF | 30% #1F2E3D | 10% #FFB020</div>
+          </div>
+          <div>
+            <a class="launch-btn" href="/webdesign/outdoor/">Compare 4 Styles</a>
+          </div>
+        </article>
+
+        <article class="archetype-row">
+          <div>
+            <h3 class="archetype-name">B2B And Industrial Firm</h3>
+            <p class="archetype-brand">4 Distinct Styles Available</p>
+          </div>
+          <div>
+            <p class="archetype-desc">Compare four polar-opposite full multi-section B2B directions: Dark Telemetry Precision, Crisp Swiss Advisory, Warm Institutional Heritage, and Bold Industrial Signal.</p>
+            <p class="archetype-spec">Includes: RFQ Spec Selector, Retainer Modeler, Portfolio Sector Explorer, And Bulk SKU Calculator</p>
+          </div>
+          <div class="swatch-block">
+            <div class="swatch-bar" aria-label="Quanova Group 46 VELOX GT-03 60 30 10 palette">
+              <span class="swatch-60" style="background:#111316"></span>
+              <span class="swatch-30" style="background:#D3DCE1"></span>
+              <span class="swatch-10" style="background:#E5202B"></span>
+            </div>
+            <div class="swatch-codes">Group 46 VELOX GT-03<br>60% #111316 | 30% #D3DCE1 | 10% #E5202B</div>
+          </div>
+          <div>
+            <a class="launch-btn" href="/webdesign/b2b-firm/">Compare 4 Styles</a>
+          </div>
+        </article>
+        <article class="archetype-row">
+          <div>
+            <h3 class="archetype-name">Medical, Dental And MedSpa</h3>
+            <p class="archetype-brand">4 Distinct Styles Available</p>
+          </div>
+          <div>
+            <p class="archetype-desc">Compare four polar-opposite full multi-section clinical and aesthetic directions: Clinical Swiss Dental, Dark Sculptural MedSpa, Botanical Concierge Wellness, and Bold Editorial Cosmetic Dermatology.</p>
+            <p class="archetype-spec">Includes: Care Plan Estimator, Touchable Protocol Wipe, Clinical Specialty Board, And Consultation Schedule Switcher</p>
+          </div>
+          <div class="swatch-block">
+            <div class="swatch-bar" aria-label="Quanova Group 8 Jet Edition 60 30 10 palette">
+              <span class="swatch-60" style="background:#111214"></span>
+              <span class="swatch-30" style="background:#B87333"></span>
+              <span class="swatch-10" style="background:#8FE3CF"></span>
+            </div>
+            <div class="swatch-codes">Group 8 Jet Edition (+3 Palettes)<br>60% #111214 | 30% #B87333 | 10% #8FE3CF</div>
+          </div>
+          <div>
+            <a class="launch-btn" href="/webdesign/medical-medspa/">Compare 4 Styles</a>
+          </div>
+        </article>
+        <article class="archetype-row">
+          <div>
+            <h3 class="archetype-name">Automotive, Auto Glass And Detailing</h3>
+            <p class="archetype-brand">4 Distinct Styles Available</p>
+          </div>
+          <div>
+            <p class="archetype-desc">Compare four polar-opposite full multi-section automotive directions: Dark Performance Exotic Detailing, Swiss Optics OEM Auto Glass And ADAS, Warm Heritage Concours Restoration, and Bold Fleet Commercial Mobile Dispatch.</p>
+            <p class="archetype-spec">Includes: Paint Correction Wipe, ADAS Scope Estimator, Restoration Showcase Board, And Mobile Dispatch Switcher</p>
+          </div>
+          <div class="swatch-block">
+            <div class="swatch-bar" aria-label="Quanova Stealth Edition 60 30 10 palette">
+              <span class="swatch-60" style="background:#141518"></span>
+              <span class="swatch-30" style="background:#8A8D93"></span>
+              <span class="swatch-10" style="background:#3DFF7A"></span>
+            </div>
+            <div class="swatch-codes">Stealth Edition (+3 Palettes)<br>60% #141518 | 30% #8A8D93 | 10% #3DFF7A</div>
+          </div>
+          <div>
+            <a class="launch-btn" href="/webdesign/automotive-glass/">Compare 4 Styles</a>
+          </div>
+        </article>
+        <article class="archetype-row">
+          <div>
+            <h3 class="archetype-name">Law Firms, CPAs And Financial Advisory</h3>
+            <p class="archetype-brand">4 Distinct Styles Available</p>
+          </div>
+          <div>
+            <p class="archetype-desc">Compare four distinct full multi-section legal and financial advisory directions: Swiss Counsel Corporate Litigation, Obsidian Advisory Private Wealth, Heritage Chambers Estate Law, and Modern CPA Tax Strategy.</p>
+            <p class="archetype-spec">Includes: Matter Scope Estimator, AUM Fee Sizer, Estate Readiness Checklist, And Quarterly Tax Calendar</p>
+          </div>
+          <div class="swatch-block">
+            <div class="swatch-bar" aria-label="Quanova Vantrel 60 30 10 palette">
+              <span class="swatch-60" style="background:#EBECEF"></span>
+              <span class="swatch-30" style="background:#23262B"></span>
+              <span class="swatch-10" style="background:#2F6BFF"></span>
+            </div>
+            <div class="swatch-codes">VANTREL (+3 Palettes)<br>60% #EBECEF | 30% #23262B | 10% #2F6BFF</div>
+          </div>
+          <div>
+            <a class="launch-btn" href="/webdesign/legal-accounting/">Compare 4 Styles</a>
+          </div>
+        </article>
+        <article class="archetype-row">
+          <div>
+            <h3 class="archetype-name">Real Estate And Luxury Developments</h3>
+            <p class="archetype-brand">4 Distinct Styles Available</p>
+          </div>
+          <div>
+            <p class="archetype-desc">Compare four distinct full multi-section real estate and luxury development directions: Luxury Noir Private Estates, Coastal Estate Waterfront Realty, Swiss Modern Listings, and Warm Hill Country Ranch And Acreage.</p>
+            <p class="archetype-spec">Includes: Architectural Staging Wipe, Waterfront Mortgage Estimator, Filterable Active Listings Board, And Neighborhood Floorplan Switcher</p>
+          </div>
+          <div class="swatch-block">
+            <div class="swatch-bar" aria-label="Quanova Group 22 Kelvane 60 30 10 palette">
+              <span class="swatch-60" style="background:#ECEAE6"></span>
+              <span class="swatch-30" style="background:#16181D"></span>
+              <span class="swatch-10" style="background:#F2A23A"></span>
+            </div>
+            <div class="swatch-codes">Group 22 Kelvane (+3 Palettes)<br>60% #ECEAE6 | 30% #16181D | 10% #F2A23A</div>
+          </div>
+          <div>
+            <a class="launch-btn" href="/webdesign/real-estate/">Compare 4 Styles</a>
+          </div>
+        </article>
+        <article class="archetype-row">
+          <div>
+            <h3 class="archetype-name">Events, Catering And Venues</h3>
+            <p class="archetype-brand">4 Distinct Styles Available</p>
+          </div>
+          <div>
+            <p class="archetype-desc">Compare four distinct full multi-section event and catering directions: Candlelit Manor, Hearth And Table, Botanical Atelier, and Metro Production.</p>
+            <p class="archetype-spec">Includes: Room Transformation Wipe, Guest-Count Package Estimator, Tasting Menu Builder, And Venue Format Board</p>
+          </div>
+          <div class="swatch-block">
+            <div class="swatch-bar" aria-label="Quanova Group 25 Ivory Royal Navy Signal Orange 60 30 10 palette">
+              <span class="swatch-60" style="background:#F4EFE6"></span>
+              <span class="swatch-30" style="background:#1B2A4A"></span>
+              <span class="swatch-10" style="background:#FF5F1F"></span>
+            </div>
+            <div class="swatch-codes">Group 25 Ivory And Navy<br>60% #F4EFE6 | 30% #1B2A4A | 10% #FF5F1F</div>
+          </div>
+          <div>
+            <a class="launch-btn" href="/webdesign/events-catering/">Compare 4 Styles</a>
+          </div>
+        </article>
+<article class="archetype-row">
+          <div>
+            <h3 class="archetype-name">Roofing, Solar, Foundation And Pest Control</h3>
+            <p class="archetype-brand">4 Distinct Styles Available</p>
+          </div>
+          <div>
+            <p class="archetype-desc">Compare four distinct full multi-section home services directions: Stormline Roofing, Sunfield Solar, Front Porch Pest Control, and Bedrock Foundation Repair.</p>
+            <p class="archetype-spec">Includes: Roof Condition Wipe, Solar Savings Estimator, Pest Plan Sizer, And Foundation Warning Signs Guide</p>
+          </div>
+          <div class="swatch-block">
+            <div class="swatch-bar" aria-label="Quanova Group 11 Fog Edition 60 30 10 palette">
+              <span class="swatch-60" style="background:#C9CCD1"></span>
+              <span class="swatch-30" style="background:#24262B"></span>
+              <span class="swatch-10" style="background:#FF5A1F"></span>
+            </div>
+            <div class="swatch-codes">Group 11 Fog Edition<br>60% #C9CCD1 | 30% #24262B | 10% #FF5A1F</div>
+          </div>
+          <div>
+            <a class="launch-btn" href="/webdesign/home-services/">Compare 4 Styles</a>
+          </div>
+        </article>
+<article class="archetype-row">
+          <div>
+            <h3 class="archetype-name">Fitness &amp; Wellness</h3>
+            <p class="archetype-brand">4 Distinct Styles Available</p>
+          </div>
+          <div>
+            <p class="archetype-desc">Boutique fitness, Pilates, and recovery. Compare four distinct directions: Springline Pilates, Crosswind Strength, Low Tide Recovery, and Sea Oats Yoga.</p>
+            <p class="archetype-spec">Includes: Weekly Class Schedule, Training Membership Sizer, Heat And Cold Visit Builder, And Filterable Yoga Class Board</p>
+          </div>
+          <div class="swatch-block">
+            <div class="swatch-bar" aria-label="Quanova Group 39 Palette 3 60 30 10 palette">
+              <span class="swatch-60" style="background:#F3C3C8"></span>
+              <span class="swatch-30" style="background:#2A2A2F"></span>
+              <span class="swatch-10" style="background:#22E3A2"></span>
+            </div>
+            <div class="swatch-codes">Group 39 Palette 3<br>60% #F3C3C8 | 30% #2A2A2F | 10% #22E3A2</div>
+          </div>
+          <div>
+            <a class="launch-btn" href="/webdesign/fitness-wellness/">Compare 4 Styles</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="baseline-section" aria-labelledby="baseline-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="baseline-heading">Included On Every Riva Strategies Build</h2>
+          <p>Standard pre-launch baseline wired into every starter archetype before client handoff.</p>
+        </div>
+        <div class="baseline-grid">
+          <div class="baseline-item">
+            <h3>WCAG 2.1 AA Compliance</h3>
+            <p>Semantic landmarks, skip links, verified contrast ratios, keyboard-accessible controls, and an accessibility statement linked in the footer.</p>
+          </div>
+          <div class="baseline-item">
+            <h3>Consent-Gated Tracking</h3>
+            <p>No GA4, GTM, Meta Pixel, or Metricool scripts fire before explicit Accept or Decline consent through the cookie banner.</p>
+          </div>
+          <div class="baseline-item">
+            <h3>Reviews And Press Routes</h3>
+            <p>Dedicated /reviews/ and /press/ route architecture ready for verified customer testimonials and syndicated press coverage.</p>
+          </div>
+          <div class="baseline-item">
+            <h3>Mobile Interactive Parity</h3>
+            <p>Touch-driven wipes, scroll stages, and thumb-reachable control docks stay fully interactive on phones without collapsing into stacked cards.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Riva Strategies</p>
+          <p class="footer-note">Building Brands. Building Systems. Building Momentum. Preview showcase for client design selection only.</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Archetypes</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/hospitality/">Hospitality And Dining</a></li>
+            <li><a href="/webdesign/contractor/">Contractor And Trades</a></li>
+            <li><a href="/webdesign/outdoor/">Pool, Marine And Outdoor Living</a></li>
+            <li><a href="/webdesign/b2b-firm/">B2B And Industrial Firm</a></li>
+            <li><a href="/webdesign/medical-medspa/">Medical, Dental And MedSpa</a></li>
+            <li><a href="/webdesign/automotive-glass/">Automotive, Auto Glass And Detailing</a></li>
+            <li><a href="/webdesign/legal-accounting/">Law Firms, CPAs And Financial Advisory</a></li>
+            <li><a href="/webdesign/real-estate/">Real Estate And Luxury Developments</a></li>
+            <li><a href="/webdesign/events-catering/">Events, Catering And Venues</a></li>
+            <li><a href="/webdesign/home-services/">Roofing, Solar, Foundation And Pest Control</a></li>
+            <li><a href="/webdesign/fitness-wellness/">Fitness &amp; Wellness</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Standard Routes</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/reviews/">Client Reviews</a></li>
+            <li><a href="https://rivastrategies.com/riva-pr/">Press Releases</a></li>
+            <li><a href="tel:+18329050570">Call 832-905-0570</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>

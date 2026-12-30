@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Alder And Ember Chophouse | Warm Heritage Hospitality Sample By Riva Strategies</title>
+  <meta name="description" content="Warm Heritage Classic hospitality website sample concept by Riva Strategies featuring sunlit linen, espresso ink, burnished wine accent, editorial serif typography, and an interactive Course And Wine Pairing Explorer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    :root {
+      --bg: #F6F1E9;
+      --ink: #241C17;
+      --ink-strong: #1A130F;
+      --ink-muted: #5C4E45;
+      --surface-alt: #EFE7DB;
+      --accent: #9B3426;
+      --accent-ink: #FDFBF8;
+      --line: rgba(36, 28, 23, 0.16);
+      --line-strong: rgba(36, 28, 23, 0.34);
+      --glass-bg: rgba(246, 241, 233, 0.88);
+      --glass-solid: #EFE7DB;
+      --glass-solid-ink: #241C17;
+      --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+    }
+
+    /* Classical Editorial Top Header */
+    .wh-header {
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+    }
+    .wh-header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .wh-brand {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      color: var(--ink-strong);
+    }
+    .wh-nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      font-size: 0.875rem;
+    }
+    .wh-nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+    }
+    .wh-nav a:hover {
+      color: var(--accent);
+    }
+
+    /* Heritage Hero */
+    .wh-hero {
+      padding: clamp(56px, 8vw, 108px) 0 clamp(48px, 6vw, 84px);
+      border-bottom: 1px solid var(--line);
+    }
+    .wh-hero-top {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr;
+      gap: clamp(28px, 5vw, 72px);
+      align-items: end;
+      margin-bottom: clamp(36px, 5vw, 60px);
+    }
+    .wh-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.3rem, 8.2vw, 7.2rem);
+      font-weight: 400;
+      line-height: 0.94;
+      letter-spacing: -0.025em;
+      margin: 0;
+      color: var(--ink-strong);
+      text-wrap: balance;
+    }
+    .wh-hero-aside {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      padding-bottom: 8px;
+    }
+    .wh-lead {
+      font-size: clamp(1rem, 1.25vw, 1.125rem);
+      line-height: 1.65;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+    .wh-photo-frame {
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      background: var(--surface-alt);
+    }
+    .wh-photo-frame img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .wh-photo-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 18px;
+      border-top: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* Section Foundations */
+    .wh-section {
+      padding: clamp(64px, 8vw, 112px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .wh-section--tinted {
+      background: var(--surface-alt);
+    }
+    .wh-section-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: end;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--line-strong);
+      margin-bottom: clamp(32px, 4vw, 48px);
+    }
+    .wh-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 4.4vw, 3.6rem);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--ink-strong);
+      text-wrap: balance;
+    }
+    .wh-sub {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+      max-width: 52ch;
+    }
+
+    /* Interactive Course And Wine Pairing Explorer */
+    .pairing-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+    .pairing-tab {
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 4px;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+    .pairing-tab:hover {
+      border-color: var(--accent);
+    }
+    .pairing-tab[aria-selected="true"] {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+    .pairing-ledger {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: clamp(24px, 4vw, 56px);
+      padding: clamp(24px, 3.5vw, 40px);
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+    }
+    .pairing-col-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 0 0 10px;
+    }
+    .pairing-dish {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3vw, 2.5rem);
+      font-weight: 500;
+      line-height: 1.08;
+      margin: 0 0 14px;
+      color: var(--ink-strong);
+    }
+    .pairing-desc {
+      margin: 0 0 20px;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+    .pairing-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+    .pairing-meta-item dt {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .pairing-meta-item dd {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink-strong);
+    }
+    .pairing-wine-box {
+      border-left: 1px solid var(--line);
+      padding-left: clamp(20px, 3vw, 44px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    /* Classic Wine-List Dinner Menu */
+    .wh-menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(32px, 5vw, 72px);
+    }
+    .wh-menu-cat h3 {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 500;
+      margin: 0 0 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line-strong);
+      color: var(--ink-strong);
+    }
+    .wh-menu-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 20px;
+    }
+    .wh-menu-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4px 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px dotted var(--line-strong);
+    }
+    .wh-item-name {
+      font-weight: 500;
+      font-size: 1rem;
+      color: var(--ink-strong);
+    }
+    .wh-item-price {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--accent);
+    }
+    .wh-item-desc {
+      grid-column: 1 / -1;
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    /* Heritage Story */
+    .wh-story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: clamp(28px, 5vw, 72px);
+      align-items: start;
+    }
+    .wh-story-body {
+      display: grid;
+      gap: 18px;
+      font-size: 1rem;
+      color: var(--ink-muted);
+    }
+    .wh-story-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+    .wh-pillar h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 500;
+      margin: 0 0 8px;
+      color: var(--ink-strong);
+    }
+    .wh-pillar p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    /* Reservations & Private Cellar */
+    .wh-reserve-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: clamp(28px, 5vw, 72px);
+      align-items: start;
+    }
+    .wh-form {
+      display: grid;
+      gap: 16px;
+    }
+    .wh-field {
+      display: grid;
+      gap: 6px;
+    }
+    .wh-field label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+    .wh-field input,
+    .wh-field select {
+      min-height: 46px;
+      padding: 0 14px;
+      border-radius: 4px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      color: var(--ink-strong);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    .preview-status {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--accent);
+      min-height: 1.2em;
+    }
+
+    /* Verified Reviews Layout */
+    .wh-reviews-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .wh-review-entry {
+      padding-top: 20px;
+      border-top: 1px solid var(--line-strong);
+    }
+    .wh-review-quote {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      line-height: 1.35;
+      margin: 0 0 14px;
+      color: var(--ink-strong);
+    }
+    .wh-review-source {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    @media (max-width: 960px) {
+      .wh-hero-top,
+      .wh-section-head,
+      .pairing-ledger,
+      .wh-menu-grid,
+      .wh-story-grid,
+      .wh-reserve-grid,
+      .wh-story-pillars,
+      .wh-reviews-list {
+        grid-template-columns: 1fr;
+      }
+      .pairing-wine-box {
+        border-left: none;
+        border-top: 1px solid var(--line);
+        padding-left: 0;
+        padding-top: 22px;
+      }
+    }
+    @media (max-width: 720px) {
+      .wh-header-inner {
+        flex-wrap: wrap;
+      }
+      .wh-nav {
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+    }
+
+    .wh-photo-note {
+      margin: 14px 0 0;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      font-style: italic;
+    }
+    .wh-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      margin: 24px 0 44px;
+    }
+    .wh-photo-card {
+      background: #FAF6F0;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wh-photo-frame {
+      overflow: hidden;
+      border-radius: 3px;
+      aspect-ratio: 4 / 3;
+      background: #E5DACB;
+    }
+    .wh-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .wh-photo-card:hover .wh-photo-frame img {
+      transform: scale(1.035);
+    }
+    .wh-photo-cap {
+      padding: 0 4px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .wh-photo-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .wh-photo-title {
+      font-family: var(--font-display, Georgia, serif);
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    @media (max-width: 900px) {
+      .wh-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wh-photo-frame img { transition: none; }
+      .wh-photo-card:hover .wh-photo-frame img { transform: none; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Alder And Ember Chophouse (Sample Concept)",
+    "servesCuisine": "Wood-Fired American Chophouse And Wine Cellar",
+    "telephone": "+1-832-905-0570",
+    "description": "Warm Heritage Classic hospitality website sample concept built by Riva Strategies."
+  }
+  </script>
+</head>
+<body class="has-hosp-switcher">
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <header class="wh-header">
+    <div class="container wh-header-inner">
+      <a class="wh-brand" href="/webdesign/hospitality/warm-heritage/">Alder And Ember Chophouse</a>
+      <nav class="wh-nav" aria-label="Primary Navigation">
+        <a href="#pairing-explorer">Wine Pairings</a>
+        <a href="#dinner-menu">Dinner Menu</a>
+        <a href="#heritage-story">Our Hearth</a>
+        <a href="#private-cellar">Reservations</a>
+        <a href="/webdesign/reviews/">Reviews</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="wh-hero">
+      <div class="container">
+        <div class="wh-hero-top">
+          <h1 class="wh-title">Alder And Ember Chophouse</h1>
+          <div class="wh-hero-aside">
+            <p class="wh-lead">Sunlit linen tables, live oak hearth cooking, and a cellar built for unhurried neighborhood evenings. Sample Concept demonstrating Riva Strategies Warm Heritage Classic direction.</p>
+            <div class="glass-dock" role="group" aria-label="Primary Actions">
+              <a class="dock-btn dock-btn--primary" href="#private-cellar">Reserve A Table</a>
+              <a class="dock-btn dock-btn--ghost" href="#pairing-explorer">Explore Pairings</a>
+              <a class="dock-btn dock-btn--ghost" href="#dinner-menu">Dinner Menu</a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="wh-photo-frame" style="margin:0;">
+          <img src="/webdesign/assets/img/hospitality-warm-heritage.webp" width="1200" height="675" alt="Sunlit heritage chophouse dining room with white linen tablecloths, dark oak tables, tall arched windows, and a glowing brick wood-fired hearth" fetchpriority="high" decoding="async">
+          <figcaption class="wh-photo-caption">
+            <span>Warm Heritage Classic: 60% Linen #F6F1E9, 30% Espresso #241C17, 10% Burnished Wine #9B3426</span>
+            <span>Sample Concept Visual: Live Builds Always Use Real Photography From Your Venue</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wh-section wh-section--tinted" id="pairing-explorer" aria-labelledby="pairing-heading">
+      <div class="container">
+        <div class="wh-section-head">
+          <h2 id="pairing-heading" class="wh-heading">Course And Wine Pairing Explorer</h2>
+          <p class="wh-sub">Select any course below to preview how sommelier notes, bottle highlights, and seasonal hearth plates pair cleanly without forcing guests to pinch-zoom a PDF.</p>
+        </div>
+
+        <div class="pairing-tabs" role="tablist" aria-label="Dinner Courses">
+          <button type="button" class="pairing-tab" role="tab" aria-selected="true" data-course="first">First Course</button>
+          <button type="button" class="pairing-tab" role="tab" aria-selected="false" data-course="mains">Wood-Fired Mains</button>
+          <button type="button" class="pairing-tab" role="tab" aria-selected="false" data-course="sides">Hearth Sides</button>
+          <button type="button" class="pairing-tab" role="tab" aria-selected="false" data-course="finish">Cellar Finish</button>
+        </div>
+
+        <div class="pairing-ledger" role="tabpanel" aria-live="polite">
+          <div>
+            <p class="pairing-col-label" id="pair-course-label">First Course Selection</p>
+            <h3 class="pairing-dish" id="pair-dish">Hearth-Blistered Figs And Burrata</h3>
+            <p class="pairing-desc" id="pair-dish-desc">Sample dish slot: warm sourdough country loaf, aged balsamic reduction, crushed toasted pistachios, and flaky sea salt finished by the open brick fire.</p>
+            <dl class="pairing-meta-grid">
+              <div class="pairing-meta-item">
+                <dt>Preparation</dt>
+                <dd id="pair-prep">Live Oak Ember Roast</dd>
+              </div>
+              <div class="pairing-meta-item">
+                <dt>Dietary Notes</dt>
+                <dd id="pair-diet">Vegetarian, Nut-Optional</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="pairing-wine-box">
+            <div>
+              <p class="pairing-col-label">Sommelier Pairing Note</p>
+              <h3 class="pairing-dish" id="pair-wine">Old-Vine Chenin Blanc, Loire Valley</h3>
+              <p class="pairing-desc" id="pair-wine-desc">Crisp orchard pear, toasted almond, and bright mineral acidity cut cleanly through warm burrata while echoing the caramelized honeyed edge of roasted figs.</p>
+            </div>
+            <dl class="pairing-meta-grid">
+              <div class="pairing-meta-item">
+                <dt>Service Style</dt>
+                <dd id="pair-service">By The Glass Or Bottle</dd>
+              </div>
+              <div class="pairing-meta-item">
+                <dt>Cellar Temp</dt>
+                <dd id="pair-temp">48 Degrees Fahrenheit</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wh-section" id="dinner-menu" aria-labelledby="menu-heading">
+      <div class="container">
+        <div class="wh-section-head">
+          <h2 id="menu-heading" class="wh-heading">Evening Dining And Cellar Ledger</h2>
+          <p class="wh-sub">Structured as a classic fine-dining wine list in crawlable semantic HTML so search engines and local guests read every cut, vintage, and seasonal special directly.</p>
+          <p class="wh-photo-note">Sample concept dish photography shown for layout preview. Live restaurant builds swap in real photography from your own kitchen.</p>
+        </div>
+
+        <div class="wh-photo-grid" aria-label="Featured Chophouse Cuts And Cellar Pours">
+          <figure class="wh-photo-card">
+            <div class="wh-photo-frame">
+              <img src="/webdesign/assets/img/menu/alder-ribeye.webp" width="640" height="480" loading="lazy" decoding="async" alt="Dry-Aged Bone-In Ribeye topped with peppercorn marrow butter in warm dining light">
+            </div>
+            <figcaption class="wh-photo-cap">
+              <span class="wh-photo-tag">Market Cut</span>
+              <span class="wh-photo-title">Dry-Aged Bone-In Ribeye</span>
+            </figcaption>
+          </figure>
+          <figure class="wh-photo-card">
+            <div class="wh-photo-frame">
+              <img src="/webdesign/assets/img/menu/alder-filet.webp" width="640" height="480" loading="lazy" decoding="async" alt="Prime Center-Cut Filet Mignon plated with roasted seasonal vegetables on a linen dinner table">
+            </div>
+            <figcaption class="wh-photo-cap">
+              <span class="wh-photo-tag">Cast Iron Sear</span>
+              <span class="wh-photo-title">Prime Center-Cut Filet Mignon</span>
+            </figcaption>
+          </figure>
+          <figure class="wh-photo-card">
+            <div class="wh-photo-frame">
+              <img src="/webdesign/assets/img/menu/alder-chicken.webp" width="640" height="480" loading="lazy" decoding="async" alt="Pan-Roasted Heritage Chicken with golden crisp skin and hearty hearth sides">
+            </div>
+            <figcaption class="wh-photo-cap">
+              <span class="wh-photo-tag">Hearth Main</span>
+              <span class="wh-photo-title">Pan-Roasted Heritage Chicken</span>
+            </figcaption>
+          </figure>
+          <figure class="wh-photo-card">
+            <div class="wh-photo-frame">
+              <img src="/webdesign/assets/img/menu/alder-wine.webp" width="640" height="480" loading="lazy" decoding="async" alt="Napa Valley Cabernet Sauvignon poured in a stemmed crystal glass beside warm candlelight">
+            </div>
+            <figcaption class="wh-photo-cap">
+              <span class="wh-photo-tag">Cellar Pour</span>
+              <span class="wh-photo-title">Napa Valley Cabernet Sauvignon</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="wh-menu-grid">
+          <div class="wh-menu-cat">
+            <h3>Hearth-Roasted Cuts And Mains</h3>
+            <ul class="wh-menu-list">
+              <li class="wh-menu-row">
+                <span class="wh-item-name">Dry-Aged Bone-In Ribeye</span>
+                <span class="wh-item-price">Market Cut</span>
+                <p class="wh-item-desc">Sample dish slot: rested over post-oak embers, roasted bone marrow butter, and charred shallot jus.</p>
+              </li>
+              <li class="wh-menu-row">
+                <span class="wh-item-name">Prime Center-Cut Filet Mignon</span>
+                <span class="wh-item-price">Market Cut</span>
+                <p class="wh-item-desc">Sample dish slot: seared in cast iron, crushed black peppercorn reduction, and thyme-roasted cipollini.</p>
+              </li>
+              <li class="wh-menu-row">
+                <span class="wh-item-name">Pan-Roasted Heritage Chicken</span>
+                <span class="wh-item-price">Seasonal</span>
+                <p class="wh-item-desc">Sample dish slot: crisp skin, Meyer lemon pan jus, braised fennel, and heirloom carrots.</p>
+              </li>
+              <li class="wh-menu-row">
+                <span class="wh-item-name">Cedar-Plank Gulf Red Snapper</span>
+                <span class="wh-item-price">Daily Catch</span>
+                <p class="wh-item-desc">Sample dish slot: browned butter caper emulsion, wilted greens, and grilled lemon.</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="wh-menu-cat">
+            <h3>Cellar Pours And Classic Cocktails</h3>
+            <ul class="wh-menu-list">
+              <li class="wh-menu-row">
+                <span class="wh-item-name">Napa Valley Cabernet Sauvignon</span>
+                <span class="wh-item-price">Cellar List</span>
+                <p class="wh-item-desc">Sample cellar slot: dark cassis, cedar spice, and structured tannins decanted tableside.</p>
+              </li>
+              <li class="wh-menu-row">
+                <span class="wh-item-name">Barolo Classico, Piedmont</span>
+                <span class="wh-item-price">Cellar List</span>
+                <p class="wh-item-desc">Sample cellar slot: dried cherry, rose petal, and savory earth built for dry-aged beef.</p>
+              </li>
+              <li class="wh-menu-row">
+                <span class="wh-item-name">Tableside Smoked Boulevardier</span>
+                <span class="wh-item-price">House Bar</span>
+                <p class="wh-item-desc">Sample cocktail slot: small-batch bourbon, bitter Italian aperitivo, sweet vermouth, and expressed orange peel.</p>
+              </li>
+              <li class="wh-menu-row">
+                <span class="wh-item-name">Zero-Proof Spiced Orchard Shrub</span>
+                <span class="wh-item-price">Zero-Proof</span>
+                <p class="wh-item-desc">Sample cocktail slot: roasted apple cider reduction, rosemary sprig, and chilled tonic.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wh-section wh-section--tinted" id="heritage-story" aria-labelledby="story-heading">
+      <div class="container">
+        <div class="wh-story-grid">
+          <h2 id="story-heading" class="wh-heading">Built Around One Brick Hearth</h2>
+          <div class="wh-story-body">
+            <p>Sample venue story slot: Designed for established steakhouses, Italian trattorias, wine bars, and heritage neighborhood dining rooms where hospitality, linen service, and familiar warmth drive repeat bookings.</p>
+            <p>Every typographic choice favors legibility under low dining-room light, pairing classical serif headlines with generous spacing and direct table booking access from any mobile device.</p>
+          </div>
+        </div>
+
+        <div class="wh-story-pillars">
+          <div class="wh-pillar">
+            <h3>Live Wood Fire</h3>
+            <p>Sample story slot: Seasoned post oak and white alder embers give every cut a clean crust and gentle smoke.</p>
+          </div>
+          <div class="wh-pillar">
+            <h3>Cellar Stewardship</h3>
+            <p>Sample story slot: Temperature-controlled storage featuring family-owned estates alongside classic Napa and Old World vintages.</p>
+          </div>
+          <div class="wh-pillar">
+            <h3>Unhurried Service</h3>
+            <p>Sample story slot: Paced multi-course dining rooms designed for anniversaries, client dinners, and Sunday family tables.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wh-section" id="private-cellar" aria-labelledby="reserve-heading">
+      <div class="container">
+        <div class="wh-reserve-grid">
+          <div>
+            <h2 id="reserve-heading" class="wh-heading">Table Reservations And Private Cellar</h2>
+            <p class="wh-sub" style="margin-top:16px;">Book the main dining room or inquire about our private wine cellar for rehearsal dinners, milestone birthdays, and executive tables. Direct sample line: <a href="tel:+18329050570">832-905-0570</a>.</p>
+          </div>
+          <form class="wh-form" data-preview-form>
+            <div class="wh-field">
+              <label for="wh-name">Guest Name</label>
+              <input id="wh-name" name="name" type="text" placeholder="Jordan Smith" required>
+            </div>
+            <div class="wh-field">
+              <label for="wh-room">Dining Experience</label>
+              <select id="wh-room" name="room">
+                <option>Main Dining Room Table</option>
+                <option>Private Wine Cellar (Up To 20 Guests)</option>
+                <option>Full Dining Room Buyout</option>
+              </select>
+            </div>
+            <div class="wh-field">
+              <label for="wh-date">Preferred Evening And Party Size</label>
+              <input id="wh-date" name="details" type="text" placeholder="Saturday 7:00 PM, 6 Guests" required>
+            </div>
+            <div>
+              <button class="dock-btn dock-btn--primary" type="submit">Request Reservation</button>
+              <div class="preview-status" role="status" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="wh-section wh-section--tinted" id="guest-reviews" aria-labelledby="reviews-heading">
+      <div class="container">
+        <div class="wh-section-head">
+          <h2 id="reviews-heading" class="wh-heading">Verified Guest Impressions</h2>
+          <p class="wh-sub">Sample Concept layout: Production builds populate this section and the dedicated <a href="/webdesign/reviews/">/reviews/</a> page exclusively with verified Google and OpenTable reviews from your actual guests.</p>
+        </div>
+
+        <div class="wh-reviews-list">
+          <article class="wh-review-entry">
+            <p class="wh-review-quote">"Verified guest review slot highlighting attentive tableside service, hearth-roasted steak execution, and sommelier guidance."</p>
+            <p class="wh-review-source">Verified Google Review Slot</p>
+          </article>
+          <article class="wh-review-entry">
+            <p class="wh-review-quote">"Verified guest review slot highlighting private wine cellar hosting for an anniversary dinner or executive gathering."</p>
+            <p class="wh-review-source">Verified OpenTable Review Slot</p>
+          </article>
+          <article class="wh-review-entry">
+            <p class="wh-review-quote">"Verified guest review slot highlighting neighborhood warmth, seasonal starters, and easy online booking."</p>
+            <p class="wh-review-source">Verified Guest Feedback Slot</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Alder And Ember Chophouse</p>
+          <p class="footer-note">Warm Heritage Classic Sample Concept built by Riva Strategies (60% #F6F1E9, 30% #241C17, 10% #9B3426).</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Explore</h2>
+          <ul class="footer-links">
+            <li><a href="#pairing-explorer">Wine Pairings</a></li>
+            <li><a href="#dinner-menu">Dinner Menu</a></li>
+            <li><a href="#heritage-story">Our Hearth</a></li>
+            <li><a href="#private-cellar">Reservations</a></li>
+            <li><a href="/webdesign/hospitality/">All 4 Hospitality Styles</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Pre-Wired Routes</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/reviews/">Verified Reviews Route</a></li>
+            <li><a href="/webdesign/press/">Press Releases Route</a></li>
+            <li><a href="tel:+18329050570">832-905-0570</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+            <li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Sample Hospitality Concept: Warm Heritage Classic (Noindex Preview)</span>
+        <a class="built-by" href="https://rivastrategies.com">
+          <span class="built-by-mark" aria-hidden="true">R</span>
+          <span>Built By Riva Strategies</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="hosp-switcher-bar" aria-label="Hospitality Style Switcher">
+    <a class="hosp-switcher-link hosp-switcher-link--home" href="/webdesign/hospitality/">All 4 Styles</a>
+    <a class="hosp-switcher-link" href="/webdesign/hospitality/dark-editorial/">01 Dark Editorial</a>
+    <a class="hosp-switcher-link" href="/webdesign/hospitality/warm-heritage/" aria-current="page">02 Warm Heritage</a>
+    <a class="hosp-switcher-link" href="/webdesign/hospitality/coastal-minimal/">03 Coastal Minimal</a>
+    <a class="hosp-switcher-link" href="/webdesign/hospitality/bold-graphic/">04 Bold Graphic</a>
+    <a class="hosp-switcher-link" href="/webdesign/">Design Menu</a>
+  </nav>
+
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+    <p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+    </div>
+  </aside>
+
+  <script src="/webdesign/assets/shared.js" defer></script>
+  <script>
+    (() => {
+      const data = {
+        first: {
+          label: "First Course Selection",
+          dish: "Hearth-Blistered Figs And Burrata",
+          dishDesc: "Sample dish slot: warm sourdough country loaf, aged balsamic reduction, crushed toasted pistachios, and flaky sea salt finished by the open brick fire.",
+          prep: "Live Oak Ember Roast",
+          diet: "Vegetarian, Nut-Optional",
+          wine: "Old-Vine Chenin Blanc, Loire Valley",
+          wineDesc: "Crisp orchard pear, toasted almond, and bright mineral acidity cut cleanly through warm burrata while echoing the caramelized honeyed edge of roasted figs.",
+          service: "By The Glass Or Bottle",
+          temp: "48 Degrees Fahrenheit"
+        },
+        mains: {
+          label: "Wood-Fired Main Selection",
+          dish: "Dry-Aged Bone-In Ribeye",
+          dishDesc: "Sample dish slot: hand-cut prime beef aged in-house, rested over glowing post oak embers, and finished with roasted bone marrow butter.",
+          prep: "Cast Iron Sear And Ember Rest",
+          diet: "Gluten-Free",
+          wine: "Estate Cabernet Sauvignon, Napa Valley",
+          wineDesc: "Structured dark cassis, cedar smoke, and velvety tannins match rich ribeye marbling and elevate the savory oak char.",
+          service: "Decanted Tableside",
+          temp: "62 Degrees Fahrenheit"
+        },
+        sides: {
+          label: "Hearth Side Selection",
+          dish: "Charred Maitake And Truffle Polenta",
+          dishDesc: "Sample dish slot: stone-ground heirloom corn polenta folded with aged Parmigiano and topped with wood-roasted wild mushrooms.",
+          prep: "Slow Copper Pot Simmer",
+          diet: "Vegetarian, Gluten-Free",
+          wine: "Barbaresco Riserva, Piedmont",
+          wineDesc: "Aromatic dried cherry, savory forest floor, and bright acidity lift creamy polenta and echo the earthy roasted mushrooms.",
+          service: "By The Glass Or Bottle",
+          temp: "60 Degrees Fahrenheit"
+        },
+        finish: {
+          label: "Cellar Finish Selection",
+          dish: "Dark Chocolate Torte And Espresso Cream",
+          dishDesc: "Sample dessert slot: warm flourless bittersweet ganache torte paired with lightly sweetened espresso chantilly and toasted hazelnut brittle.",
+          prep: "Baked To Order",
+          diet: "Gluten-Free",
+          wine: "20-Year Tawny Port, Douro Valley",
+          wineDesc: "Toasted walnut, fig jam, and warm spice notes linger alongside bittersweet chocolate without overpowering the finish.",
+          service: "3 Ounce Digestif Pour",
+          temp: "56 Degrees Fahrenheit"
+        }
+      };
+
+      const tabs = document.querySelectorAll(".pairing-tab");
+      const setCourse = (key) => {
+        const item = data[key];
+        if (!item) return;
+        document.getElementById("pair-course-label").textContent = item.label;
+        document.getElementById("pair-dish").textContent = item.dish;
+        document.getElementById("pair-dish-desc").textContent = item.dishDesc;
+        document.getElementById("pair-prep").textContent = item.prep;
+        document.getElementById("pair-diet").textContent = item.diet;
+        document.getElementById("pair-wine").textContent = item.wine;
+        document.getElementById("pair-wine-desc").textContent = item.wineDesc;
+        document.getElementById("pair-service").textContent = item.service;
+        document.getElementById("pair-temp").textContent = item.temp;
+        tabs.forEach((t) => t.setAttribute("aria-selected", String(t.getAttribute("data-course") === key)));
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => setCourse(tab.getAttribute("data-course")));
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Nocturne Aesthetics And Laser Lounge | Dark Sculptural MedSpa Preview</title>
+  <meta name="description" content="Dark Sculptural MedSpa website concept built by Riva Strategies with touchable Before And After treatment wipe.">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    /* Quanova Group 8 Jet Edition: 60% Jet Black #111214 | 30% Polished Copper #B87333 | 10% Mint Ice #8FE3CF */
+    :root {
+      --bg: #111214;
+      --surface: #1A1C20;
+      --copper: #B87333;
+      --copper-soft: #D69B63;
+      --ink: #F2F4F7;
+      --ink-muted: #B6BDC7;
+      --accent: #8FE3CF;
+      --accent-ink: #111214;
+      --line: rgba(184, 115, 51, 0.34);
+      --glass-bg: rgba(17, 18, 20, 0.88);
+      --glass-solid: #1B1E23;
+      --glass-solid-ink: #F2F4F7;
+      --font-display: "Didot", "Bodoni MT", "Times New Roman", Georgia, serif;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .dk-header {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+    }
+    .dk-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .dk-brand {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .dk-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+      font-size: 0.875rem;
+    }
+    .dk-nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+    }
+    .dk-nav a:hover {
+      color: var(--accent);
+    }
+    .dk-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .dk-btn--copper {
+      background: transparent;
+      color: var(--copper-soft);
+      border-color: var(--copper);
+    }
+
+    /* Full-Bleed Architectural Hero */
+    .dk-hero {
+      padding: clamp(32px, 5vw, 68px) 0 clamp(44px, 6vw, 76px);
+      border-bottom: 1px solid var(--line);
+    }
+    .dk-hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: clamp(24px, 4vw, 52px);
+      align-items: center;
+    }
+    .dk-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5.4vw, 4.5rem);
+      line-height: 1.02;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      margin: 0 0 20px;
+    }
+    .dk-lead {
+      font-size: 1.02rem;
+      color: var(--ink-muted);
+      margin: 0 0 28px;
+      max-width: 46ch;
+    }
+    .dk-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .dk-hero-frame {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      aspect-ratio: 16 / 10;
+      background: var(--surface);
+    }
+    .dk-hero-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Sections */
+    .dk-section {
+      padding: clamp(48px, 6vw, 88px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .dk-section-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 32px;
+    }
+    .dk-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.6vw, 2.9rem);
+      font-weight: 400;
+      line-height: 1.08;
+      margin: 0;
+    }
+    .dk-sub {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+    }
+
+    /* Touchable Surface Stage */
+    .touch-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      touch-action: none;
+      user-select: none;
+      cursor: ew-resize;
+      --wipe: 52%;
+    }
+    .touch-layer {
+      position: absolute;
+      inset: 0;
+    }
+    .copper-band {
+      background: linear-gradient(135deg, rgba(184, 115, 51, 0.14), rgba(17, 18, 20, 0.94));
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: clamp(22px, 3.5vw, 38px);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 36px;
+    }
+    .protocol-item {
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+    }
+    .protocol-meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--copper-soft);
+      margin: 0 0 6px;
+    }
+    .protocol-item h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 400;
+      margin: 0 0 8px;
+    }
+    .protocol-item p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    /* 2x2 Gallery */
+    .gallery-note {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--copper-soft);
+      margin: 0 0 20px;
+    }
+    .dk-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .dk-figure {
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .dk-figure img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+    }
+    .dk-figure figcaption {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    /* Booking Row */
+    .book-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .book-form {
+      display: grid;
+      gap: 14px;
+    }
+    .book-form label {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--copper-soft);
+      margin-bottom: 6px;
+    }
+    .book-form input,
+    .book-form textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font: inherit;
+    }
+    .book-status {
+      font-size: 0.88rem;
+      color: var(--accent);
+      margin: 0;
+    }
+
+    @media (max-width: 860px) {
+      .dk-hero-grid,
+      .dk-section-head,
+      .book-grid {
+        grid-template-columns: 1fr;
+      }
+      .dk-hero-frame {
+        aspect-ratio: 16 / 9;
+      }
+    }
+    @media (max-width: 720px) {
+      .copper-band {
+        grid-template-columns: 1fr;
+      }
+      .dk-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalBusiness",
+    "name": "Nocturne Aesthetics And Laser Lounge (Sample Concept)",
+    "description": "Dark sculptural medspa and aesthetic laser lounge website preview built by Riva Strategies.",
+    "telephone": "+1-832-905-0570",
+    "url": "https://rivastrategies.com/webdesign/medical-medspa/dark-sculptural/"
+  }
+  </script>
+</head>
+<body class="has-hosp-switcher">
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <header class="dk-header">
+    <div class="container dk-header-inner">
+      <a class="dk-brand" href="/webdesign/medical-medspa/dark-sculptural/">Nocturne Aesthetics</a>
+      <nav class="dk-nav" aria-label="Primary Navigation">
+        <a href="#wipe-stage">Protocol Wipe</a>
+        <a href="#protocols">Laser And Injectables</a>
+        <a href="#suites">Private Suites</a>
+        <a href="#reserve" class="dk-btn">Reserve Suite</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="dk-hero">
+      <div class="container dk-hero-grid">
+        <div>
+          <h1 class="dk-h1">Sculptural Skin Architecture After Dark</h1>
+          <p class="dk-lead">Physician-led laser resurfacing, micro-dosed neuromodulators, and collagen biostimulation performed inside candlelit stone treatment suites.</p>
+          <div class="dk-actions">
+            <a class="dk-btn" href="#wipe-stage">Explore Protocol Wipe</a>
+            <a class="dk-btn dk-btn--copper" href="#reserve">Book Private Consult</a>
+          </div>
+        </div>
+        <div class="dk-hero-frame">
+          <img src="/webdesign/assets/img/medical-medspa/dark-hero.webp" alt="Luxury stone-tiled medspa sanctuary with sculptural architectural lighting" width="1280" height="720" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section id="wipe-stage" class="dk-section" aria-labelledby="wipe-heading">
+      <div class="container">
+        <div class="dk-section-head">
+          <h2 id="wipe-heading" class="dk-h2">Interactive Protocol Stage Wipe</h2>
+          <p class="dk-sub">Drag across the surface or tap the preset percentages to compare the clinical preparation phase against the post-protocol glow recovery phase.</p>
+        </div>
+
+        <div data-touch-surface>
+          <div class="touch-stage" data-initial="52" data-left-label="Clinical Prep" data-right-label="Post-Protocol">
+            <div class="touch-layer">
+              <img src="/webdesign/assets/img/medical-medspa/dark-wipe-after.webp" alt="Post-protocol radiant facial skincare finish inside a warm medspa room" width="1280" height="720">
+            </div>
+            <div class="touch-layer touch-layer--top">
+              <img src="/webdesign/assets/img/medical-medspa/dark-wipe-before.webp" alt="Clinical facial skin preparation stage with aesthetic practitioner" width="1280" height="720">
+            </div>
+            <div class="touch-divider" aria-hidden="true"></div>
+            <div class="touch-knob" role="slider" tabindex="0" aria-label="Protocol Comparison Wipe Position" aria-valuemin="6" aria-valuemax="94" aria-valuenow="52">||</div>
+            <span class="touch-label touch-label--left">Clinical Prep</span>
+            <span class="touch-label touch-label--right">Post-Protocol</span>
+          </div>
+          <div class="touch-controls">
+            <div class="touch-presets">
+              <button type="button" class="touch-preset" data-wipe-preset="20" aria-pressed="false">20% Prep</button>
+              <button type="button" class="touch-preset" data-wipe-preset="52" aria-pressed="true">52% Split</button>
+              <button type="button" class="touch-preset" data-wipe-preset="82" aria-pressed="false">82% Prep</button>
+            </div>
+            <span class="touch-readout">Clinical Prep 52% / Post-Protocol 48%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="protocols" class="dk-section" aria-labelledby="protocols-heading">
+      <div class="container">
+        <div class="dk-section-head">
+          <h2 id="protocols-heading" class="dk-h2">Signature Aesthetic Modalities</h2>
+          <p class="sw-sub dk-sub">Every protocol is calibrated to skin phototype, barrier health, and social recovery window during your initial physician assessment.</p>
+        </div>
+        <div class="copper-band">
+          <div class="protocol-item">
+            <p class="protocol-meta">Laser Resurfacing</p>
+            <h3>Dual-Wavelength Fractional Light</h3>
+            <p>Targeted epidermal renewal paired with deep dermal collagen stimulation to refine texture and sun-induced pigment with minimal downtime.</p>
+          </div>
+          <div class="protocol-item">
+            <p class="protocol-meta">Structural Aesthetics</p>
+            <h3>Micro-Dosed Neuromodulators</h3>
+            <p>Anatomically mapped dosing designed to soften dynamic lines while preserving natural facial expression and brow balance.</p>
+          </div>
+          <div class="protocol-item">
+            <p class="protocol-meta">Biostimulation</p>
+            <h3>Collagen Matrix Induction</h3>
+            <p>Progressive regenerative protocols that support structural elasticity across the midface, jawline, and neck over sequential sessions.</p>
+          </div>
+          <div class="protocol-item">
+            <p class="protocol-meta">Barrier Recovery</p>
+            <h3>LED Photobiomodulation And Peptides</h3>
+            <p>Post-laser calming infusions and clinical light therapy engineered to accelerate recovery immediately following energy-based treatments.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="suites" class="dk-section" aria-labelledby="suites-heading">
+      <div class="container">
+        <div class="dk-section-head">
+          <h2 id="suites-heading" class="dk-h2">Treatment Suites And Apothecary</h2>
+          <p class="dk-sub">Private entry corridors, sound-buffered rooms, and medical-grade topical formulations curated for every skin recovery phase.</p>
+        </div>
+        <p class="gallery-note">Sample Concept Photography: Editorial photography shown below illustrates the planned moody luxury direction for a custom MedSpa build.</p>
+        <div class="dk-gallery">
+          <figure class="dk-figure">
+            <img src="/webdesign/assets/img/medical-medspa/dark-g1.webp" alt="Aesthetic specialist performing a clinical facial protocol inside a serene treatment room" width="640" height="480" loading="lazy">
+            <figcaption>Physician-Supervised Facial Suite</figcaption>
+          </figure>
+          <figure class="dk-figure">
+            <img src="/webdesign/assets/img/medical-medspa/dark-g2.webp" alt="Amber glass clinical skincare dropper bottle dispensing concentrated recovery serum" width="640" height="480" loading="lazy">
+            <figcaption>Post-Laser Barrier Recovery Serums</figcaption>
+          </figure>
+          <figure class="dk-figure">
+            <img src="/webdesign/assets/img/medical-medspa/dark-g3.webp" alt="Client resting comfortably inside a dimly lit private medspa lounge" width="640" height="480" loading="lazy">
+            <figcaption>Private Decompression Treatment Room</figcaption>
+          </figure>
+          <figure class="dk-figure">
+            <img src="/webdesign/assets/img/medical-medspa/dark-g4.webp" alt="Relaxing facial rejuvenation session in an architectural spa room" width="640" height="480" loading="lazy">
+            <figcaption>LED And Peptide Recovery Bay</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="reserve" class="dk-section" aria-labelledby="reserve-heading">
+      <div class="container book-grid">
+        <div>
+          <h2 id="reserve-heading" class="dk-h2">Reserve A Private Aesthetic Consult</h2>
+          <p class="dk-sub" style="margin-top:14px;">All new aesthetic guests begin with a comprehensive facial assessment and personalized treatment calendar. Direct concierge line: <a href="tel:+18329050570">832-905-0570</a>.</p>
+        </div>
+        <form class="book-form" id="dk-book-form" novalidate>
+          <div>
+            <label for="dk-name">Full Name</label>
+            <input id="dk-name" type="text" required placeholder="Elena Morales">
+          </div>
+          <div>
+            <label for="dk-email">Email Address</label>
+            <input id="dk-email" type="email" required placeholder="guest@example.com">
+          </div>
+          <div>
+            <label for="dk-msg">Treatment Interest</label>
+            <textarea id="dk-msg" rows="3" placeholder="Laser resurfacing, injectables, or comprehensive skin plan."></textarea>
+          </div>
+          <button type="submit" class="dk-btn">Request Private Suite</button>
+          <p class="book-status" id="dk-book-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Nocturne Aesthetics And Laser Lounge</p>
+          <p class="footer-note">Sample dark sculptural MedSpa concept built by Riva Strategies for design selection.</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Navigation</h2>
+          <ul class="footer-links">
+            <li><a href="#wipe-stage">Protocol Wipe</a></li>
+            <li><a href="#protocols">Signature Modalities</a></li>
+            <li><a href="#suites">Treatment Suites</a></li>
+            <li><a href="#reserve">Reserve Suite</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Design Menu</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/">Back To Design Menu</a></li>
+            <li><a href="/webdesign/medical-medspa/">All 4 Medical Styles</a></li>
+            <li><a href="tel:+18329050570">Call 832-905-0570</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+            <li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Sample MedSpa Concept: Dark Sculptural (Noindex Preview)</span>
+        <a class="built-by" href="https://rivastrategies.com">
+          <span class="built-by-mark" aria-hidden="true">R</span>
+          <span>Built By Riva Strategies</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="hosp-switcher-bar" aria-label="Medical And MedSpa Style Switcher">
+    <a class="hosp-switcher-link hosp-switcher-link--home" href="/webdesign/">Back To Design Menu</a>
+    <a class="hosp-switcher-link" href="/webdesign/medical-medspa/">All 4 Styles</a>
+    <a class="hosp-switcher-link" href="/webdesign/medical-medspa/clinical-swiss/">Clinical Swiss</a>
+    <a class="hosp-switcher-link" href="/webdesign/medical-medspa/dark-sculptural/" aria-current="page">Dark Sculptural</a>
+    <a class="hosp-switcher-link" href="/webdesign/medical-medspa/botanical-wellness/">Botanical Wellness</a>
+    <a class="hosp-switcher-link" href="/webdesign/medical-medspa/editorial-dermatology/">Editorial Dermatology</a>
+  </nav>
+
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+    <p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+    </div>
+  </aside>
+
+  <script src="/webdesign/assets/shared.js" defer></script>
+  <script>
+    (function () {
+      var form = document.getElementById("dk-book-form");
+      if (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          document.getElementById("dk-book-status").textContent = "Sample preview received: in a live MedSpa deployment, this connects directly to your concierge booking platform.";
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

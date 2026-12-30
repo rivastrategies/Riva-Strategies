@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>B2B And Industrial Firm Design Menu: 4 Creative Directions | Riva Strategies</title>
+  <meta name="description" content="Compare four distinct full multi-section B2B and industrial firm website styles built by Riva Strategies: Dark Telemetry Precision, Crisp Swiss Advisory, Warm Institutional Heritage, and Bold Industrial Signal.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    :root {
+      --bg: #F7F7F5;
+      --ink: #141619;
+      --ink-strong: #0B0D10;
+      --ink-muted: #555B64;
+      --surface-alt: #EFEFED;
+      --accent: #E5202B;
+      --accent-ink: #FFFFFF;
+      --line: rgba(20, 22, 25, 0.14);
+      --glass-bg: rgba(247, 247, 245, 0.9);
+      --glass-solid: #EFEFED;
+      --glass-solid-ink: #141619;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .pk-header {
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+    }
+    .pk-header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .pk-brand {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--ink-strong);
+    }
+    .pk-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.875rem;
+    }
+    .pk-nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+    }
+    .pk-nav a:hover {
+      color: var(--ink-strong);
+    }
+
+    .pk-hero {
+      padding: clamp(48px, 7vw, 92px) 0 clamp(36px, 5vw, 56px);
+      border-bottom: 1px solid var(--line);
+    }
+    .pk-title {
+      font-size: clamp(2.6rem, 6.8vw, 5.4rem);
+      font-weight: 500;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      margin: 0 0 22px;
+      color: var(--ink-strong);
+      text-wrap: balance;
+    }
+    .pk-hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 32px;
+      align-items: end;
+    }
+    .pk-lead {
+      margin: 0;
+      font-size: clamp(1rem, 1.3vw, 1.15rem);
+      color: var(--ink-muted);
+      max-width: 58ch;
+      line-height: 1.6;
+    }
+    .pk-note {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      border-left: 1px solid var(--line);
+      padding-left: 18px;
+    }
+
+    .pk-grid-section {
+      padding: clamp(40px, 6vw, 72px) 0 0;
+    }
+    .pk-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(24px, 3vw, 36px);
+    }
+    .style-panel {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+    .style-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #111316;
+      border-bottom: 1px solid var(--line);
+    }
+    .style-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .style-panel:hover .style-thumb img {
+      transform: scale(1.03);
+    }
+    .style-body {
+      padding: 24px 26px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+    .style-lane {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+    .style-name {
+      margin: 0;
+      color: var(--ink-strong);
+      line-height: 1.04;
+    }
+    .specimen-dark {
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 1.9rem;
+      font-weight: 500;
+      letter-spacing: -0.04em;
+    }
+    .specimen-swiss {
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: 1.85rem;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+    }
+    .specimen-warm {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 2.25rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    .specimen-bold {
+      font-family: "Barlow Condensed", "Space Grotesk", sans-serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .style-summary {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+    .style-meta {
+      display: grid;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 0.84rem;
+    }
+    .swatch-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .swatch-60 { width: 60%; }
+    .swatch-30 { width: 30%; }
+    .swatch-10 { width: 10%; }
+    .swatch-caption {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+    .style-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .style-interactive {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+    .preview-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 20px;
+      border-radius: 10px;
+      background: var(--ink-strong);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .preview-btn:hover {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    @media (max-width: 920px) {
+      .pk-hero-grid,
+      .pk-grid {
+        grid-template-columns: 1fr;
+      }
+      .pk-note {
+        border-left: none;
+        border-top: 1px solid var(--line);
+        padding-left: 0;
+        padding-top: 14px;
+      }
+    }
+    @media (max-width: 720px) {
+      .pk-header-inner {
+        flex-wrap: wrap;
+      }
+      .pk-nav {
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .style-panel:hover .style-thumb img {
+        transform: none;
+      }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "B2B And Industrial Firm Design Menu: Four Creative Directions",
+    "description": "Four distinct full multi-section B2B and industrial firm website archetypes built by Riva Strategies.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Riva Strategies",
+      "telephone": "+1-832-905-0570",
+      "url": "https://rivastrategies.com"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <header class="pk-header">
+    <div class="container pk-header-inner">
+      <a class="pk-brand" href="/webdesign/">Riva Strategies Design Menu</a>
+      <nav class="pk-nav" aria-label="Primary Navigation">
+        <a href="/webdesign/">All Verticals</a>
+        <a href="/webdesign/b2b-firm/dark-telemetry/">Dark Telemetry</a>
+        <a href="/webdesign/b2b-firm/swiss-advisory/">Swiss Advisory</a>
+        <a href="/webdesign/b2b-firm/warm-institutional/">Warm Institutional</a>
+        <a href="/webdesign/b2b-firm/bold-industrial/">Bold Industrial</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="pk-hero">
+      <div class="container">
+        <h1 class="pk-title">B2B And Industrial Design Menu</h1>
+        <div class="pk-hero-grid">
+          <p class="pk-lead">Four polar-opposite creative directions built by Riva Strategies for industrial manufacturers, executive advisory firms, private capital groups, and commercial distributors. Open any full multi-section site below and flip between all four lanes in one tap.</p>
+          <p class="pk-note">Every lane includes full multi-section scroll, interactive procurement or modeling tools, real camera-shot concept photography, WCAG 2.1 AA baseline, and consent-gated tracking.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pk-grid-section" aria-label="Four B2B And Industrial Creative Directions">
+      <div class="container">
+        <div class="pk-grid">
+          <!-- 01 Dark Telemetry Precision -->
+          <article class="style-panel">
+            <a class="style-thumb" href="/webdesign/b2b-firm/dark-telemetry/">
+              <img src="/webdesign/assets/img/b2b-firm/dark-hero.webp" alt="Industrial switchgear and telemetry corridor inside a precision manufacturing plant" width="1280" height="720" fetchpriority="high">
+            </a>
+            <div class="style-body">
+              <p class="style-lane">Direction 01: Dark Telemetry Precision</p>
+              <h2 class="style-name specimen-dark">Vanguard Industrial Systems</h2>
+              <p class="style-summary">High-precision jet black and brushed steel aesthetic for CNC fabricators, automation integrators, and engineering firms. Built around Quanova Group 46 VELOX GT-03.</p>
+              <div class="style-meta">
+                <div class="swatch-bar" aria-hidden="true">
+                  <span class="swatch-60" style="background:#111316;"></span>
+                  <span class="swatch-30" style="background:#D3DCE1;"></span>
+                  <span class="swatch-10" style="background:#E5202B;"></span>
+                </div>
+                <span class="swatch-caption">60% #111316 Jet Black | 30% #D3DCE1 Steel Silver | 10% #E5202B Racing Red</span>
+              </div>
+              <div class="style-footer">
+                <span class="style-interactive">Interactive: System Architecture And RFQ Spec Selector</span>
+                <a class="preview-btn" href="/webdesign/b2b-firm/dark-telemetry/">Open Full Site</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 02 Crisp Swiss Advisory -->
+          <article class="style-panel">
+            <a class="style-thumb" href="/webdesign/b2b-firm/swiss-advisory/">
+              <img src="/webdesign/assets/img/b2b-firm/swiss-hero.webp" alt="Sunlit architectural glass reception and executive advisory office" width="1280" height="720">
+            </a>
+            <div class="style-body">
+              <p class="style-lane">Direction 02: Crisp Swiss Advisory</p>
+              <h2 class="style-name specimen-swiss">Mercer &amp; Halstead Advisory</h2>
+              <p class="style-summary">Gallery white Swiss grid with deep slate typography and cobalt blue action cues. Built for management consulting practices, legal partnerships, and corporate advisory firms.</p>
+              <div class="style-meta">
+                <div class="swatch-bar" aria-hidden="true">
+                  <span class="swatch-60" style="background:#FAFBF9;"></span>
+                  <span class="swatch-30" style="background:#141C24;"></span>
+                  <span class="swatch-10" style="background:#1D4ED8;"></span>
+                </div>
+                <span class="swatch-caption">60% #FAFBF9 Gallery White | 30% #141C24 Deep Slate | 10% #1D4ED8 Cobalt Blue</span>
+              </div>
+              <div class="style-footer">
+                <span class="style-interactive">Interactive: Engagement Scope And Retainer Modeler</span>
+                <a class="preview-btn" href="/webdesign/b2b-firm/swiss-advisory/">Open Full Site</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03 Warm Institutional Heritage -->
+          <article class="style-panel">
+            <a class="style-thumb" href="/webdesign/b2b-firm/warm-institutional/">
+              <img src="/webdesign/assets/img/b2b-firm/warm-hero.webp" alt="Warm wood-paneled executive boardroom at an institutional investment firm" width="1280" height="720" loading="lazy">
+            </a>
+            <div class="style-body">
+              <p class="style-lane">Direction 03: Warm Institutional Heritage</p>
+              <h2 class="style-name specimen-warm">Aldridge Capital And Logistics</h2>
+              <p class="style-summary">Alabaster paper, deep forest charcoal, and burnished bronze editorial serif hierarchy. Built for private equity groups, commercial real estate operators, and maritime logistics firms.</p>
+              <div class="style-meta">
+                <div class="swatch-bar" aria-hidden="true">
+                  <span class="swatch-60" style="background:#F6F2EA;"></span>
+                  <span class="swatch-30" style="background:#1B2823;"></span>
+                  <span class="swatch-10" style="background:#9A6B2F;"></span>
+                </div>
+                <span class="swatch-caption">60% #F6F2EA Warm Alabaster | 30% #1B2823 Forest Charcoal | 10% #9A6B2F Bronze</span>
+              </div>
+              <div class="style-footer">
+                <span class="style-interactive">Interactive: Portfolio Sector Explorer</span>
+                <a class="preview-btn" href="/webdesign/b2b-firm/warm-institutional/">Open Full Site</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04 Bold Industrial Signal -->
+          <article class="style-panel">
+            <a class="style-thumb" href="/webdesign/b2b-firm/bold-industrial/">
+              <img src="/webdesign/assets/img/b2b-firm/bold-hero.webp" alt="High-bay industrial distribution warehouse interior with heavy storage racking" width="1280" height="720" loading="lazy">
+            </a>
+            <div class="style-body">
+              <p class="style-lane">Direction 04: Bold Industrial Signal</p>
+              <h2 class="style-name specimen-bold">Kestrel Supply And Automation</h2>
+              <p class="style-summary">Clean concrete off-white, pitch industrial black, and high-visibility safety orange technical display. Built for regional B2B distributors, supply chain operators, and MRO wholesalers.</p>
+              <div class="style-meta">
+                <div class="swatch-bar" aria-hidden="true">
+                  <span class="swatch-60" style="background:#F1F3F5;"></span>
+                  <span class="swatch-30" style="background:#101214;"></span>
+                  <span class="swatch-10" style="background:#E8501A;"></span>
+                </div>
+                <span class="swatch-caption">60% #F1F3F5 Concrete Off-White | 30% #101214 Pitch Black | 10% #E8501A Safety Orange</span>
+              </div>
+              <div class="style-footer">
+                <span class="style-interactive">Interactive: Bulk SKU And Fulfillment Calculator</span>
+                <a class="preview-btn" href="/webdesign/b2b-firm/bold-industrial/">Open Full Site</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Riva Strategies Design Menu</p>
+          <p class="footer-note">Internal creative direction selector for B2B and industrial firm engagements. Every production build is tailored to client brand assets and verified facility data.</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">B2B Firm Styles</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/b2b-firm/dark-telemetry/">01 Dark Telemetry Precision</a></li>
+            <li><a href="/webdesign/b2b-firm/swiss-advisory/">02 Crisp Swiss Advisory</a></li>
+            <li><a href="/webdesign/b2b-firm/warm-institutional/">03 Warm Institutional Heritage</a></li>
+            <li><a href="/webdesign/b2b-firm/bold-industrial/">04 Bold Industrial Signal</a></li>
+            <li><a href="/webdesign/">Back To Design Menu</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Pre-Wired Pages</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/reviews/">Verified Reviews Route</a></li>
+            <li><a href="/webdesign/press/">Press Releases Route</a></li>
+            <li><a href="tel:+18329050570">832-905-0570</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+            <li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>B2B And Industrial Firm Style Picker (Noindex Preview)</span>
+        <a class="built-by" href="https://rivastrategies.com">
+          <span class="built-by-mark" aria-hidden="true">R</span>
+          <span>Built By Riva Strategies</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+    <p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+    </div>
+  </aside>
+
+  <script src="/webdesign/assets/shared.js" defer></script>
+</body>
+</html>

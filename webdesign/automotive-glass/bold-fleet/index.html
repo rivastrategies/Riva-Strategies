@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Gulfway Fleet Glass Dispatch | Bold Fleet Mobile Auto Glass Preview</title>
+  <meta name="description" content="Sample Bold Fleet commercial auto glass and mobile windshield dispatch website preview built by Riva Strategies.">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    :root {
+      --bg: #566068;
+      --surface: #1C1D20;
+      --surface-alt: #25282D;
+      --ink: #FFFFFF;
+      --ink-muted: #D8DFE5;
+      --accent: #FF5F00;
+      --accent-ink: #111214;
+      --line: rgba(255, 255, 255, 0.22);
+      --glass-bg: rgba(28, 29, 32, 0.92);
+      --glass-solid: #1C1D20;
+      --glass-solid-ink: #FFFFFF;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .bf-header {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: var(--surface);
+      border-bottom: 3px solid var(--accent);
+      padding: 15px 0;
+    }
+    .bf-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .bf-brand {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .bf-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .bf-nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+    }
+    .bf-nav a:hover {
+      color: var(--accent);
+    }
+    .bf-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 0.875rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      border: 2px solid var(--accent);
+      cursor: pointer;
+    }
+    .bf-btn:hover {
+      opacity: 0.92;
+    }
+    .bf-btn--dark {
+      background: var(--surface);
+      color: #FFFFFF;
+      border-color: #FFFFFF;
+    }
+    .bf-hero {
+      background: var(--surface);
+      padding: clamp(44px, 6vw, 84px) 0;
+      border-bottom: 3px solid var(--accent);
+    }
+    .bf-hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1.05fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .bf-h1 {
+      font-size: clamp(2.5rem, 5.8vw, 4.7rem);
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin: 0 0 18px;
+    }
+    .bf-lead {
+      font-size: 1.04rem;
+      color: var(--ink-muted);
+      margin: 0 0 26px;
+      max-width: 50ch;
+    }
+    .bf-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .bf-hero-img {
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      aspect-ratio: 16 / 9;
+    }
+    .bf-hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .bf-section {
+      padding: clamp(48px, 6vw, 88px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .bf-section--dark {
+      background: var(--surface);
+    }
+    .bf-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .bf-h2 {
+      font-size: clamp(1.85rem, 3.8vw, 3rem);
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin: 0;
+    }
+    .bf-sub {
+      color: var(--ink-muted);
+      max-width: 50ch;
+      margin: 0;
+    }
+    /* Interactive Mobile Dispatch & Bay Schedule Switcher */
+    .dispatch-panel {
+      background: var(--surface);
+      border: 2px solid rgba(255, 255, 255, 0.24);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .zone-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+      background: var(--surface-alt);
+    }
+    .zone-tab {
+      min-height: 52px;
+      padding: 12px;
+      background: transparent;
+      color: var(--ink-muted);
+      border: none;
+      border-right: 1px solid rgba(255, 255, 255, 0.16);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .zone-tab:last-child {
+      border-right: none;
+    }
+    .zone-tab[aria-selected="true"] {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .dispatch-body {
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .slot-list {
+      display: grid;
+      gap: 12px;
+    }
+    .slot-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 16px;
+      background: var(--surface-alt);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 6px;
+    }
+    .slot-row strong {
+      display: block;
+      font-size: 0.95rem;
+    }
+    .slot-row span {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+    .slot-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 4px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      white-space: nowrap;
+    }
+    .dispatch-meta {
+      background: var(--surface-alt);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 6px;
+      padding: 20px;
+      display: grid;
+      gap: 14px;
+    }
+    .dispatch-meta h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      text-transform: uppercase;
+    }
+    .dispatch-meta p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+    /* Fleet Coverage Table */
+    .fleet-band {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .fleet-block {
+      background: var(--surface);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 24px;
+    }
+    .fleet-block h3 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      text-transform: uppercase;
+    }
+    .fleet-block p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+    }
+    .photo-note {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin: 0 0 16px;
+    }
+    .bf-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .bf-shot {
+      margin: 0;
+      background: var(--surface-alt);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .bf-shot img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .bf-shot figcaption {
+      padding: 14px 16px;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+    .bf-shot strong {
+      display: block;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+    @media (max-width: 900px) {
+      .bf-hero-grid, .dispatch-body {
+        grid-template-columns: 1fr;
+      }
+      .zone-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .zone-tab {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      }
+      .fleet-band, .bf-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .fleet-block {
+        padding: 16px;
+      }
+      .bf-shot figcaption {
+        padding: 10px 12px;
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoRepair",
+    "name": "Gulfway Fleet Glass Dispatch",
+    "description": "Sample Bold Fleet commercial auto glass and mobile windshield dispatch preview.",
+    "telephone": "+1-832-905-0570",
+    "areaServed": "Pasadena, Baytown, League City And Houston Ship Channel, TX"
+  }
+  </script>
+</head>
+<body class="has-hosp-switcher">
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <header class="bf-header">
+    <div class="container bf-header-inner">
+      <a class="bf-brand" href="/webdesign/automotive-glass/bold-fleet/">Gulfway Fleet Glass</a>
+      <nav class="bf-nav" aria-label="Primary Navigation">
+        <a href="#dispatch-switcher">Dispatch Switcher</a>
+        <a href="#fleet-programs">Commercial Accounts</a>
+        <a href="#field-units">Mobile Field Gallery</a>
+        <a href="tel:+18329050570" class="bf-btn">Dispatch 832-905-0570</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="bf-hero">
+      <div class="container bf-hero-grid">
+        <div>
+          <h1 class="bf-h1">Commercial Fleet Glass And Mobile Yard Dispatch</h1>
+          <p class="bf-lead">On-site windshield replacements, DOT inspection glass repairs, and commercial bay scheduling built to keep service vans, heavy pickups, and box trucks rolling.</p>
+          <div class="bf-actions">
+            <a class="bf-btn" href="#dispatch-switcher">Check Zone Dispatch Windows</a>
+            <a class="bf-btn bf-btn--dark" href="tel:+18329050570">Call Fleet Desk</a>
+          </div>
+        </div>
+        <div class="bf-hero-img">
+          <img src="/webdesign/assets/img/automotive-glass/fleet-hero.webp" alt="Commercial white pickup truck operating along a Gulf Coast highway corridor" width="1280" height="720" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section id="dispatch-switcher" class="bf-section" aria-labelledby="dispatch-heading">
+      <div class="container">
+        <div class="bf-head">
+          <h2 id="dispatch-heading" class="bf-h2">Mobile Dispatch And Bay Schedule Switcher</h2>
+          <p class="bf-sub">Select a Gulf Coast operating zone to view active mobile van dispatch windows, in-shop calibration bays, and fleet staging rules.</p>
+        </div>
+
+        <div class="dispatch-panel">
+          <div class="zone-tabs" role="tablist" aria-label="Service Dispatch Zones">
+            <button type="button" class="zone-tab" role="tab" aria-selected="true" data-zone="pasadena">Ship Channel And Pasadena</button>
+            <button type="button" class="zone-tab" role="tab" aria-selected="false" data-zone="clearlake">League City And Clear Lake</button>
+            <button type="button" class="zone-tab" role="tab" aria-selected="false" data-zone="baytown">Baytown Industrial</button>
+            <button type="button" class="zone-tab" role="tab" aria-selected="false" data-zone="galveston">Galveston And Texas City</button>
+          </div>
+
+          <div class="dispatch-body" aria-live="polite">
+            <div class="slot-list" id="zone-slots"></div>
+            <div class="dispatch-meta">
+              <h3 id="zone-title">Ship Channel And Pasadena Corridor</h3>
+              <p id="zone-desc">Dedicated mobile glass vans stocked for Ford Transit, Ram ProMaster, Chevy Express, and F-250 through F-550 commercial windshields.</p>
+              <p id="zone-staging">Yard Access: Technician completes urethane set on-site inside covered lot or staging apron.</p>
+              <a class="bf-btn" href="tel:+18329050570">Hold Slot By Phone: 832-905-0570</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="fleet-programs" class="bf-section bf-section--dark" aria-labelledby="programs-heading">
+      <div class="container">
+        <div class="bf-head">
+          <h2 id="programs-heading" class="bf-h2">Commercial Fleet Account Standards</h2>
+          <p class="bf-sub">Built for HVAC contractors, electrical fleets, municipal yards, and Gulf Coast logistics operators.</p>
+        </div>
+        <div class="fleet-band">
+          <div class="fleet-block">
+            <h3>Multi-Vehicle Yard Sweeps</h3>
+            <p>Schedule chip repairs and cracked windshield replacements across multiple trucks during a single morning or afternoon yard visit.</p>
+          </div>
+          <div class="fleet-block">
+            <h3>Consolidated Purchase Order Billing</h3>
+            <p>Unit-number invoicing with VIN, glass part code, and technician sign-off ready for fleet managers and accounting teams.</p>
+          </div>
+          <div class="fleet-block">
+            <h3>Heavy-Duty And Box Truck Glass</h3>
+            <p>Two-piece split windshields, cab-over commercial glass, and tempered side doors stocked for high-mileage work platforms.</p>
+          </div>
+          <div class="fleet-block">
+            <h3>Shop Bay ADAS Recalibration</h3>
+            <p>Late-model commercial vans equipped with forward collision cameras route directly to our Pasadena calibration bay for same-day completion.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="field-units" class="bf-section" aria-labelledby="field-heading">
+      <div class="container">
+        <div class="bf-head">
+          <h2 id="field-heading" class="bf-h2">Mobile Units And Commercial Bay Operations</h2>
+          <p class="bf-sub">Field vans, technician safety gear, and commercial service vehicles staged across Greater Houston.</p>
+        </div>
+        <p class="photo-note">Sample Concept Photography: Editorial Automotive Reference Images Shown For Visual Direction Only.</p>
+        <div class="bf-gallery">
+          <figure class="bf-shot">
+            <img src="/webdesign/assets/img/automotive-glass/fleet-g1.webp" alt="White commercial cargo van staged along an active service corridor" width="640" height="480" loading="lazy">
+            <figcaption>
+              <strong>High-Roof Cargo Van Glass</strong>
+              OEM-spec acoustic windshields and rear cargo door glass for Sprinter and Transit fleets.
+            </figcaption>
+          </figure>
+          <figure class="bf-shot">
+            <img src="/webdesign/assets/img/automotive-glass/fleet-g2.webp" alt="Service technician in work coveralls inspecting a commercial vehicle" width="640" height="480" loading="lazy">
+            <figcaption>
+              <strong>Certified Mobile Glass Technicians</strong>
+              Pinchweld priming, cold-knife extraction, and documented safe drive-away timing.
+            </figcaption>
+          </figure>
+          <figure class="bf-shot">
+            <img src="/webdesign/assets/img/automotive-glass/fleet-g3.webp" alt="Commercial driver seated inside a delivery van cab with clear windshield visibility" width="640" height="480" loading="lazy">
+            <figcaption>
+              <strong>DOT Visibility Compliance</strong>
+              Rapid rock-chip resin injection and full pane replacement before inspection deadlines.
+            </figcaption>
+          </figure>
+          <figure class="bf-shot">
+            <img src="/webdesign/assets/img/automotive-glass/fleet-g4.webp" alt="White utility pickup truck operating on a commercial Gulf Coast route" width="640" height="480" loading="lazy">
+            <figcaption>
+              <strong>Pickup And Utility Body Coverage</strong>
+              Work-truck windshields, sliding rear windows, and side door glass replaced at your yard.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Gulfway Fleet Glass Dispatch</p>
+          <p class="footer-note">Sample Bold Fleet commercial auto glass preview built by Riva Strategies, a digital marketing and web development firm.</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Automotive Styles</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/automotive-glass/">All 4 Styles</a></li>
+            <li><a href="/webdesign/automotive-glass/dark-performance/">Dark Performance</a></li>
+            <li><a href="/webdesign/automotive-glass/swiss-optics/">Swiss Optics</a></li>
+            <li><a href="/webdesign/automotive-glass/warm-heritage/">Warm Heritage</a></li>
+            <li><a href="/webdesign/automotive-glass/bold-fleet/">Bold Fleet</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Direct Contact</h2>
+          <ul class="footer-links">
+            <li><a href="tel:+18329050570">832-905-0570</a></li>
+            <li><a href="/webdesign/">Back To Design Menu</a></li>
+            <li><a href="https://rivastrategies.com">Riva Strategies</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+            <li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Bold Fleet Style Preview (Noindex)</span>
+        <a class="built-by" href="https://rivastrategies.com">
+          <img src="/webdesign/assets/img/riva-logo-dark.webp" alt="Riva Strategies Logo" width="55" height="20" style="height:20px;width:auto;">
+          <span>Built By Riva Strategies</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="hosp-switcher-bar" aria-label="Automotive And Auto Glass Style Switcher">
+    <a class="hosp-switcher-link hosp-switcher-link--home" href="/webdesign/">Back To Design Menu</a>
+    <a class="hosp-switcher-link" href="/webdesign/automotive-glass/">All 4 Styles</a>
+    <a class="hosp-switcher-link" href="/webdesign/automotive-glass/dark-performance/">Dark Performance</a>
+    <a class="hosp-switcher-link" href="/webdesign/automotive-glass/swiss-optics/">Swiss Optics</a>
+    <a class="hosp-switcher-link" href="/webdesign/automotive-glass/warm-heritage/">Warm Heritage</a>
+    <a class="hosp-switcher-link" href="/webdesign/automotive-glass/bold-fleet/" aria-current="page">Bold Fleet</a>
+  </nav>
+
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+    <p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+    </div>
+  </aside>
+
+  <script src="/webdesign/assets/shared.js" defer></script>
+  <script>
+    (() => {
+      const ZONES = {
+        pasadena: {
+          title: "Ship Channel And Pasadena Corridor",
+          desc: "Mobile glass units stocked for Ford Transit, Ram ProMaster, Chevy Express, and F-250 through F-550 commercial windshields.",
+          staging: "Yard Access: On-site urethane installation inside covered bay, warehouse apron, or flat yard lot.",
+          slots: [
+            { name: "Morning Yard Dispatch", time: "07:30 AM To 10:30 AM", tag: "Mobile Van" },
+            { name: "Midday Fleet Turnaround", time: "11:00 AM To 02:00 PM", tag: "Shop Bay + ADAS" },
+            { name: "Afternoon Route Sweep", time: "02:30 PM To 05:00 PM", tag: "Mobile Van" }
+          ]
+        },
+        clearlake: {
+          title: "League City And Clear Lake Corridor",
+          desc: "Commercial contractor vans, service trucks, and executive fleet vehicles along I-45 South, FM 518, and Bay Area Blvd.",
+          staging: "Bay Access: Same-day glass replacement plus static ADAS camera alignment at our I-45 South bay.",
+          slots: [
+            { name: "Early Commercial Drop-Off", time: "08:00 AM To 10:30 AM", tag: "Shop Bay + ADAS" },
+            { name: "Midday Mobile Unit", time: "11:30 AM To 02:30 PM", tag: "Mobile Van" },
+            { name: "Late Afternoon Chip Repair", time: "03:00 PM To 05:30 PM", tag: "Mobile Van" }
+          ]
+        },
+        baytown: {
+          title: "Baytown And Mont Belvieu Industrial",
+          desc: "Refinery contractor pickups, crew cabs, and plant-support utility fleets requiring rapid DOT-compliant glass turnaround.",
+          staging: "Yard Access: Staging outside plant security gates or contractor laydown yards along Hwy 146.",
+          slots: [
+            { name: "Laydown Yard Sweep", time: "07:00 AM To 10:00 AM", tag: "Mobile Van" },
+            { name: "Crew Cab Windshield Block", time: "10:30 AM To 01:30 PM", tag: "Mobile Van" },
+            { name: "Heavy Truck Bay Slot", time: "02:00 PM To 04:30 PM", tag: "Shop Bay" }
+          ]
+        },
+        galveston: {
+          title: "Galveston And Texas City Corridor",
+          desc: "Port logistics trucks, coastal utility vans, and island service vehicles operating along I-45 and Hwy 146.",
+          staging: "Weather Protocol: Indoor shop bay recommended during high Gulf wind gusts or rain bands.",
+          slots: [
+            { name: "Port Corridor Mobile Unit", time: "08:30 AM To 11:30 AM", tag: "Mobile Van" },
+            { name: "Texas City Shop Bay", time: "12:30 PM To 03:00 PM", tag: "Shop Bay + ADAS" },
+            { name: "End-Of-Shift Chip Repair", time: "03:30 PM To 05:30 PM", tag: "Mobile Van" }
+          ]
+        }
+      };
+
+      const tabs = document.querySelectorAll("[data-zone]");
+      const slotsEl = document.getElementById("zone-slots");
+      const titleEl = document.getElementById("zone-title");
+      const descEl = document.getElementById("zone-desc");
+      const stageEl = document.getElementById("zone-staging");
+
+      const renderZone = (key) => {
+        const z = ZONES[key];
+        if (!z) return;
+        tabs.forEach((t) => t.setAttribute("aria-selected", String(t.getAttribute("data-zone") === key)));
+        titleEl.textContent = z.title;
+        descEl.textContent = z.desc;
+        stageEl.textContent = z.staging;
+        slotsEl.innerHTML = z.slots.map((s) =>
+          '<div class="slot-row"><div><strong>' + s.name + '</strong><span>' + s.time + '</span></div><span class="slot-tag">' + s.tag + '</span></div>'
+        ).join("");
+      };
+
+      tabs.forEach((t) => t.addEventListener("click", () => renderZone(t.getAttribute("data-zone"))));
+      renderZone("pasadena");
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Whitmore And Hale Chambers | Heritage Chambers Preview</title>
+  <meta name="description" content="Heritage Chambers estate planning, trusts, and fiduciary law website direction by Riva Strategies. Quanova Linen Edition 60/30/10 palette with interactive Estate Readiness Checklist Switcher.">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    :root {
+      --bg: #EFE7D6;
+      --surface: #F8F3E8;
+      --ink: #3A2A22;
+      --ink-muted: #655247;
+      --accent: #E8641E;
+      --accent-ink: #1A130F;
+      --line: rgba(58, 42, 34, 0.18);
+      --glass-bg: rgba(239, 231, 214, 0.92);
+      --glass-solid: #3A2A22;
+      --glass-solid-ink: #EFE7D6;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", "Helvetica Neue", system-ui, sans-serif;
+    }
+    h1, h2, h3, .hc-brand {
+      font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+      font-weight: 600;
+    }
+    .hc-header {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 0;
+    }
+    .hc-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hc-brand {
+      font-size: 1.06rem;
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    .hc-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.875rem;
+      flex-wrap: wrap;
+    }
+    .hc-nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .hc-nav a:hover {
+      color: var(--ink);
+    }
+    .hc-hero {
+      padding: clamp(28px, 4.5vw, 56px) 0 clamp(32px, 4.5vw, 58px);
+      border-bottom: 1px solid var(--line);
+    }
+    .hc-hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(24px, 4vw, 48px);
+      align-items: center;
+    }
+    .hc-h1 {
+      font-size: clamp(2.1rem, 4.6vw, 3.7rem);
+      line-height: 1.06;
+      margin: 0 0 18px;
+      max-width: 14ch;
+    }
+    .hc-lead {
+      font-size: clamp(1rem, 1.35vw, 1.12rem);
+      color: var(--ink-muted);
+      margin: 0 0 24px;
+      max-width: 48ch;
+      line-height: 1.6;
+    }
+    .hc-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+    .hc-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 24px;
+      border-radius: 6px;
+      background: var(--ink);
+      color: var(--bg);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+    }
+    .hc-btn:hover {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+    .hc-tel {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 2px;
+    }
+    .hc-hero-media {
+      margin: 0;
+      border: 1px solid var(--line);
+      padding: 8px;
+      background: var(--surface);
+      aspect-ratio: 14 / 9;
+      overflow: hidden;
+    }
+    .hc-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hc-section {
+      padding: clamp(40px, 5.5vw, 72px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .hc-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+    .hc-h2 {
+      font-size: clamp(1.55rem, 2.8vw, 2.3rem);
+      margin: 0;
+    }
+    .hc-sub {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+    .hc-pillars {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .hc-pillar {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 20px 18px;
+    }
+    .hc-pillar h3 {
+      font-size: 1.05rem;
+      margin: 0 0 8px;
+    }
+    .hc-pillar p {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      margin: 0;
+      line-height: 1.55;
+    }
+    /* Interactive Estate Readiness Checklist Switcher */
+    .chk-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .chk-tab {
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .chk-tab[aria-selected="true"] {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+    .chk-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .chk-list {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 22px;
+      display: grid;
+      gap: 12px;
+    }
+    .chk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .chk-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .chk-item input {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+    }
+    .chk-summary {
+      background: var(--ink);
+      color: var(--bg);
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+    }
+    .chk-score-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #D7C7B2;
+      margin: 0;
+    }
+    .chk-score {
+      font-family: Georgia, serif;
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      margin: 0;
+      color: #FFFFFF;
+    }
+    .chk-note {
+      font-size: 0.88rem;
+      color: #E2D6C3;
+      margin: 0;
+      line-height: 1.55;
+    }
+    .chk-dossier {
+      border-top: 1px solid rgba(239, 231, 214, 0.2);
+      padding-top: 12px;
+      font-size: 0.86rem;
+    }
+    .chk-dossier strong {
+      display: block;
+      color: #FFFFFF;
+      margin-bottom: 4px;
+    }
+    .photo-note {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin: 0 0 18px;
+    }
+    .hc-gallery {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .hc-shot {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .hc-shot img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+    .hc-shot figcaption {
+      padding: 12px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+    .hc-shot figcaption strong {
+      display: block;
+      color: var(--ink);
+      font-family: Georgia, serif;
+      margin-bottom: 4px;
+    }
+    .hc-form {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 22px;
+    }
+    .hc-field {
+      display: grid;
+      gap: 6px;
+    }
+    .hc-field label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .hc-field input {
+      min-height: 44px;
+      padding: 0 12px;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .hc-form-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+    .preview-status {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+    @media (max-width: 960px) {
+      .hc-hero-grid, .hc-head, .chk-grid, .hc-form {
+        grid-template-columns: 1fr;
+      }
+      .hc-pillars, .hc-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 560px) {
+      .hc-pillars, .hc-gallery {
+        gap: 10px;
+      }
+      .hc-pillar {
+        padding: 14px 12px;
+      }
+      .hc-pillar h3 { font-size: 0.94rem; }
+      .hc-pillar p { font-size: 0.78rem; }
+      .hc-shot figcaption { padding: 9px; font-size: 0.74rem; }
+    }
+  </style>
+</head>
+<body class="has-hosp-switcher">
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <header class="hc-header">
+    <div class="container hc-header-inner">
+      <a class="hc-brand" href="/webdesign/legal-accounting/heritage-chambers/">Whitmore And Hale Chambers</a>
+      <nav class="hc-nav" aria-label="Primary Navigation">
+        <a href="#fiduciary">Fiduciary Practice</a>
+        <a href="#readiness-checklist">Readiness Checklist</a>
+        <a href="#library">Chambers Library</a>
+        <a href="#consultation">Consultation</a>
+        <a href="tel:+18329050570">832-905-0570</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hc-hero">
+      <div class="container hc-hero-grid">
+        <div>
+          <h1 class="hc-h1">Estate Planning, Trusts And Fiduciary Chambers</h1>
+          <p class="hc-lead">Generational wealth transfer, revocable and irrevocable trust drafting, and Texas probate counsel grounded in disciplined fiduciary documentation.</p>
+          <div class="hc-actions">
+            <a class="hc-btn" href="#consultation">Book Estate Consultation</a>
+            <a class="hc-tel" href="tel:+18329050570">Chambers Desk: 832-905-0570</a>
+          </div>
+        </div>
+        <figure class="hc-hero-media">
+          <img src="/webdesign/assets/img/legal-accounting/heritage-hero.webp" alt="Warm hardwood chambers and traditional legal seating" width="1400" height="900" fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+
+    <section id="fiduciary" class="hc-section" aria-labelledby="fiduciary-heading">
+      <div class="container">
+        <div class="hc-head">
+          <h2 id="fiduciary-heading" class="hc-h2">Fiduciary Practice Pillars</h2>
+          <p class="hc-sub">Every estate plan is drafted to hold up in Texas probate courts while keeping family transitions private and orderly.</p>
+        </div>
+        <div class="hc-pillars">
+          <article class="hc-pillar">
+            <h3>Revocable Living Trusts</h3>
+            <p>Private asset continuity, successor trustee instructions, and homestead protection aligned with Texas statutes.</p>
+          </article>
+          <article class="hc-pillar">
+            <h3>Business Succession</h3>
+            <p>Buy-sell agreements, voting and non-voting LLC recaps, and key-person continuity for closely held companies.</p>
+          </article>
+          <article class="hc-pillar">
+            <h3>Probate And Administration</h3>
+            <p>Independent administration filings, fiduciary accounting, and real property title transfer across Gulf Coast counties.</p>
+          </article>
+          <article class="hc-pillar">
+            <h3>Charitable Legacy Trusts</h3>
+            <p>Donor-advised structures, family foundation charters, and split-interest remainder planning.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="readiness-checklist" class="hc-section" aria-labelledby="checklist-heading">
+      <div class="container">
+        <div class="hc-head">
+          <h2 id="checklist-heading" class="hc-h2">Estate And Trust Readiness Checklist</h2>
+          <p class="hc-sub">Select the family profile closest to yours and check off documents already executed to review current estate readiness.</p>
+        </div>
+        <div class="chk-tabs" role="tablist" aria-label="Family Estate Profiles">
+          <button type="button" class="chk-tab" role="tab" data-profile="business" aria-selected="true">Business Owner Succession</button>
+          <button type="button" class="chk-tab" role="tab" data-profile="multigen" aria-selected="false">Multi-Generational Trust</button>
+          <button type="button" class="chk-tab" role="tab" data-profile="blended" aria-selected="false">Blended Family Estate</button>
+          <button type="button" class="chk-tab" role="tab" data-profile="charitable" aria-selected="false">Charitable Legacy</button>
+        </div>
+        <div class="chk-grid">
+          <div id="chk-items" class="chk-list" aria-live="polite"></div>
+          <div class="chk-summary" aria-live="polite">
+            <p class="chk-score-label">Current Readiness Status</p>
+            <p id="chk-score" class="chk-score">2 Of 5 Executed</p>
+            <p id="chk-note" class="chk-note">Priority gaps remain in entity succession and fiduciary authority. Bring existing drafts to your chambers review.</p>
+            <div class="chk-dossier">
+              <strong>Recommended Chambers Dossier</strong>
+              <span id="chk-dossier-name">Operating Company Continuity And Revocable Trust Package</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="library" class="hc-section" aria-labelledby="library-heading">
+      <div class="container">
+        <div class="hc-head">
+          <h2 id="library-heading" class="hc-h2">Chambers Library And Signing Rooms</h2>
+          <p class="hc-sub">Private signing tables, archival trust binders, and calm consultation suites built for multi-generational family meetings.</p>
+        </div>
+        <p class="photo-note">Sample Concept Photography: Editorial Library And Architectural Reference Images Shown For Visual Direction Only.</p>
+        <div class="hc-gallery">
+          <figure class="hc-shot">
+            <img src="/webdesign/assets/img/legal-accounting/heritage-g1.webp" alt="Classic wooden law library shelves flanked by stone columns" width="640" height="480" loading="lazy">
+            <figcaption><strong>Statutory Reference Library</strong>Texas Estates Code and fiduciary precedent archives.</figcaption>
+          </figure>
+          <figure class="hc-shot">
+            <img src="/webdesign/assets/img/legal-accounting/heritage-g2.webp" alt="Bound legal volume resting on a hardwood podium" width="640" height="480" loading="lazy">
+            <figcaption><strong>Execution And Notarization</strong>Witnessed original signing and vaulted document copies.</figcaption>
+          </figure>
+          <figure class="hc-shot">
+            <img src="/webdesign/assets/img/legal-accounting/heritage-g3.webp" alt="Warm traditional architectural reading room" width="640" height="480" loading="lazy">
+            <figcaption><strong>Family Council Table</strong>Private space for successor trustee walkthroughs.</figcaption>
+          </figure>
+          <figure class="hc-shot">
+            <img src="/webdesign/assets/img/legal-accounting/heritage-g4.webp" alt="Grand multi-level study and archival library interior" width="640" height="480" loading="lazy">
+            <figcaption><strong>Archival Trust Vault</strong>Digital and bound estate binders maintained on file.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="consultation" class="hc-section" aria-labelledby="consult-heading">
+      <div class="container">
+        <div class="hc-head">
+          <h2 id="consult-heading" class="hc-h2">Book A Chambers Consultation</h2>
+          <p class="hc-sub">Meet in person or by video with a senior estate partner to audit existing wills, trusts, and beneficiary designations.</p>
+        </div>
+        <form class="hc-form" data-preview-form>
+          <div class="hc-field">
+            <label for="hc-name">Full Name</label>
+            <input id="hc-name" type="text" required placeholder="Tina Smith">
+          </div>
+          <div class="hc-field">
+            <label for="hc-email">Email Address</label>
+            <input id="hc-email" type="email" required placeholder="family@example.com">
+          </div>
+          <div class="hc-field">
+            <label for="hc-phone">Phone Number</label>
+            <input id="hc-phone" type="tel" placeholder="832-905-0570">
+          </div>
+          <div class="hc-form-actions">
+            <button type="submit" class="hc-btn">Book Estate Consultation</button>
+            <p class="preview-status" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Whitmore And Hale Chambers</p>
+          <p class="footer-note">Sample Heritage Chambers estate law preview built by Riva Strategies, a digital marketing and web development firm.</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Legal And Advisory Styles</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/legal-accounting/">All 4 Styles</a></li>
+            <li><a href="/webdesign/legal-accounting/swiss-counsel/">Swiss Counsel</a></li>
+            <li><a href="/webdesign/legal-accounting/obsidian-advisory/">Obsidian Advisory</a></li>
+            <li><a href="/webdesign/legal-accounting/heritage-chambers/">Heritage Chambers</a></li>
+            <li><a href="/webdesign/legal-accounting/modern-cpa/">Modern CPA</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Direct Contact</h2>
+          <ul class="footer-links">
+            <li><a href="tel:+18329050570">832-905-0570</a></li>
+            <li><a href="/webdesign/">Back To Design Menu</a></li>
+            <li><a href="https://rivastrategies.com">Riva Strategies</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+            <li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Heritage Chambers Style Preview (Noindex)</span>
+        <a class="built-by" href="https://rivastrategies.com">
+          <img src="/webdesign/assets/img/riva-logo-light.webp" alt="Riva Strategies Logo" width="55" height="20" style="height:20px;width:auto;">
+          <span>Built By Riva Strategies</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="hosp-switcher-bar" aria-label="Law, CPA And Financial Advisory Style Switcher">
+    <a class="hosp-switcher-link hosp-switcher-link--home" href="/webdesign/">Back To Design Menu</a>
+    <a class="hosp-switcher-link" href="/webdesign/legal-accounting/">All 4 Styles</a>
+    <a class="hosp-switcher-link" href="/webdesign/legal-accounting/swiss-counsel/">Swiss Counsel</a>
+    <a class="hosp-switcher-link" href="/webdesign/legal-accounting/obsidian-advisory/">Obsidian Advisory</a>
+    <a class="hosp-switcher-link" href="/webdesign/legal-accounting/heritage-chambers/" aria-current="page">Heritage Chambers</a>
+    <a class="hosp-switcher-link" href="/webdesign/legal-accounting/modern-cpa/">Modern CPA</a>
+  </nav>
+
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+    <p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+    </div>
+  </aside>
+
+  <script src="/webdesign/assets/shared.js" defer></script>
+  <script>
+    (() => {
+      const profiles = {
+        business: {
+          dossier: "Operating Company Continuity And Revocable Trust Package",
+          items: [
+            ["Funded Revocable Living Trust Holding LLC Membership Interests", true],
+            ["Executed Buy-Sell Agreement With Current Valuation Formula", false],
+            ["Durable Statutory Financial Power Of Attorney (Texas Form)", true],
+            ["Key-Person Life Insurance Beneficiary Alignment", false],
+            ["Successor Operating Manager Resolution On File", false]
+          ]
+        },
+        multigen: {
+          dossier: "Dynasty Trust And Trustee Governance Dossier",
+          items: [
+            ["Irrevocable Generation-Skipping Trust Instrument", true],
+            ["Independent Corporate Or Co-Trustee Appointment Schedule", false],
+            ["Annual Crummey Notice And Gift Tax Return Protocol", false],
+            ["Real Property Deed Retitling Into Family Trust", true],
+            ["Family Distribution Policy And Education Charter", false]
+          ]
+        },
+        blended: {
+          dossier: "Marital QTIP Trust And Beneficiary Clarity Dossier",
+          items: [
+            ["Updated Pour-Over Wills Post-Marriage", true],
+            ["QTIP Marital Trust Protecting Surviving Spouse And Children", false],
+            ["Audit Of Retirement Account And Life Policy Beneficiaries", false],
+            ["Texas Community And Separate Property Schedule", true],
+            ["Medical Power Of Attorney And HIPAA Release", true]
+          ]
+        },
+        charitable: {
+          dossier: "Charitable Remainder Trust And Legacy Charter",
+          items: [
+            ["Charitable Remainder Or Lead Trust Feasibility Review", false],
+            ["Donor-Advised Fund Successor Advisor Designation", true],
+            ["Appreciated Securities Gifting Plan With CPA", false],
+            ["Endowment Purpose Statement And Scholarship Criteria", false],
+            ["Coordinated Will And Trust Residue Allocation", true]
+          ]
+        }
+      };
+
+      const tabs = document.querySelectorAll(".chk-tab");
+      const listEl = document.getElementById("chk-items");
+      const scoreEl = document.getElementById("chk-score");
+      const noteEl = document.getElementById("chk-note");
+      const dossierEl = document.getElementById("chk-dossier-name");
+      let current = "business";
+
+      const updateSummary = () => {
+        const boxes = listEl.querySelectorAll("input[type='checkbox']");
+        const done = Array.from(boxes).filter((b) => b.checked).length;
+        const total = boxes.length;
+        scoreEl.textContent = done + " Of " + total + " Executed";
+        if (done === total) {
+          noteEl.textContent = "Core documents are in place. Schedule an annual funding and beneficiary audit to keep titles synchronized.";
+        } else if (done >= 3) {
+          noteEl.textContent = "Strong foundation with targeted updates remaining. A focused chambers review can close the remaining items.";
+        } else {
+          noteEl.textContent = "Priority gaps remain in trust funding and fiduciary authority. Bring existing drafts to your chambers review.";
+        }
+      };
+
+      const renderProfile = (key) => {
+        current = key;
+        const p = profiles[key];
+        dossierEl.textContent = p.dossier;
+        listEl.innerHTML = "";
+        p.items.forEach(([label, checked], idx) => {
+          const wrap = document.createElement("label");
+          wrap.className = "chk-item";
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = checked;
+          cb.id = "chk-" + key + "-" + idx;
+          cb.addEventListener("change", () => {
+            p.items[idx][1] = cb.checked;
+            updateSummary();
+          });
+          const span = document.createElement("span");
+          span.textContent = label;
+          wrap.appendChild(cb);
+          wrap.appendChild(span);
+          listEl.appendChild(wrap);
+        });
+        tabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.profile === key)));
+        updateSummary();
+      };
+
+      tabs.forEach((t) => t.addEventListener("click", () => renderProfile(t.dataset.profile)));
+      renderProfile(current);
+    })();
+  </script>
+</body>
+</html>

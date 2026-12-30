@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Hearth And Table | Brazos Provision Co. | Riva Design Menu</title>
+  <meta name="description" content="Warm Texas catering heritage starter website built by Riva Strategies featuring an interactive guest-count and catering package estimator and Quanova Group 2 Linen palette.">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    /* Quanova Group 2 Linen Edition: 60% Cream Linen #EFE7D6 | 30% Espresso Bean #3A2A22 | 10% Burnt Orange #E8641E */
+    :root {
+      --bg: #EFE7D6;
+      --surface: #F7F1E4;
+      --surface-alt: #E5D9C2;
+      --ink: #3A2A22;
+      --ink-muted: #5E4B41;
+      --accent: #E8641E;
+      --accent-ink: #1A120E;
+      --line: rgba(58, 42, 34, 0.16);
+      --glass-bg: rgba(239, 231, 214, 0.9);
+      --glass-solid: #3A2A22;
+      --glass-solid-ink: #EFE7D6;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .ht-header {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .ht-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .ht-brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .ht-nav {
+      display: flex;
+      gap: 20px;
+      font-size: 0.875rem;
+    }
+    .ht-nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .ht-nav a:hover {
+      color: var(--ink);
+    }
+    .ht-hero {
+      padding: clamp(32px, 5vw, 68px) 0 clamp(36px, 5vw, 68px);
+      border-bottom: 1px solid var(--line);
+    }
+    .ht-hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: clamp(24px, 4vw, 48px);
+      align-items: center;
+    }
+    .ht-h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.15rem, 4.7vw, 4rem);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px;
+    }
+    .ht-lead {
+      font-size: clamp(1rem, 1.3vw, 1.12rem);
+      color: var(--ink-muted);
+      margin: 0 0 26px;
+      max-width: 48ch;
+      line-height: 1.6;
+    }
+    .ht-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .ht-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .ht-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 20px;
+      border-radius: 10px;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .ht-hero-img {
+      border-radius: var(--radius-outer);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      aspect-ratio: 16 / 10;
+      background: var(--surface-alt);
+    }
+    .ht-hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .ht-section {
+      padding: clamp(44px, 6vw, 76px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .ht-h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.65rem, 3.2vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin: 0 0 10px;
+    }
+    .ht-sub {
+      color: var(--ink-muted);
+      margin: 0 0 26px;
+      max-width: 58ch;
+      font-size: 0.95rem;
+    }
+    .ht-calc-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .ht-calc-controls {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-outer);
+      padding: 24px;
+      display: grid;
+      gap: 20px;
+    }
+    .ht-control-group {
+      display: grid;
+      gap: 8px;
+    }
+    .ht-control-group label, .ht-group-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .ht-range-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .ht-guest-badge {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .ht-pill-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .ht-pill {
+      min-height: 42px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ht-pill[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+    .ht-calc-summary {
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: var(--radius-outer);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .ht-sum-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.8;
+    }
+    .ht-sum-total {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 3.6vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: #F7D4B8;
+    }
+    .ht-sum-rows {
+      display: grid;
+      gap: 10px;
+      padding: 14px 0;
+      border-top: 1px solid rgba(239, 231, 214, 0.2);
+      border-bottom: 1px solid rgba(239, 231, 214, 0.2);
+      font-size: 0.9rem;
+    }
+    .ht-sum-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .ht-sum-note {
+      font-size: 0.8rem;
+      opacity: 0.82;
+      margin: 0;
+    }
+    .ht-sum-cta {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .ht-photo-note {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      margin: 0 0 18px;
+    }
+    .ht-menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .ht-menu-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-outer);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .ht-menu-img {
+      aspect-ratio: 4 / 3;
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+    .ht-menu-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .ht-menu-body {
+      padding: 18px;
+      display: grid;
+      gap: 8px;
+    }
+    .ht-menu-body h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.18rem;
+      margin: 0;
+    }
+    .ht-menu-body p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+    }
+    .ht-menu-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink);
+    }
+    .ht-form-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .ht-form {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-outer);
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+    }
+    .ht-field {
+      display: grid;
+      gap: 6px;
+    }
+    .ht-field label {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .ht-field input, .ht-field textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .ht-submit {
+      min-height: 46px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .preview-status {
+      font-size: 0.84rem;
+      color: var(--ink);
+      margin: 4px 0 0;
+    }
+    @media (max-width: 900px) {
+      .ht-hero-grid, .ht-calc-grid, .ht-form-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .ht-nav a:not(:last-child) {
+        display: none;
+      }
+      .ht-menu-grid {
+        gap: 12px;
+      }
+      .ht-menu-body {
+        padding: 12px;
+      }
+      .ht-menu-body h3 {
+        font-size: 0.98rem;
+      }
+      .ht-menu-body p {
+        font-size: 0.78rem;
+      }
+      .ht-pill-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="has-hosp-switcher">
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <header class="ht-header">
+    <div class="container ht-header-inner">
+      <a class="ht-brand" href="#main-content">Brazos Provision Co.</a>
+      <nav class="ht-nav" aria-label="Brazos Provision Co. Navigation">
+        <a href="#estimator">Package Estimator</a>
+        <a href="#menus">Catering Stations</a>
+        <a href="#tasting">Book A Tasting</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="ht-hero">
+      <div class="container ht-hero-grid">
+        <div>
+          <h1 class="ht-h1">Live-Fire Texas Catering Built For Long Tables</h1>
+          <p class="ht-lead">From post-oak carving stations at ranch weddings to family-style harvest feasts across the Gulf Coast, our kitchen cooks on site so every platter hits the table hot.</p>
+          <div class="ht-actions">
+            <a class="ht-btn-primary" href="#estimator">Estimate Your Event Budget</a>
+            <a class="ht-btn-secondary" href="#menus">Explore Sample Menus</a>
+          </div>
+        </div>
+        <div class="ht-hero-img">
+          <img src="/webdesign/assets/img/events-catering/hearth-hero.webp" alt="Wood-fired grilled steak feast with seasonal sides and craft cocktails on a catering table" width="1440" height="900" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section id="estimator" class="ht-section" aria-labelledby="estimator-heading">
+      <div class="container">
+        <h2 id="estimator-heading" class="ht-h2">Guest-Count And Catering Package Estimator</h2>
+        <p class="ht-sub">Slide your guest count and pick a service format to calculate sample catering totals, culinary crew size, and kitchen setup time.</p>
+
+        <div class="ht-calc-grid">
+          <div class="ht-calc-controls">
+            <div class="ht-control-group">
+              <div class="ht-range-row">
+                <label for="ht-guests">Expected Guest Count</label>
+                <span id="ht-guest-val" class="ht-guest-badge">140 Guests</span>
+              </div>
+              <input id="ht-guests" type="range" min="40" max="400" step="10" value="140">
+            </div>
+
+            <div class="ht-control-group">
+              <span class="ht-group-title">Service Style</span>
+              <div class="ht-pill-row" role="group" aria-label="Service Style">
+                <button type="button" class="ht-pill" data-format="grazing" aria-pressed="false">Carving And Grazing ($68/guest)</button>
+                <button type="button" class="ht-pill" data-format="family" aria-pressed="true">Family-Style Feast ($84/guest)</button>
+                <button type="button" class="ht-pill" data-format="plated" aria-pressed="false">Plated 3-Course ($108/guest)</button>
+              </div>
+            </div>
+
+            <div class="ht-control-group">
+              <span class="ht-group-title">Beverage Service</span>
+              <div class="ht-pill-row" role="group" aria-label="Beverage Service">
+                <button type="button" class="ht-pill" data-bar="none" aria-pressed="false">Food Service Only ($0)</button>
+                <button type="button" class="ht-pill" data-bar="beerwine" aria-pressed="true">Beer, Wine And Sweet Tea ($24/guest)</button>
+                <button type="button" class="ht-pill" data-bar="craft" aria-pressed="false">Full Craft Bar ($38/guest)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ht-calc-summary" aria-live="polite">
+            <span class="ht-sum-label">Sample Estimated Investment</span>
+            <div id="ht-total" class="ht-sum-total">$15,120</div>
+            <div class="ht-sum-rows">
+              <div class="ht-sum-row"><span>Per-Guest Average</span><strong id="ht-per-guest">$108 / guest</strong></div>
+              <div class="ht-sum-row"><span>Recommended Staff</span><strong id="ht-staff">12 Chefs And Servers</strong></div>
+              <div class="ht-sum-row"><span>On-Site Prep Window</span><strong id="ht-prep">4 Hours Prior To Service</strong></div>
+              <div class="ht-sum-row"><span>Selected Format</span><strong id="ht-format-label">Family-Style Feast</strong></div>
+            </div>
+            <p class="ht-sum-note">Sample planning figures for concept preview only. Final catering proposals account for rentals, venue kitchen access, and seasonal market pricing.</p>
+            <a class="ht-sum-cta" href="#tasting">Lock In A Tasting Date</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menus" class="ht-section" aria-labelledby="menus-heading">
+      <div class="container">
+        <h2 id="menus-heading" class="ht-h2">Signature Catering Stations And Platters</h2>
+        <p class="ht-sub">Built around Gulf Coast seafood, Texas ranch cuts, and seasonal produce sourced the week of your gathering.</p>
+        <p class="cm-photo-note ht-photo-note">Sample concept photography from Pexels for design direction preview only; client production builds use verified culinary photography.</p>
+
+        <div class="ht-menu-grid">
+          <article class="ht-menu-card">
+            <div class="ht-menu-img">
+              <img src="/webdesign/assets/img/events-catering/hearth-g1.webp" alt="Abundant charcuterie board with cured meats, artisan cheeses, figs, and crackers for cocktail hour" width="640" height="480" loading="lazy">
+            </div>
+            <div class="ht-menu-body">
+              <h3>Ranch Grazing Tables</h3>
+              <p>Artisan cheeses, house-cured meats, pickled okra, honeycomb, and warm sourdough flatbreads for cocktail hour.</p>
+              <span class="ht-menu-tag">Ideal For 60 To 400 Guests</span>
+            </div>
+          </article>
+
+          <article class="ht-menu-card">
+            <div class="ht-menu-img">
+              <img src="/webdesign/assets/img/events-catering/hearth-g2.webp" alt="Festive banquet table arranged with fresh appetizers and small bites" width="640" height="480" loading="lazy">
+            </div>
+            <div class="ht-menu-body">
+              <h3>Passed Coastal Small Bites</h3>
+              <p>Seared Gulf snapper tostadas, smoked brisket empanadas, and blistered shishito skewers circulated during welcome toasts.</p>
+              <span class="ht-menu-tag">Tray-Passed During Cocktail Hour</span>
+            </div>
+          </article>
+
+          <article class="ht-menu-card">
+            <div class="ht-menu-img">
+              <img src="/webdesign/assets/img/events-catering/hearth-g3.webp" alt="Banquet serving dishes filled with warm family-style entrees and roasted sides" width="640" height="480" loading="lazy">
+            </div>
+            <div class="ht-menu-body">
+              <h3>Family-Style Harvest Platters</h3>
+              <p>Generous stoneware platters delivered simultaneously to every table so guests pass dishes without standing in a buffet line.</p>
+              <span class="ht-menu-tag">Fastest Service For 100+ Guests</span>
+            </div>
+          </article>
+
+          <article class="ht-menu-card">
+            <div class="ht-menu-img">
+              <img src="/webdesign/assets/img/events-catering/hearth-g4.webp" alt="Chef carefully plating a gourmet entree course in a commercial kitchen" width="640" height="480" loading="lazy">
+            </div>
+            <div class="ht-menu-body">
+              <h3>Chef-Plated Dinner Courses</h3>
+              <p>Synchronized three-course dining with dedicated dietary plates for vegetarian, gluten-free, and allergen-safe guests.</p>
+              <span class="ht-menu-tag">White-Glove Table Captain Team</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tasting" class="ht-section" aria-labelledby="tasting-heading">
+      <div class="container ht-form-wrap">
+        <div>
+          <h2 id="tasting-heading" class="ht-h2">Request A Private Kitchen Tasting</h2>
+          <p class="ht-sub">Tell us your date, venue city, and estimated headcount. Our culinary director replies within one business day with open tasting slots and a custom sample menu.</p>
+          <p class="ht-sub"><strong>Direct Line:</strong> <a href="tel:+18329050570">832-905-0570</a></p>
+        </div>
+
+        <form class="ht-form" data-preview-form>
+          <div class="ht-field">
+            <label for="ht-name">Contact Name</label>
+            <input id="ht-name" name="name" type="text" required placeholder="Caleb And Hannah Reed">
+          </div>
+          <div class="ht-field">
+            <label for="ht-venue">Venue Or City</label>
+            <input id="ht-venue" name="venue" type="text" required placeholder="Galveston County / Private Ranch">
+          </div>
+          <div class="ht-field">
+            <label for="ht-notes">Menu Preferences Or Notes</label>
+            <textarea id="ht-notes" name="notes" rows="3" placeholder="Live-fire beef tenderloin, Gulf shrimp, gluten-free options"></textarea>
+          </div>
+          <button type="submit" class="ht-submit">Check Date Availability</button>
+          <p class="preview-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Brazos Provision Co.</p>
+          <p class="footer-note">Fictional sample concept caterer built by Riva Strategies to demonstrate the Hearth And Table style direction.</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Catering Navigation</h2>
+          <ul class="footer-links">
+            <li><a href="#estimator">Package Estimator</a></li>
+            <li><a href="#menus">Catering Stations</a></li>
+            <li><a href="#tasting">Book A Tasting</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Design Menu</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/events-catering/">All 4 Events And Catering Styles</a></li>
+            <li><a href="/webdesign/">Back To Design Menu</a></li>
+            <li><a href="tel:+18329050570">Riva Direct: 832-905-0570</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+            <li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Hearth And Table Style Preview (Noindex)</span>
+        <a class="built-by" href="https://rivastrategies.com">
+          <img src="/webdesign/assets/img/riva-logo-light.webp" alt="Riva Strategies Logo" width="55" height="20" style="height:20px;width:auto;">
+          <span>Built By Riva Strategies</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="hosp-switcher-bar" aria-label="Events, Catering And Venues Style Switcher">
+    <a class="hosp-switcher-link hosp-switcher-link--home" href="/webdesign/">Back To Design Menu</a>
+    <a class="hosp-switcher-link" href="/webdesign/events-catering/">All 4 Styles</a>
+    <a class="hosp-switcher-link" href="/webdesign/events-catering/candlelit-manor/">Candlelit Manor</a>
+    <a class="hosp-switcher-link" href="/webdesign/events-catering/hearth-and-table/" aria-current="page">Hearth And Table</a>
+    <a class="hosp-switcher-link" href="/webdesign/events-catering/botanical-atelier/">Botanical Atelier</a>
+    <a class="hosp-switcher-link" href="/webdesign/events-catering/metro-production/">Metro Production</a>
+  </nav>
+
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+    <p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+    </div>
+  </aside>
+
+  <script src="/webdesign/assets/shared.js" defer></script>
+  <script>
+    (() => {
+      const FORMATS = {
+        grazing: { price: 68, label: "Carving And Grazing", ratio: 16, prep: "3 Hours Prior To Service" },
+        family: { price: 84, label: "Family-Style Feast", ratio: 12, prep: "4 Hours Prior To Service" },
+        plated: { price: 108, label: "Plated 3-Course Dinner", ratio: 9, prep: "5 Hours Prior To Service" }
+      };
+      const BARS = { none: 0, beerwine: 24, craft: 38 };
+      let guests = 140, formatKey = "family", barKey = "beerwine";
+
+      const range = document.getElementById("ht-guests");
+      const guestVal = document.getElementById("ht-guest-val");
+      const totalEl = document.getElementById("ht-total");
+      const perEl = document.getElementById("ht-per-guest");
+      const staffEl = document.getElementById("ht-staff");
+      const prepEl = document.getElementById("ht-prep");
+      const fmtEl = document.getElementById("ht-format-label");
+
+      function update() {
+        const fmt = FORMATS[formatKey];
+        const per = fmt.price + BARS[barKey];
+        const total = guests * per;
+        const staff = Math.max(4, Math.ceil(guests / fmt.ratio) + (barKey === "none" ? 0 : Math.ceil(guests / 65)));
+        guestVal.textContent = guests + " Guests";
+        totalEl.textContent = "$" + total.toLocaleString("en-US");
+        perEl.textContent = "$" + per + " / guest";
+        staffEl.textContent = staff + " Chefs And Servers";
+        prepEl.textContent = fmt.prep;
+        fmtEl.textContent = fmt.label;
+      }
+
+      range.addEventListener("input", () => { guests = Number(range.value); update(); });
+      document.querySelectorAll("[data-format]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          formatKey = btn.getAttribute("data-format");
+          document.querySelectorAll("[data-format]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          update();
+        });
+      });
+      document.querySelectorAll("[data-bar]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          barKey = btn.getAttribute("data-bar");
+          document.querySelectorAll("[data-bar]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          update();
+        });
+      });
+      update();
+    })();
+  </script>
+</body>
+</html>

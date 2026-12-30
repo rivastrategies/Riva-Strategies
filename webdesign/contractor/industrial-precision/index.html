@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Ironclad Structural And Mechanical | Industrial Precision | Riva Design Menu</title>
+  <meta name="description" content="Industrial Precision Contractor website archetype featuring a live 10% accent switcher, finished build to CAD blueprint slider, and real project showcase photography.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    :root {
+      --bg: #E9ECEF;
+      --ink: #111316;
+      --ink-muted: #495057;
+      --surface-alt: #DFE4E9;
+      --accent: #FF5A1F;
+      --accent-ink: #111316;
+      --line: rgba(17, 19, 22, 0.14);
+      --glass-bg: rgba(233, 236, 239, 0.86);
+      --glass-solid: #111316;
+      --glass-solid-ink: #F4F6F8;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    /* Full-Bleed Architectural Steel Hero (Zero Blank Portrait Void) */
+    .ind-hero {
+      position: relative;
+      min-height: clamp(540px, 78svh, 800px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+      background: #111316;
+      color: #F4F6F8;
+    }
+    .ind-hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .ind-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: contrast(1.04) brightness(0.72);
+    }
+    .ind-hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(17, 19, 22, 0.72) 0%, rgba(17, 19, 22, 0.42) 45%, rgba(17, 19, 22, 0.88) 100%);
+    }
+    .ind-hero > .container {
+      position: relative;
+      z-index: 2;
+    }
+    .hero-bar {
+      padding: 20px 0 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-bottom: 1px solid rgba(244, 246, 248, 0.18);
+      font-size: 0.8125rem;
+    }
+    .hero-bar-title {
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(244, 246, 248, 0.84);
+    }
+    .accent-switcher {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .swap-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: rgba(244, 246, 248, 0.76);
+    }
+    .swap-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 34px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(244, 246, 248, 0.24);
+      background: rgba(17, 19, 22, 0.56);
+      color: #F4F6F8;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .swap-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: rgba(17, 19, 22, 0.88);
+    }
+    .swap-chip {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .ind-hero-bottom {
+      padding: clamp(56px, 9vw, 120px) 0 clamp(32px, 5vw, 52px);
+    }
+    .hero-display {
+      margin: 0;
+      font-size: clamp(2.8rem, 8.6vw, 7.6rem);
+      font-weight: 600;
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      text-wrap: balance;
+    }
+    .hero-footer-grid {
+      margin-top: clamp(22px, 3vw, 34px);
+      display: grid;
+      grid-template-columns: 1.15fr auto;
+      gap: 24px;
+      align-items: end;
+    }
+    .hero-copy {
+      margin: 0;
+      max-width: 54ch;
+      font-size: clamp(0.96rem, 1.35vw, 1.08rem);
+      color: rgba(244, 246, 248, 0.88);
+      line-height: 1.55;
+    }
+    .ind-hero .glass-dock {
+      background: rgba(17, 19, 22, 0.74);
+      border-color: rgba(244, 246, 248, 0.22);
+    }
+    .ind-hero .dock-btn--ghost {
+      color: #F4F6F8;
+      border-color: rgba(244, 246, 248, 0.28);
+    }
+    .ind-hero .dock-btn--ghost:hover {
+      border-color: #FFFFFF;
+    }
+
+    /* Sections */
+    .wipe-section,
+    .projects-section,
+    .scope-section,
+    .estimate-section {
+      padding: clamp(56px, 7.5vw, 96px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .projects-section {
+      background: var(--surface-alt);
+    }
+    .section-head-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: clamp(24px, 3.5vw, 40px);
+    }
+    .section-title {
+      margin: 0;
+      font-size: clamp(1.9rem, 3.8vw, 3.1rem);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+    .section-lead {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.98rem;
+      max-width: 56ch;
+    }
+    .photo-note {
+      margin: 0 0 22px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.01em;
+    }
+
+    /* 4-Photo Real Project Showcase Grid (2x2 Mobile, 4-Col Desktop) */
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(14px, 2vw, 22px);
+    }
+    .proj-card {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background: #F4F6F8;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .proj-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .proj-caption {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .proj-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+    .proj-name {
+      margin: 0;
+      font-size: 0.96rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .proj-desc {
+      margin: 2px 0 0;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      line-height: 1.48;
+    }
+
+    /* Capabilities */
+    .scope-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .scope-col {
+      padding-top: 20px;
+      border-top: 2px solid var(--ink);
+    }
+    .scope-col h3 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .scope-col p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.58;
+    }
+
+    /* Estimate Form */
+    .estimate-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: clamp(28px, 4vw, 56px);
+      align-items: start;
+    }
+    .call-highlight {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .call-highlight span {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+    .call-highlight a {
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      text-decoration: none;
+    }
+    .estimate-form {
+      display: grid;
+      gap: 16px;
+      padding: clamp(22px, 3vw, 32px);
+      background: #F4F6F8;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+    }
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .field input,
+    .field select {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .preview-status {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 1024px) {
+      .proj-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 860px) {
+      .hero-footer-grid,
+      .section-head-split,
+      .scope-grid,
+      .estimate-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 560px) {
+      .proj-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .proj-caption {
+        padding: 10px 11px 12px;
+      }
+      .proj-name {
+        font-size: 0.86rem;
+      }
+      .proj-desc {
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+</head>
+<body class="has-hosp-switcher">
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <main id="main-content">
+    <section class="ind-hero" aria-label="Ironclad Structural And Mechanical Hero">
+      <div class="ind-hero-media" aria-hidden="true">
+        <img src="/webdesign/assets/img/contractor/industrial-hero.webp" width="1440" height="810" alt="" fetchpriority="high" decoding="async">
+      </div>
+      <div class="ind-hero-scrim" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero-bar">
+          <span class="hero-bar-title">Sample Concept: Industrial Precision Archetype</span>
+          <div class="accent-switcher" role="group" aria-label="Live 10 Percent Accent Swap Switcher">
+            <span class="swap-label">Live 10% Accent:</span>
+            <button type="button" class="swap-btn" data-accent-swap data-accent-name="Blaze Orange" data-accent-hex="#FF5A1F" data-accent-ink="#111316" aria-pressed="true">
+              <span class="swap-chip" style="background:#FF5A1F" aria-hidden="true"></span>Blaze Orange
+            </button>
+            <button type="button" class="swap-btn" data-accent-swap data-accent-name="Electric Violet" data-accent-hex="#7B4DFF" data-accent-ink="#FFFFFF" aria-pressed="false">
+              <span class="swap-chip" style="background:#7B4DFF" aria-hidden="true"></span>Electric Violet
+            </button>
+            <button type="button" class="swap-btn" data-accent-swap data-accent-name="Acid Lime" data-accent-hex="#C2F23A" data-accent-ink="#111316" aria-pressed="false">
+              <span class="swap-chip" style="background:#C2F23A" aria-hidden="true"></span>Acid Lime
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="container ind-hero-bottom">
+        <h1 class="hero-display">IRONCLAD MECHANICAL</h1>
+        <div class="hero-footer-grid">
+          <p class="hero-copy">Concrete-and-steel Swiss grid engineered for mechanical, structural, and commercial trades. Active palette accent: <strong id="accent-active-label">Blaze Orange #FF5A1F</strong> on fixed Cloud Grey and Jet Black.</p>
+          <div class="glass-dock" role="navigation" aria-label="Primary Actions">
+            <a class="dock-btn dock-btn--primary" href="#request-estimate">Request Estimate</a>
+            <a class="dock-btn dock-btn--ghost" href="#blueprint-wipe">Inspect Blueprint</a>
+            <a class="dock-btn dock-btn--ghost" href="tel:+18329050570">Call 832-905-0570</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wipe-section" id="blueprint-wipe" aria-labelledby="wipe-heading">
+      <div class="container">
+        <div class="section-head-split">
+          <h2 id="wipe-heading" class="section-title">CAD Blueprint To Completed Build</h2>
+          <p class="section-lead">Drag, touch, or use arrow keys to wipe between the completed commercial mechanical facility bay and its 1:1 structural CAD blueprint.</p>
+        </div>
+
+        <div data-touch-surface>
+          <div class="touch-stage" data-initial="50" data-left-label="Finished Mechanical Build" data-right-label="CAD Blueprint">
+            <div class="touch-layer">
+              <img src="/webdesign/assets/img/contractor-blueprint.webp" width="1200" height="675" alt="Structural steel and overhead mechanical HVAC CAD blueprint drawing of commercial facility bay" decoding="async">
+            </div>
+            <div class="touch-layer touch-layer--top">
+              <img src="/webdesign/assets/img/contractor-actual.webp" width="1200" height="675" alt="Completed commercial mechanical and structural steel facility bay with troweled concrete floor and overhead galvanized ductwork" decoding="async">
+            </div>
+            <div class="touch-divider" aria-hidden="true"></div>
+            <button type="button" class="touch-knob" role="slider" aria-label="Finished Build To CAD Blueprint Wipe Position" aria-valuemin="6" aria-valuemax="94" aria-valuenow="50">||</button>
+            <span class="touch-label touch-label--left">Finished Mechanical Build</span>
+            <span class="touch-label touch-label--right">CAD Blueprint</span>
+          </div>
+
+          <div class="touch-controls">
+            <div class="touch-presets" role="group" aria-label="Quick Wipe Positions">
+              <button type="button" class="touch-preset" data-wipe-preset="20" aria-pressed="false">20% Finished</button>
+              <button type="button" class="touch-preset" data-wipe-preset="50" aria-pressed="true">50% Split</button>
+              <button type="button" class="touch-preset" data-wipe-preset="85" aria-pressed="false">85% Finished</button>
+            </div>
+            <span class="touch-readout" aria-live="polite">Finished Mechanical Build 50% / CAD Blueprint 50%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects-section" id="project-showcase" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="section-head-split">
+          <h2 id="projects-heading" class="section-title">Commercial Field Showcase</h2>
+          <p class="section-lead">Structured photography slots built to document mechanical rooms, structural steel spans, and industrial retrofits cleanly on desktop and mobile.</p>
+        </div>
+        <p class="photo-note">Sample concept project photography shown for layout preview. Live contractor builds swap in real photography from your own job sites.</p>
+
+        <div class="proj-grid">
+          <figure class="proj-card">
+            <img src="/webdesign/assets/img/contractor/industrial-proj-1.webp" width="640" height="480" alt="Commercial mechanical room with overhead galvanized ventilation ducts and red fire piping" loading="lazy" decoding="async">
+            <figcaption class="proj-caption">
+              <span class="proj-tag">Commercial MEP</span>
+              <h3 class="proj-name">Central Plant Ductwork Retrofit</h3>
+              <p class="proj-desc">Overhead supply runs, fire-line coordination, and balanced airflow commissioning.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="proj-card">
+            <img src="/webdesign/assets/img/contractor/industrial-proj-2.webp" width="640" height="480" alt="Overhead structural steel roof trusses and skylight framing on a commercial building" loading="lazy" decoding="async">
+            <figcaption class="proj-caption">
+              <span class="proj-tag">Structural Steel</span>
+              <h3 class="proj-name">Clear-Span Roof Truss Assembly</h3>
+              <p class="proj-desc">Shop-fabricated steel members erected to tight structural tolerances.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="proj-card">
+            <img src="/webdesign/assets/img/contractor/industrial-proj-3.webp" width="640" height="480" alt="Heavy industrial piping stacks and mechanical exhaust ductwork at a process facility" loading="lazy" decoding="async">
+            <figcaption class="proj-caption">
+              <span class="proj-tag">Process Mechanical</span>
+              <h3 class="proj-name">Industrial Exhaust And Piping</h3>
+              <p class="proj-desc">High-capacity process manifolds, flanged valves, and elevated catwalk tie-ins.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="proj-card">
+            <img src="/webdesign/assets/img/contractor/industrial-proj-4.webp" width="640" height="480" alt="Exterior architectural galvanized ductwork mounted along a modern industrial facade" loading="lazy" decoding="async">
+            <figcaption class="proj-caption">
+              <span class="proj-tag">Sheet Metal</span>
+              <h3 class="proj-name">Exterior Galvanized Trunk Lines</h3>
+              <p class="proj-desc">Weather-sealed exterior air handling runs engineered for long-term corrosion resistance.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="scope-section" aria-labelledby="scope-heading">
+      <div class="container">
+        <h2 id="scope-heading" class="section-title">Structured Trade Capabilities</h2>
+        <div class="scope-grid">
+          <div class="scope-col">
+            <h3>Commercial Mechanical</h3>
+            <p>Sample capability block for rooftop units, ductwork retrofits, preventative maintenance schedules, and emergency dispatch hours.</p>
+          </div>
+          <div class="scope-col">
+            <h3>Structural Fabrication</h3>
+            <p>Sample capability block for steel erection, seismic bracing, crane rigging coordination, and field welding certifications.</p>
+          </div>
+          <div class="scope-col">
+            <h3>Service Area Coverage</h3>
+            <p>Sample capability block designed for multi-county service area schema, click-to-call routing, and transparent warranty terms.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="estimate-section" id="request-estimate" aria-labelledby="estimate-heading">
+      <div class="container">
+        <div class="estimate-grid">
+          <div>
+            <h2 id="estimate-heading" class="section-title">Request An Estimate</h2>
+            <p class="section-lead" style="margin-top:12px">Built for high-intent phone calls and direct jobsite quote capture with crisp daylight readability on phones.</p>
+            <div class="call-highlight">
+              <span>Direct Dispatch Sample Line</span>
+              <a href="tel:+18329050570">832-905-0570</a>
+            </div>
+          </div>
+          <form class="estimate-form" data-preview-form>
+            <div class="field">
+              <label for="con-name">Contact Name</label>
+              <input id="con-name" name="name" type="text" placeholder="Jordan Smith" required>
+            </div>
+            <div class="field">
+              <label for="con-scope">Project Type</label>
+              <select id="con-scope" name="scope">
+                <option>Commercial Mechanical Retrofit</option>
+                <option>Structural Steel Installation</option>
+                <option>Preventative Maintenance Contract</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="con-phone">Phone Number</label>
+              <input id="con-phone" name="phone" type="tel" placeholder="832-905-0570" required>
+            </div>
+            <div>
+              <button type="submit" class="dock-btn dock-btn--primary">Submit Estimate Request</button>
+              <div class="preview-status" role="status" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Ironclad Structural And Mechanical</p>
+          <p class="footer-note">Sample Concept built by Riva Strategies using Quanova Group 20 (60% #E9ECEF, 30% #111316, live 10% accent swap).</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Explore</h2>
+          <ul class="footer-links">
+            <li><a href="#blueprint-wipe">Blueprint Inspection</a></li>
+            <li><a href="#project-showcase">Field Showcase</a></li>
+            <li><a href="#request-estimate">Request Estimate</a></li>
+            <li><a href="/webdesign/contractor/">All 4 Contractor Styles</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Pre-Wired Pages</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/reviews/">Verified Reviews Route</a></li>
+            <li><a href="/webdesign/press/">Press Releases Route</a></li>
+            <li><a href="tel:+18329050570">832-905-0570</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+            <li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Sample Contractor Concept: Industrial Precision (Noindex Preview)</span>
+        <a class="built-by" href="https://rivastrategies.com">
+          <span class="built-by-mark" aria-hidden="true">R</span>
+          <span>Built By Riva Strategies</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="hosp-switcher-bar" aria-label="Contractor Style Switcher">
+    <a class="hosp-switcher-link hosp-switcher-link--home" href="/webdesign/contractor/">All 4 Styles</a>
+    <a class="hosp-switcher-link" href="/webdesign/contractor/industrial-precision/" aria-current="page">01 Industrial Precision</a>
+    <a class="hosp-switcher-link" href="/webdesign/contractor/dark-heavy-civil/">02 Dark Heavy Civil</a>
+    <a class="hosp-switcher-link" href="/webdesign/contractor/warm-craftsmanship/">03 Warm Craftsmanship</a>
+    <a class="hosp-switcher-link" href="/webdesign/contractor/clean-service-fleet/">04 Clean Service Fleet</a>
+    <a class="hosp-switcher-link" href="/webdesign/">Back To Design Menu</a>
+  </nav>
+
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+    <p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+    </div>
+  </aside>
+
+  <script src="/webdesign/assets/shared.js" defer></script>
+</body>
+</html>

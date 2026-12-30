@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Vanguard Industrial Systems | Dark Telemetry Precision B2B Firm Sample By Riva Strategies</title>
+  <meta name="description" content="Dark Telemetry Precision B2B and industrial firm website sample built by Riva Strategies using Quanova Group 46 VELOX GT-03 palette with full-bleed plant photography, interactive System Architecture And RFQ Spec Selector, and operations gallery.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    :root {
+      --bg: #111316;
+      --ink: #D3DCE1;
+      --ink-strong: #F4F7F9;
+      --ink-muted: #9AA5AE;
+      --surface-alt: #181B20;
+      --accent: #E5202B;
+      --accent-ink: #FFFFFF;
+      --line: rgba(211, 220, 225, 0.16);
+      --glass-bg: rgba(17, 19, 22, 0.86);
+      --glass-solid: #181B20;
+      --glass-solid-ink: #F4F7F9;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    /* Full-Bleed Atmospheric Telemetry Hero (Zero Portrait Void) */
+    .b2b-stage {
+      min-height: 100dvh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 28px 0 96px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      isolation: isolate;
+    }
+    .hero-bg-media {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+    }
+    .hero-bg-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.46) contrast(1.08) saturate(0.75);
+      transform: scale(1.02);
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(180deg, rgba(17, 19, 22, 0.82) 0%, rgba(17, 19, 22, 0.34) 44%, rgba(17, 19, 22, 0.92) 100%),
+        linear-gradient(90deg, rgba(17, 19, 22, 0.78) 0%, rgba(17, 19, 22, 0.18) 60%, rgba(17, 19, 22, 0.65) 100%);
+    }
+
+    .b2b-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .b2b-brand {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink-strong);
+    }
+    .b2b-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.85rem;
+    }
+    .b2b-nav a {
+      text-decoration: none;
+      color: var(--ink);
+      opacity: 0.86;
+    }
+    .b2b-nav a:hover {
+      opacity: 1;
+      color: var(--ink-strong);
+    }
+
+    .b2b-hero-core {
+      padding: clamp(44px, 8vh, 88px) 0 clamp(32px, 5vh, 56px);
+    }
+    .b2b-headline {
+      font-size: clamp(3.2rem, 11.5vw, 9.6rem);
+      font-weight: 500;
+      line-height: 0.88;
+      letter-spacing: -0.055em;
+      color: var(--ink-strong);
+      margin: 0 0 24px;
+      text-wrap: balance;
+    }
+    .b2b-hero-bottom {
+      display: grid;
+      grid-template-columns: 1.15fr auto;
+      gap: 28px;
+      align-items: end;
+    }
+    .b2b-sub {
+      margin: 0;
+      font-size: clamp(1rem, 1.35vw, 1.18rem);
+      color: var(--ink);
+      max-width: 54ch;
+      line-height: 1.58;
+    }
+    .b2b-telemetry-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+    .b2b-telemetry-strip strong {
+      display: block;
+      color: var(--ink-strong);
+      font-size: 0.92rem;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    /* Section Foundations */
+    .section-block {
+      padding: clamp(56px, 7vw, 100px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-title {
+      font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      line-height: 1.06;
+      color: var(--ink-strong);
+      margin: 0 0 14px;
+      text-wrap: balance;
+    }
+    .section-lead {
+      margin: 0 0 28px;
+      color: var(--ink-muted);
+      max-width: 60ch;
+      font-size: 0.98rem;
+    }
+    .photo-note {
+      margin: 0 0 22px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      display: inline-block;
+    }
+
+    /* Interactive System Architecture & RFQ Spec Selector */
+    .arch-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .arch-tab {
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .arch-tab:hover {
+      border-color: var(--ink);
+    }
+    .arch-tab[aria-selected="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+    .arch-panel {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      padding: clamp(22px, 3vw, 34px);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface-alt);
+    }
+    .arch-panel h3 {
+      margin: 0 0 12px;
+      font-size: 1.5rem;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      color: var(--ink-strong);
+    }
+    .arch-panel p {
+      margin: 0 0 18px;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+    .arch-list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+      color: var(--ink);
+      font-size: 0.92rem;
+    }
+    .arch-specs {
+      display: grid;
+      gap: 14px;
+      align-content: start;
+      border-left: 1px solid var(--line);
+      padding-left: 28px;
+    }
+    .arch-spec-row {
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+    .arch-spec-row span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .arch-spec-row strong {
+      color: var(--ink-strong);
+      font-size: 0.96rem;
+      font-weight: 500;
+    }
+
+    /* 4-Photo Real Industrial Operations Gallery (2x2 on mobile/tablet, 4-col on desktop) */
+    .ops-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .ops-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+    }
+    .ops-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .ops-card-body {
+      padding: 16px;
+      display: grid;
+      gap: 6px;
+    }
+    .ops-card-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+    .ops-card h3 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink-strong);
+      line-height: 1.25;
+    }
+    .ops-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      line-height: 1.48;
+    }
+
+    /* Specifications Table */
+    .spec-table-wrap {
+      overflow-x: auto;
+      border-top: 1px solid var(--line);
+    }
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 620px;
+    }
+    .spec-table th,
+    .spec-table td {
+      text-align: left;
+      padding: 18px 14px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.92rem;
+    }
+    .spec-table th {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .spec-mono {
+      font-family: var(--font-mono);
+      color: var(--ink-strong);
+      font-size: 0.82rem;
+    }
+
+    /* Case Study Architecture */
+    .case-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .case-block {
+      border-top: 1px solid var(--line);
+      padding-top: 20px;
+    }
+    .case-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin: 0 0 8px;
+    }
+    .case-block h3 {
+      margin: 0 0 10px;
+      font-size: 1.32rem;
+      font-weight: 500;
+      color: var(--ink-strong);
+    }
+    .case-block p {
+      margin: 0 0 16px;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+    .case-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+    .case-metrics strong {
+      display: block;
+      color: var(--ink-strong);
+      font-size: 0.95rem;
+      margin-bottom: 3px;
+    }
+
+    /* RFQ Intake */
+    .rfq-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .rfq-form {
+      display: grid;
+      gap: 16px;
+    }
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+    .field label {
+      font-size: 0.84rem;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      color: var(--ink-strong);
+      font: inherit;
+      font-size: 0.94rem;
+    }
+
+    @media (max-width: 1040px) {
+      .ops-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .arch-panel {
+        grid-template-columns: 1fr;
+      }
+      .arch-specs {
+        border-left: none;
+        border-top: 1px solid var(--line);
+        padding-left: 0;
+        padding-top: 20px;
+      }
+    }
+    @media (max-width: 820px) {
+      .b2b-hero-bottom,
+      .case-grid,
+      .rfq-grid,
+      .b2b-telemetry-strip {
+        grid-template-columns: 1fr;
+      }
+      .ops-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .ops-card-body {
+        padding: 12px;
+      }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Vanguard Industrial Systems (Sample Concept)",
+    "description": "Dark Telemetry Precision B2B and industrial firm website sample built by Riva Strategies.",
+    "telephone": "+1-832-905-0570",
+    "url": "https://rivastrategies.com/webdesign/b2b-firm/dark-telemetry/"
+  }
+  </script>
+</head>
+<body class="has-hosp-switcher">
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <main id="main-content">
+    <section class="b2b-stage" aria-label="Hero Section">
+      <div class="hero-bg-media" aria-hidden="true">
+        <img src="/webdesign/assets/img/b2b-firm/dark-hero.webp" alt="" width="1280" height="720" fetchpriority="high">
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <header class="container b2b-top">
+        <a class="b2b-brand" href="/webdesign/b2b-firm/dark-telemetry/">Vanguard Industrial Systems</a>
+        <nav class="b2b-nav" aria-label="Primary Navigation">
+          <a href="#architecture">Architecture</a>
+          <a href="#operations-gallery">Operations</a>
+          <a href="#specifications">Specifications</a>
+          <a href="#rfq-intake">Request RFQ</a>
+        </nav>
+      </header>
+
+      <div class="container b2b-hero-core">
+        <h1 class="b2b-headline">VANGUARD</h1>
+        <div class="b2b-hero-bottom">
+          <p class="b2b-sub">Precision CNC fabrication, PLC automation skids, and Gulf Coast field commissioning engineered for continuous industrial uptime.</p>
+          <div class="glass-dock" role="navigation" aria-label="Hero Control Dock">
+            <a class="dock-btn dock-btn--primary" href="#rfq-intake">Request Engineering RFQ</a>
+            <a class="dock-btn dock-btn--ghost" href="#architecture">Configure Spec</a>
+            <a class="dock-btn dock-btn--ghost" href="#operations-gallery">View Plant Floor</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="b2b-telemetry-strip">
+          <div>
+            <strong>Quanova Group 46 VELOX GT-03</strong>
+            <span>60% #111316 | 30% #D3DCE1 | 10% #E5202B</span>
+          </div>
+          <div>
+            <strong>Procurement Ready Architecture</strong>
+            <span>Structured tolerance tables, FAT signoff, and direct RFQ intake</span>
+          </div>
+          <div>
+            <strong>Zero Fabricated Claims</strong>
+            <span>Every [VERIFY] slot maps to confirmed client plant records</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="architecture" aria-labelledby="arch-heading">
+      <div class="container">
+        <h2 id="arch-heading" class="section-title">System Architecture And RFQ Spec Selector</h2>
+        <p class="section-lead">Select a capability line below to inspect deliverable structure, compliance standards, and pre-load the RFQ scope field.</p>
+
+        <div class="arch-tabs" role="tablist" aria-label="Industrial Capability Lines">
+          <button type="button" class="arch-tab" role="tab" aria-selected="true" data-arch="cnc">Precision CNC Fabrication</button>
+          <button type="button" class="arch-tab" role="tab" aria-selected="false" data-arch="skids">Automation Skids</button>
+          <button type="button" class="arch-tab" role="tab" aria-selected="false" data-arch="commissioning">Field Commissioning</button>
+          <button type="button" class="arch-tab" role="tab" aria-selected="false" data-arch="retrofit">Turnkey Plant Retrofit</button>
+        </div>
+
+        <div class="arch-panel" id="arch-panel" role="tabpanel" aria-live="polite">
+          <div>
+            <h3 id="arch-title">Precision CNC Fabrication</h3>
+            <p id="arch-desc">Multi-axis machining for stainless, hardened alloy, and structural assemblies with documented dimensional inspection before crating.</p>
+            <ul class="arch-list" id="arch-list">
+              <li>5-axis milling and tight-tolerance turning on customer STEP drawings</li>
+              <li>Material test report traceability logged by heat lot number</li>
+              <li>CMM first-article dimensional verification package</li>
+            </ul>
+          </div>
+          <div class="arch-specs">
+            <div class="arch-spec-row">
+              <span>Compliance Standard</span>
+              <strong id="arch-std">[VERIFY] ISO 9001 / ASME Tolerance Spec</strong>
+            </div>
+            <div class="arch-spec-row">
+              <span>Target Lead Window</span>
+              <strong id="arch-lead">[VERIFY] Confirmed Plant Queue Schedule</strong>
+            </div>
+            <div class="arch-spec-row">
+              <span>Deliverable Handoff</span>
+              <strong id="arch-handoff">As-Built Drawings, MTR Packet, And QC Signoff</strong>
+            </div>
+            <div>
+              <a class="dock-btn dock-btn--primary" href="#rfq-intake" id="arch-cta">Load Spec Into RFQ Form</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="operations-gallery" aria-labelledby="ops-heading">
+      <div class="container">
+        <h2 id="ops-heading" class="section-title">Industrial Operations Gallery</h2>
+        <p class="photo-note">Sample concept photography shown for layout preview. Live B2B firm builds swap in real photography from your own facilities and team.</p>
+        <div class="ops-grid">
+          <article class="ops-card">
+            <img src="/webdesign/assets/img/b2b-firm/dark-g1.webp" alt="Industrial welder fabricating heavy steel assembly with sparks" width="640" height="480" loading="lazy">
+            <div class="ops-card-body">
+              <span class="ops-card-kicker">Fabrication Bay</span>
+              <h3>Heavy Alloy Welding</h3>
+              <p>Certified structural steel and pressure-rated weldments built to drawing.</p>
+            </div>
+          </article>
+          <article class="ops-card">
+            <img src="/webdesign/assets/img/b2b-firm/dark-g2.webp" alt="Automated industrial robotic arm operating on a manufacturing line" width="640" height="480" loading="lazy">
+            <div class="ops-card-body">
+              <span class="ops-card-kicker">Robotics Cell</span>
+              <h3>Automated Assembly Line</h3>
+              <p>Repeatable multi-axis robotics integration with safety interlocks.</p>
+            </div>
+          </article>
+          <article class="ops-card">
+            <img src="/webdesign/assets/img/b2b-firm/dark-g3.webp" alt="Industrial electrical control room lined with switchgear panels" width="640" height="480" loading="lazy">
+            <div class="ops-card-body">
+              <span class="ops-card-kicker">Controls And PLC</span>
+              <h3>Switchgear And Telemetry</h3>
+              <p>UL-panel wiring, SCADA diagnostics, and factory acceptance testing.</p>
+            </div>
+          </article>
+          <article class="ops-card">
+            <img src="/webdesign/assets/img/b2b-firm/dark-g4.webp" alt="Industrial steel process piping and plant structure exterior" width="640" height="480" loading="lazy">
+            <div class="ops-card-body">
+              <span class="ops-card-kicker">Process Piping</span>
+              <h3>Gulf Coast Plant Skids</h3>
+              <p>Modular petrochemical and utility skids staged for rapid site tie-in.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="specifications" aria-labelledby="specs-heading">
+      <div class="container">
+        <h2 id="specs-heading" class="section-title">Structured Service Specifications</h2>
+        <p class="section-lead">Procurement teams scan tolerances, certifications, and lead times first. Replace each [VERIFY] marker with confirmed plant capabilities before launch.</p>
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th scope="col">Capability Line</th>
+                <th scope="col">Tolerance Or Standard</th>
+                <th scope="col">Capacity Scope</th>
+                <th scope="col">Verification Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Precision CNC Fabrication</td>
+                <td class="spec-mono">[VERIFY] ISO / Tolerance Spec</td>
+                <td>Multi-axis machining, aluminum, stainless, and hardened alloy assemblies.</td>
+                <td class="spec-mono">[VERIFY]</td>
+              </tr>
+              <tr>
+                <td>Industrial Automation Skids</td>
+                <td class="spec-mono">[VERIFY] UL 508A / NEC Rating</td>
+                <td>Control panel assembly, PLC integration, and factory acceptance testing.</td>
+                <td class="spec-mono">[VERIFY]</td>
+              </tr>
+              <tr>
+                <td>Field Commissioning And Support</td>
+                <td class="spec-mono">[VERIFY] Regional SLA Window</td>
+                <td>Gulf Coast installation crews and preventative maintenance programs.</td>
+                <td class="spec-mono">[VERIFY]</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="case-structure" aria-labelledby="cases-heading">
+      <div class="container">
+        <h2 id="cases-heading" class="section-title">Sample Case-Study Architecture</h2>
+        <p class="section-lead">Every production Riva build populates these proof slots strictly with client-approved project records and verified operational outcomes.</p>
+        <div class="case-grid">
+          <article class="case-block">
+            <p class="case-kicker">Sample Case Structure A</p>
+            <h3>Petrochemical Skid Retrofit</h3>
+            <p>Outline the operational bottleneck, engineering constraint, fabrication sequence, and commissioning handoff using client-verified documentation.</p>
+            <div class="case-metrics">
+              <div><strong>[VERIFY]</strong>Confirmed Delivery Window</div>
+              <div><strong>[VERIFY]</strong>Verified Throughput Outcome</div>
+            </div>
+          </article>
+          <article class="case-block">
+            <p class="case-kicker">Sample Case Structure B</p>
+            <h3>Multi-Site Distribution Controls</h3>
+            <p>Document hardware standardization, safety compliance signoff, and operator training deliverables without generic marketing filler.</p>
+            <div class="case-metrics">
+              <div><strong>[VERIFY]</strong>Facilities Commissioned</div>
+              <div><strong>[VERIFY]</strong>Documented Downtime Spec</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="rfq-intake" aria-labelledby="rfq-heading">
+      <div class="container">
+        <div class="rfq-grid">
+          <div>
+            <h2 id="rfq-heading" class="section-title">RFQ And Engineering Intake</h2>
+            <p class="section-lead">Direct engineering inquiry capture routed cleanly to your estimating desk. Sample phone line: <a href="tel:+18329050570">832-905-0570</a>.</p>
+          </div>
+          <form class="rfq-form" data-preview-form>
+            <div class="field">
+              <label for="b2b-company">Company And Contact Name</label>
+              <input id="b2b-company" name="company" type="text" placeholder="Jordan Smith, Plant Operations" required>
+            </div>
+            <div class="field">
+              <label for="b2b-line">Selected Capability Line</label>
+              <select id="b2b-line" name="line">
+                <option value="Precision CNC Fabrication">Precision CNC Fabrication</option>
+                <option value="Automation Skids">Automation Skids</option>
+                <option value="Field Commissioning">Field Commissioning</option>
+                <option value="Turnkey Plant Retrofit">Turnkey Plant Retrofit</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="b2b-scope">Technical Scope Or Drawing Reference</label>
+              <textarea id="b2b-scope" name="scope" rows="3" placeholder="Summary of assembly, quantity, material spec, or target delivery window" required></textarea>
+            </div>
+            <div>
+              <button type="submit" class="dock-btn dock-btn--primary">Submit RFQ Inquiry</button>
+              <div class="preview-status" role="status" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Vanguard Industrial Systems</p>
+          <p class="footer-note">Sample Concept built by Riva Strategies using Quanova Group 46 VELOX GT-03 (60% #111316, 30% #D3DCE1, 10% #E5202B).</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Navigation</h2>
+          <ul class="footer-links">
+            <li><a href="#architecture">System Architecture</a></li>
+            <li><a href="#operations-gallery">Operations Gallery</a></li>
+            <li><a href="#specifications">Specifications</a></li>
+            <li><a href="#rfq-intake">Request RFQ</a></li>
+            <li><a href="/webdesign/b2b-firm/">All 4 B2B Firm Styles</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Pre-Wired Pages</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/reviews/">Verified Reviews Route</a></li>
+            <li><a href="/webdesign/press/">Press Releases Route</a></li>
+            <li><a href="tel:+18329050570">832-905-0570</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+            <li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Sample B2B Firm Concept: Dark Telemetry Precision (Noindex Preview)</span>
+        <a class="built-by" href="https://rivastrategies.com">
+          <span class="built-by-mark" aria-hidden="true">R</span>
+          <span>Built By Riva Strategies</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="hosp-switcher-bar" aria-label="B2B Firm Style Switcher">
+    <a class="hosp-switcher-link hosp-switcher-link--home" href="/webdesign/">Back To Design Menu</a>
+    <a class="hosp-switcher-link" href="/webdesign/b2b-firm/">All 4 Styles</a>
+    <a class="hosp-switcher-link" href="/webdesign/b2b-firm/dark-telemetry/" aria-current="page">01 Dark Telemetry</a>
+    <a class="hosp-switcher-link" href="/webdesign/b2b-firm/swiss-advisory/">02 Swiss Advisory</a>
+    <a class="hosp-switcher-link" href="/webdesign/b2b-firm/warm-institutional/">03 Warm Institutional</a>
+    <a class="hosp-switcher-link" href="/webdesign/b2b-firm/bold-industrial/">04 Bold Industrial</a>
+  </nav>
+
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+    <p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+    </div>
+  </aside>
+
+  <script src="/webdesign/assets/shared.js" defer></script>
+  <script>
+    (function () {
+      var SPECS = {
+        cnc: {
+          title: "Precision CNC Fabrication",
+          desc: "Multi-axis machining for stainless, hardened alloy, and structural assemblies with documented dimensional inspection before crating.",
+          items: [
+            "5-axis milling and tight-tolerance turning on customer STEP drawings",
+            "Material test report traceability logged by heat lot number",
+            "CMM first-article dimensional verification package"
+          ],
+          std: "[VERIFY] ISO 9001 / ASME Tolerance Spec",
+          lead: "[VERIFY] Confirmed Plant Queue Schedule",
+          handoff: "As-Built Drawings, MTR Packet, And QC Signoff"
+        },
+        skids: {
+          title: "Automation Skids",
+          desc: "Pre-wired, factory-tested process and control skids engineered to cut on-site plant tie-in downtime.",
+          items: [
+            "UL 508A industrial control panels with PLC and HMI logic",
+            "Full factory acceptance testing (FAT) witnessed prior to shipment",
+            "Labeled harness schematics and spare-parts bill of materials"
+          ],
+          std: "[VERIFY] UL 508A / NEC Hazardous Area Rating",
+          lead: "[VERIFY] Skid Fabrication Window",
+          handoff: "FAT Signoff, Ladder Logic Backup, And Schematics"
+        },
+        commissioning: {
+          title: "Field Commissioning",
+          desc: "Regional Gulf Coast installation engineers handling mechanical tie-in, loop checks, and operator handover.",
+          items: [
+            "On-site I/O loop verification and safety interlock signoff",
+            "Live load tuning and alarm threshold calibration",
+            "Structured operator training and preventative maintenance schedule"
+          ],
+          std: "[VERIFY] OSHA / Site Safety Clearance",
+          lead: "[VERIFY] Dispatch SLA Window",
+          handoff: "Commissioning Log, Calibration Report, And SOP Binder"
+        },
+        retrofit: {
+          title: "Turnkey Plant Retrofit",
+          desc: "Phased legacy-to-modern controls and mechanical upgrades scheduled around planned turnaround windows.",
+          items: [
+            "3D laser scan of existing bay footprint before fabrication",
+            "Drop-in replacement skids engineered for zero-surprise outage swaps",
+            "Dedicated turnaround lead coordinating crane, electrical, and QC signoff"
+          ],
+          std: "[VERIFY] Turnaround Compliance Standard",
+          lead: "[VERIFY] Planned Outage Schedule",
+          handoff: "Updated Plant P&IDs, Training, And Warranty Packet"
+        }
+      };
+
+      var tabs = document.querySelectorAll(".arch-tab");
+      var titleEl = document.getElementById("arch-title");
+      var descEl = document.getElementById("arch-desc");
+      var listEl = document.getElementById("arch-list");
+      var stdEl = document.getElementById("arch-std");
+      var leadEl = document.getElementById("arch-lead");
+      var handoffEl = document.getElementById("arch-handoff");
+      var selectEl = document.getElementById("b2b-line");
+      var currentKey = "cnc";
+
+      function render(key) {
+        var s = SPECS[key];
+        if (!s) return;
+        currentKey = key;
+        tabs.forEach(function (t) {
+          t.setAttribute("aria-selected", t.dataset.arch === key ? "true" : "false");
+        });
+        titleEl.textContent = s.title;
+        descEl.textContent = s.desc;
+        listEl.innerHTML = s.items.map(function (it) { return "<li>" + it + "</li>"; }).join("");
+        stdEl.textContent = s.std;
+        leadEl.textContent = s.lead;
+        handoffEl.textContent = s.handoff;
+        if (selectEl) selectEl.value = s.title;
+      }
+
+      tabs.forEach(function (t) {
+        t.addEventListener("click", function () { render(t.dataset.arch); });
+      });
+    })();
+  </script>
+</body>
+</html>

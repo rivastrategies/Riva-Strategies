@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Kestrel Modern Realty | Swiss Modern Listings Real Estate Style</title>
+  <meta name="description" content="Swiss Modern Listings real estate template built by Riva Strategies with an interactive filterable and sortable active listings board.">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    /* Quanova Group 22 Kelvane: 60% #ECEAE6 | 30% #16181D | 10% #F2A23A */
+    :root {
+      --bg: #ECEAE6;
+      --ink: #16181D;
+      --ink-muted: #4C5059;
+      --surface-alt: #E2DFD9;
+      --accent: #F2A23A;
+      --accent-ink: #16181D;
+      --line: rgba(22, 24, 29, 0.16);
+      --glass-bg: rgba(236, 234, 230, 0.9);
+      --glass-solid: #16181D;
+      --glass-solid-ink: #ECEAE6;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .sm-header {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      border-bottom: 1px solid var(--line);
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 18px 0;
+    }
+    .sm-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .sm-brand {
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      text-decoration: none;
+    }
+    .sm-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.875rem;
+    }
+    .sm-nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .sm-nav a:hover {
+      color: var(--ink);
+    }
+    .sm-hero {
+      padding: clamp(40px, 6vw, 84px) 0 clamp(36px, 5vw, 68px);
+      border-bottom: 1px solid var(--line);
+    }
+    .sm-hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: clamp(24px, 4vw, 52px);
+      align-items: center;
+    }
+    .sm-h1 {
+      font-size: clamp(2.2rem, 5vw, 4.3rem);
+      font-weight: 600;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      margin: 0 0 18px;
+    }
+    .sm-lead {
+      font-size: clamp(0.98rem, 1.3vw, 1.12rem);
+      color: var(--ink-muted);
+      margin: 0 0 26px;
+      max-width: 48ch;
+      line-height: 1.55;
+    }
+    .sm-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+    .sm-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+    .sm-btn:hover {
+      opacity: 0.92;
+    }
+    .sm-tel {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      text-decoration: none;
+    }
+    .sm-tel:hover {
+      text-decoration: underline;
+    }
+    .sm-hero-media {
+      margin: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      aspect-ratio: 14 / 9;
+    }
+    .sm-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .sm-section {
+      padding: clamp(48px, 6vw, 84px) 0 0;
+    }
+    .sm-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+    .sm-h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2.3rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      margin: 0;
+    }
+    .sm-sub {
+      font-size: 0.9375rem;
+      color: var(--ink-muted);
+      margin: 0;
+      max-width: 50ch;
+    }
+    /* Filterable Listings Board */
+    .sm-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .sm-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .sm-filter-btn {
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #F6F4F0;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .sm-filter-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+    .sm-sort {
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #F6F4F0;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.82rem;
+    }
+    .sm-grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .sm-listing {
+      background: #F6F4F0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .sm-listing[hidden] {
+      display: none;
+    }
+    .sm-listing img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .sm-listing-body {
+      padding: 16px;
+      display: grid;
+      gap: 8px;
+      flex: 1;
+    }
+    .sm-listing-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sm-listing-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .sm-listing-price {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .sm-listing-meta {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+    .sm-listing-link {
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--ink);
+      border-bottom: 1px solid var(--ink);
+      justify-self: start;
+      padding-bottom: 2px;
+    }
+    .sm-matrix {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+    .sm-cell {
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 22px;
+      background: #F6F4F0;
+    }
+    .sm-cell h3 {
+      font-size: 1.08rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+    }
+    .sm-cell p {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+    .sm-photo-note {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      margin: 0 0 18px;
+    }
+    .sm-form-wrap {
+      background: #F6F4F0;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: clamp(22px, 3.5vw, 36px);
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .sm-form {
+      display: grid;
+      gap: 14px;
+    }
+    .sm-field {
+      display: grid;
+      gap: 6px;
+    }
+    .sm-field label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+    .sm-field input,
+    .sm-field select,
+    .sm-field textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .preview-status {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink);
+      margin: 4px 0 0;
+      min-height: 1.2em;
+    }
+    @media (max-width: 900px) {
+      .sm-hero-grid,
+      .sm-form-wrap {
+        grid-template-columns: 1fr;
+      }
+      .sm-nav {
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+    }
+    @media (max-width: 640px) {
+      .sm-header-inner {
+        flex-wrap: wrap;
+      }
+      .sm-grid-2x2 {
+        gap: 12px;
+      }
+      .sm-listing-body {
+        padding: 10px;
+      }
+      .sm-listing-title {
+        font-size: 0.88rem;
+      }
+      .sm-listing-price {
+        font-size: 0.78rem;
+      }
+      .sm-listing-meta {
+        font-size: 0.66rem;
+      }
+      .sm-cell {
+        padding: 14px;
+      }
+      .sm-cell h3 {
+        font-size: 0.94rem;
+      }
+      .sm-cell p {
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+</head>
+<body class="has-hosp-switcher">
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <header class="sm-header">
+    <div class="container sm-header-inner">
+      <a class="sm-brand" href="/webdesign/real-estate/swiss-modern-listings/">Kestrel Modern Realty</a>
+      <nav class="sm-nav" aria-label="Primary Navigation">
+        <a href="#active-listings">Active Listings</a>
+        <a href="#development">Development</a>
+        <a href="#tour-desk">Tour Desk</a>
+        <a href="tel:+18329050570">832-905-0570</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="sm-hero">
+      <div class="container sm-hero-grid">
+        <div>
+          <h1 class="sm-h1">Architectural Homes And Modern Developments</h1>
+          <p class="sm-lead">Data-backed representation for mid-century residences, gallery-grade urban lofts, and ground-up boutique residential projects.</p>
+          <div class="sm-actions">
+            <a class="sm-btn" href="#active-listings">Browse Active Listings</a>
+            <a class="sm-tel" href="tel:+18329050570">Listing Desk: 832-905-0570</a>
+          </div>
+        </div>
+        <figure class="sm-hero-media">
+          <img src="/webdesign/assets/img/real-estate/swiss-hero.webp" alt="Minimalist open-concept modern residence with clean architectural lines" width="1400" height="900" fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+
+    <section id="active-listings" class="sm-section" aria-labelledby="listings-heading">
+      <div class="container">
+        <div class="sm-head">
+          <h2 id="listings-heading" class="sm-h2">Filterable Active Listings Board</h2>
+          <p class="sm-sub">Filter current architectural inventory by property type or sort by asking price and square footage.</p>
+        </div>
+        <p class="sm-photo-note">Sample concept photography from Pexels for design preview only; all property names and pricing are fictional.</p>
+
+        <div class="sm-toolbar">
+          <div class="sm-filters" role="group" aria-label="Filter Listings By Category">
+            <button type="button" class="sm-filter-btn" data-cat="all" aria-pressed="true">All Residences (4)</button>
+            <button type="button" class="sm-filter-btn" data-cat="penthouse" aria-pressed="false">Penthouse</button>
+            <button type="button" class="sm-filter-btn" data-cat="loft" aria-pressed="false">Urban Loft</button>
+            <button type="button" class="sm-filter-btn" data-cat="modern" aria-pressed="false">New Development</button>
+          </div>
+          <label class="sr-only" for="sm-sort">Sort Listings</label>
+          <select id="sm-sort" class="sm-sort">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-desc">Price: High To Low</option>
+            <option value="price-asc">Price: Low To High</option>
+            <option value="sqft-desc">Largest Sq Ft</option>
+          </select>
+        </div>
+
+        <div id="sm-board" class="sm-grid-2x2" aria-live="polite">
+          <article class="sm-listing" data-cat="loft" data-price="1185000" data-sqft="2640" data-order="1">
+            <img src="/webdesign/assets/img/real-estate/swiss-g1.webp" alt="Minimalist urban apartment living space with daylight and neutral finishes" width="640" height="480" loading="lazy">
+            <div class="sm-listing-body">
+              <div class="sm-listing-top">
+                <h3 class="sm-listing-title">Montrose Gallery Loft 4B</h3>
+                <span class="sm-listing-price">$1,185,000</span>
+              </div>
+              <p class="sm-listing-meta">Urban Loft | 2 Bed, 2.5 Bath | 2,640 Sq Ft</p>
+              <a class="sm-listing-link" href="#tour-desk">Request Floorplan</a>
+            </div>
+          </article>
+
+          <article class="sm-listing" data-cat="penthouse" data-price="2740000" data-sqft="4180" data-order="2">
+            <img src="/webdesign/assets/img/real-estate/swiss-g2.webp" alt="Contemporary apartment living room opening to an architectural kitchen" width="640" height="480" loading="lazy">
+            <div class="sm-listing-body">
+              <div class="sm-listing-top">
+                <h3 class="sm-listing-title">Museum Park Penthouse 19</h3>
+                <span class="sm-listing-price">$2,740,000</span>
+              </div>
+              <p class="sm-listing-meta">Penthouse | 3 Bed, 3.5 Bath | 4,180 Sq Ft</p>
+              <a class="sm-listing-link" href="#tour-desk">Request Floorplan</a>
+            </div>
+          </article>
+
+          <article class="sm-listing" data-cat="modern" data-price="1690000" data-sqft="3450" data-order="3">
+            <img src="/webdesign/assets/img/real-estate/swiss-g3.webp" alt="Minimalist new development interior with sleek cabinetry and wide planks" width="640" height="480" loading="lazy">
+            <div class="sm-listing-body">
+              <div class="sm-listing-top">
+                <h3 class="sm-listing-title">Heights Courtyard Residence 7</h3>
+                <span class="sm-listing-price">$1,690,000</span>
+              </div>
+              <p class="sm-listing-meta">New Development | 4 Bed, 4 Bath | 3,450 Sq Ft</p>
+              <a class="sm-listing-link" href="#tour-desk">Request Floorplan</a>
+            </div>
+          </article>
+
+          <article class="sm-listing" data-cat="penthouse" data-price="3250000" data-sqft="4890" data-order="4">
+            <img src="/webdesign/assets/img/real-estate/swiss-g4.webp" alt="Modern living room and kitchen with architectural island and full-height glazing" width="640" height="480" loading="lazy">
+            <div class="sm-listing-body">
+              <div class="sm-listing-top">
+                <h3 class="sm-listing-title">Upper Kirby Sky Residence</h3>
+                <span class="sm-listing-price">$3,250,000</span>
+              </div>
+              <p class="sm-listing-meta">Penthouse | 4 Bed, 4.5 Bath | 4,890 Sq Ft</p>
+              <a class="sm-listing-link" href="#tour-desk">Request Floorplan</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="development" class="sm-section" aria-labelledby="dev-heading">
+      <div class="container">
+        <div class="sm-head">
+          <h2 id="dev-heading" class="sm-h2">Development Sales Architecture</h2>
+          <p class="sm-sub">End-to-end absorption strategy for builders, architects, and multifamily developers.</p>
+        </div>
+        <div class="sm-matrix">
+          <article class="sm-cell">
+            <h3>Pre-Construction Release</h3>
+            <p>Pricing matrix modeling, unit-mix absorption pacing, and VIP broker launch sequencing prior to groundbreaking.</p>
+          </article>
+          <article class="sm-cell">
+            <h3>Architectural Marketing</h3>
+            <p>Measured floorplan graphics, material-board photography, and high-intent search acquisition for design-conscious buyers.</p>
+          </article>
+          <article class="sm-cell">
+            <h3>On-Site Sales Gallery</h3>
+            <p>Dedicated senior advisors staffing private model tours with live CRM attribution and weekly developer reporting.</p>
+          </article>
+          <article class="sm-cell">
+            <h3>Contract-To-Close Operations</h3>
+            <p>Earnest-money tracking, finish-selection milestones, and lender coordination through final certificate of occupancy.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tour-desk" class="sm-section" aria-labelledby="desk-heading">
+      <div class="container">
+        <div class="sm-form-wrap">
+          <div>
+            <h2 id="desk-heading" class="sm-h2">Request Floorplans And Pricing</h2>
+            <p class="sm-sub" style="margin-top:12px;">Receive full architectural spec sheets, HOA budgets, and private showing slots for any active Kestrel Modern residence.</p>
+            <p style="margin-top:18px;font-family:var(--font-mono);font-size:0.85rem;">Direct Line: <a href="tel:+18329050570">832-905-0570</a></p>
+          </div>
+          <form class="sm-form" data-preview-form>
+            <div class="sm-field">
+              <label for="sm-name">Full Name</label>
+              <input id="sm-name" name="name" type="text" placeholder="Jordan Smith" required>
+            </div>
+            <div class="sm-field">
+              <label for="sm-listing-sel">Residence Of Interest</label>
+              <select id="sm-listing-sel" name="listing">
+                <option value="montrose">Montrose Gallery Loft 4B ($1,185,000)</option>
+                <option value="museum">Museum Park Penthouse 19 ($2,740,000)</option>
+                <option value="heights">Heights Courtyard Residence 7 ($1,690,000)</option>
+                <option value="kirby">Upper Kirby Sky Residence ($3,250,000)</option>
+              </select>
+            </div>
+            <div class="sm-field">
+              <label for="sm-notes">Preferred Showing Window</label>
+              <textarea id="sm-notes" name="notes" rows="3" placeholder="Weekday afternoon, weekend private tour, or virtual walkthrough"></textarea>
+            </div>
+            <button type="submit" class="sm-btn">Request Floorplans And Pricing</button>
+            <p class="preview-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Kestrel Modern Realty</p>
+          <p class="footer-note">Sample Swiss Modern Listings real estate preview built by Riva Strategies, a digital marketing and web development firm.</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Real Estate Styles</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/real-estate/">All 4 Styles</a></li>
+            <li><a href="/webdesign/real-estate/luxury-noir/">Luxury Noir</a></li>
+            <li><a href="/webdesign/real-estate/coastal-estate/">Coastal Estate</a></li>
+            <li><a href="/webdesign/real-estate/swiss-modern-listings/">Swiss Modern Listings</a></li>
+            <li><a href="/webdesign/real-estate/warm-hill-country/">Warm Hill Country</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Direct Contact</h2>
+          <ul class="footer-links">
+            <li><a href="tel:+18329050570">832-905-0570</a></li>
+            <li><a href="/webdesign/">Back To Design Menu</a></li>
+            <li><a href="https://rivastrategies.com">Riva Strategies</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+            <li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Swiss Modern Listings Style Preview (Noindex)</span>
+        <a class="built-by" href="https://rivastrategies.com">
+          <img src="/webdesign/assets/img/riva-logo-light.webp" alt="Riva Strategies Logo" width="55" height="20" style="height:20px;width:auto;">
+          <span>Built By Riva Strategies</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="hosp-switcher-bar" aria-label="Real Estate Style Switcher">
+    <a class="hosp-switcher-link hosp-switcher-link--home" href="/webdesign/">Back To Design Menu</a>
+    <a class="hosp-switcher-link" href="/webdesign/real-estate/">All 4 Styles</a>
+    <a class="hosp-switcher-link" href="/webdesign/real-estate/luxury-noir/">Luxury Noir</a>
+    <a class="hosp-switcher-link" href="/webdesign/real-estate/coastal-estate/">Coastal Estate</a>
+    <a class="hosp-switcher-link" href="/webdesign/real-estate/swiss-modern-listings/" aria-current="page">Swiss Modern</a>
+    <a class="hosp-switcher-link" href="/webdesign/real-estate/warm-hill-country/">Hill Country</a>
+  </nav>
+
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+    <p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+    </div>
+  </aside>
+
+  <script src="/webdesign/assets/shared.js" defer></script>
+  <script>
+    (() => {
+      const board = document.getElementById("sm-board");
+      const btns = Array.from(document.querySelectorAll(".sm-filter-btn"));
+      const sortEl = document.getElementById("sm-sort");
+      let activeCat = "all";
+
+      const apply = () => {
+        const cards = Array.from(board.querySelectorAll(".sm-listing"));
+        const mode = sortEl.value;
+        cards.sort((a, b) => {
+          if (mode === "price-desc") return Number(b.dataset.price) - Number(a.dataset.price);
+          if (mode === "price-asc") return Number(a.dataset.price) - Number(b.dataset.price);
+          if (mode === "sqft-desc") return Number(b.dataset.sqft) - Number(a.dataset.sqft);
+          return Number(a.dataset.order) - Number(b.dataset.order);
+        });
+        cards.forEach((c) => {
+          const match = activeCat === "all" || c.dataset.cat === activeCat;
+          c.hidden = !match;
+          board.appendChild(c);
+        });
+      };
+
+      btns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.dataset.cat || "all";
+          btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          apply();
+        });
+      });
+      sortEl.addEventListener("change", apply);
+    })();
+  </script>
+</body>
+</html>

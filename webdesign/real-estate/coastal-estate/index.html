@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Bayhaven Waterfront Realty | Coastal Estate Real Estate Style</title>
+  <meta name="description" content="Coastal Estate waterfront real estate template built by Riva Strategies with an interactive 3-input waterfront mortgage estimator.">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    /* Quanova Group 25 Ivory / Royal Navy / Signal Orange: 60% #F4EFE6 | 30% #1B2A4A | 10% #FF5F1F */
+    :root {
+      --bg: #F4EFE6;
+      --ink: #1B2A4A;
+      --ink-muted: #465573;
+      --surface-alt: #EAE2D5;
+      --navy: #1B2A4A;
+      --accent: #FF5F1F;
+      --accent-ink: #111316;
+      --line: rgba(27, 42, 74, 0.16);
+      --glass-bg: rgba(244, 239, 230, 0.9);
+      --glass-solid: #1B2A4A;
+      --glass-solid-ink: #F4EFE6;
+      --font-display: Georgia, "Palatino Linotype", serif;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .ce-header {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      border-bottom: 1px solid var(--line);
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 18px 0;
+    }
+    .ce-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .ce-brand {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--navy);
+    }
+    .ce-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.875rem;
+    }
+    .ce-nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .ce-nav a:hover {
+      color: var(--navy);
+    }
+    .ce-hero {
+      padding: clamp(40px, 6vw, 84px) 0 clamp(36px, 5vw, 68px);
+      border-bottom: 1px solid var(--line);
+    }
+    .ce-hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: clamp(24px, 4vw, 52px);
+      align-items: center;
+    }
+    .ce-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 4.6vw, 3.95rem);
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px;
+    }
+    .ce-lead {
+      font-size: clamp(0.98rem, 1.3vw, 1.12rem);
+      color: var(--ink-muted);
+      margin: 0 0 26px;
+      max-width: 48ch;
+      line-height: 1.58;
+    }
+    .ce-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+    .ce-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+    .ce-btn:hover {
+      opacity: 0.92;
+    }
+    .ce-tel {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--navy);
+      text-decoration: none;
+    }
+    .ce-tel:hover {
+      text-decoration: underline;
+    }
+    .ce-hero-media {
+      margin: 0;
+      border-radius: var(--radius-outer);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      aspect-ratio: 14 / 9;
+    }
+    .ce-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .ce-section {
+      padding: clamp(48px, 6vw, 84px) 0 0;
+    }
+    .ce-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
+    .ce-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.8vw, 2.3rem);
+      font-weight: 600;
+      margin: 0;
+    }
+    .ce-sub {
+      font-size: 0.9375rem;
+      color: var(--ink-muted);
+      margin: 0;
+      max-width: 50ch;
+    }
+    .ce-grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .ce-cell {
+      background: #FAF7F1;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .ce-cell h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin: 0 0 8px;
+    }
+    .ce-cell p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin: 0;
+      line-height: 1.52;
+    }
+    /* Mortgage Estimator */
+    .ce-calc {
+      background: var(--navy);
+      color: #F4EFE6;
+      border-radius: var(--radius-outer);
+      padding: clamp(22px, 3.5vw, 36px);
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .ce-calc-inputs {
+      display: grid;
+      gap: 16px;
+    }
+    .ce-calc-field {
+      display: grid;
+      gap: 6px;
+    }
+    .ce-calc-field label {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: #E2DACB;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ce-calc-field select,
+    .ce-calc-field input[type="range"] {
+      width: 100%;
+    }
+    .ce-calc-field select {
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(244, 239, 230, 0.25);
+      background: rgba(255, 255, 255, 0.08);
+      color: #F4EFE6;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .ce-calc-field select option {
+      background: #1B2A4A;
+      color: #F4EFE6;
+    }
+    .ce-calc-field input[type="range"] {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .ce-calc-out {
+      background: rgba(244, 239, 230, 0.08);
+      border: 1px solid rgba(244, 239, 230, 0.18);
+      border-radius: 14px;
+      padding: 20px;
+      display: grid;
+      gap: 14px;
+    }
+    .ce-out-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(244, 239, 230, 0.14);
+      font-size: 0.9rem;
+    }
+    .ce-out-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .ce-out-total {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      color: #F4EFE6;
+    }
+    .ce-out-val {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      color: #F4EFE6;
+    }
+    .ce-photo-note {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      margin: 0 0 18px;
+    }
+    .ce-gallery-card {
+      margin: 0;
+      background: #FAF7F1;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .ce-gallery-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .ce-gallery-card figcaption {
+      padding: 14px 16px;
+      font-size: 0.875rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ce-gallery-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+    .ce-form-wrap {
+      background: #FAF7F1;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-outer);
+      padding: clamp(22px, 3.5vw, 36px);
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .ce-form {
+      display: grid;
+      gap: 14px;
+    }
+    .ce-field {
+      display: grid;
+      gap: 6px;
+    }
+    .ce-field label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+    }
+    .ce-field input,
+    .ce-field select,
+    .ce-field textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .preview-status {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--navy);
+      margin: 4px 0 0;
+      min-height: 1.2em;
+    }
+    @media (max-width: 900px) {
+      .ce-hero-grid,
+      .ce-calc,
+      .ce-form-wrap {
+        grid-template-columns: 1fr;
+      }
+      .ce-nav {
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+    }
+    @media (max-width: 640px) {
+      .ce-header-inner {
+        flex-wrap: wrap;
+      }
+      .ce-grid-2x2 {
+        gap: 12px;
+      }
+      .ce-cell {
+        padding: 14px;
+      }
+      .ce-cell h3 {
+        font-size: 0.98rem;
+      }
+      .ce-cell p {
+        font-size: 0.8rem;
+      }
+      .ce-gallery-card figcaption {
+        padding: 10px 12px;
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+</head>
+<body class="has-hosp-switcher">
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <header class="ce-header">
+    <div class="container ce-header-inner">
+      <a class="ce-brand" href="/webdesign/real-estate/coastal-estate/">Bayhaven Waterfront Realty</a>
+      <nav class="ce-nav" aria-label="Primary Navigation">
+        <a href="#waterfront">Waterfront Focus</a>
+        <a href="#mortgage-estimator">Mortgage Estimator</a>
+        <a href="#coastal-gallery">Residences</a>
+        <a href="#dockside-tour">Book Tour</a>
+        <a href="tel:+18329050570">832-905-0570</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="ce-hero">
+      <div class="container ce-hero-grid">
+        <div>
+          <h1 class="ce-h1">Waterfront Estates Along The Texas Coast</h1>
+          <p class="ce-lead">Dedicated buyer and seller representation for deepwater canal homes, bayfront compounds, and coastal new construction from Clear Lake to Galveston Bay.</p>
+          <div class="ce-actions">
+            <a class="ce-btn" href="#dockside-tour">Book Waterfront Tour</a>
+            <a class="ce-tel" href="tel:+18329050570">Coastal Desk: 832-905-0570</a>
+          </div>
+        </div>
+        <figure class="ce-hero-media">
+          <img src="/webdesign/assets/img/real-estate/coastal-hero.webp" alt="Modern coastal estate overlooking calm turquoise shoreline" width="1400" height="900" fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+
+    <section id="waterfront" class="ce-section" aria-labelledby="wf-heading">
+      <div class="container">
+        <div class="ce-head">
+          <h2 id="wf-heading" class="ce-h2">Coastal Representation Disciplines</h2>
+          <p class="ce-sub">Every waterfront closing requires bulkhead, flood-zone, windstorm, and dock-depth diligence handled before option expiration.</p>
+        </div>
+        <div class="ce-grid-2x2">
+          <article class="ce-cell">
+            <h3>Deepwater Bulkhead Estates</h3>
+            <p>Private boat slips, lift capacity verification, and direct open-bay channel access without low-bridge restrictions.</p>
+          </article>
+          <article class="ce-cell">
+            <h3>Bayfront Custom Homes</h3>
+            <p>Elevated coastal engineering, impact-rated glazing, and unobstructed sunrise views across Galveston Bay.</p>
+          </article>
+          <article class="ce-cell">
+            <h3>Marina And Resort Villas</h3>
+            <p>Lock-and-leave waterfront residences with concierge slip management and short-term rental compliance review.</p>
+          </article>
+          <article class="ce-cell">
+            <h3>Coastal Diligence Desk</h3>
+            <p>FEMA elevation certificates, TWIA windstorm inspection packets, and marine survey coordination included on every transaction.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="mortgage-estimator" class="ce-section" aria-labelledby="calc-heading">
+      <div class="container">
+        <div class="ce-head">
+          <h2 id="calc-heading" class="ce-h2">Waterfront Mortgage Estimator</h2>
+          <p class="ce-sub">Adjust purchase price, down payment, and financing terms to model estimated monthly ownership costs including coastal taxes and insurance.</p>
+        </div>
+        <div class="ce-calc">
+          <div class="ce-calc-inputs">
+            <div class="ce-calc-field">
+              <label for="ce-price"><span>Property Price</span><span id="ce-price-label">$1,650,000</span></label>
+              <input id="ce-price" type="range" min="650000" max="4500000" step="50000" value="1650000">
+            </div>
+            <div class="ce-calc-field">
+              <label for="ce-down"><span>Down Payment</span><span id="ce-down-label">20%</span></label>
+              <select id="ce-down">
+                <option value="0.10">10% Down Payment</option>
+                <option value="0.20" selected>20% Down Payment</option>
+                <option value="0.30">30% Down Payment</option>
+                <option value="0.40">40% Down Payment</option>
+              </select>
+            </div>
+            <div class="ce-calc-field">
+              <label for="ce-term"><span>Loan Program And Rate</span></label>
+              <select id="ce-term">
+                <option value="6.25|30" selected>30-Year Fixed (6.25% Est.)</option>
+                <option value="6.75|30">30-Year Jumbo (6.75% Est.)</option>
+                <option value="5.75|15">15-Year Fixed (5.75% Est.)</option>
+                <option value="0|0">All-Cash Acquisition</option>
+              </select>
+            </div>
+          </div>
+          <div class="ce-calc-out" aria-live="polite">
+            <div class="ce-out-row">
+              <span>Estimated Monthly Total</span>
+              <strong id="ce-total" class="ce-out-total">$11,640 / mo</strong>
+            </div>
+            <div class="ce-out-row">
+              <span>Principal And Interest</span>
+              <span id="ce-pi" class="ce-out-val">$8,127 / mo</span>
+            </div>
+            <div class="ce-out-row">
+              <span>Est. Taxes, Windstorm And Flood</span>
+              <span id="ce-escrow" class="ce-out-val">$3,513 / mo</span>
+            </div>
+            <div class="ce-out-row">
+              <span>Estimated Down Payment</span>
+              <span id="ce-cash" class="ce-out-val">$330,000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="coastal-gallery" class="ce-section" aria-labelledby="cg-heading">
+      <div class="container">
+        <div class="ce-head">
+          <h2 id="cg-heading" class="ce-h2">Featured Coastal Residences</h2>
+          <p class="ce-sub">Representative waterfront estates and shoreline developments.</p>
+        </div>
+        <p class="ce-photo-note">Sample concept photography from Pexels for design preview only; all property names and pricing are fictional.</p>
+        <div class="ce-grid-2x2">
+          <figure class="ce-gallery-card">
+            <img src="/webdesign/assets/img/real-estate/coastal-g1.webp" alt="Modern beachfront villas framed by coastal palms under clear sky" width="640" height="480" loading="lazy">
+            <figcaption>
+              <span>Seabrook Point Villa</span>
+              <span class="ce-gallery-meta">$2,250,000 | 4 Bed</span>
+            </figcaption>
+          </figure>
+          <figure class="ce-gallery-card">
+            <img src="/webdesign/assets/img/real-estate/coastal-g2.webp" alt="Contemporary seaside residences lined along a calm coastal bay" width="640" height="480" loading="lazy">
+            <figcaption>
+              <span>Clear Lake Channel Row</span>
+              <span class="ce-gallery-meta">$1,490,000 | Private Slip</span>
+            </figcaption>
+          </figure>
+          <figure class="ce-gallery-card">
+            <img src="/webdesign/assets/img/real-estate/coastal-g3.webp" alt="Coastal home perched on shoreline overlooking open ocean water" width="640" height="480" loading="lazy">
+            <figcaption>
+              <span>West Bay Overlook</span>
+              <span class="ce-gallery-meta">$3,100,000 | 5,100 Sq Ft</span>
+            </figcaption>
+          </figure>
+          <figure class="ce-gallery-card">
+            <img src="/webdesign/assets/img/real-estate/coastal-g4.webp" alt="Waterfront canal estates with private docks and calm water frontage" width="640" height="480" loading="lazy">
+            <figcaption>
+              <span>Kemah Marina Estates</span>
+              <span class="ce-gallery-meta">$1,875,000 | Deepwater</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="dockside-tour" class="ce-section" aria-labelledby="tour-heading">
+      <div class="container">
+        <div class="ce-form-wrap">
+          <div>
+            <h2 id="tour-heading" class="ce-h2">Schedule Dockside Showing</h2>
+            <p class="ce-sub" style="margin-top:12px;">Tour active waterfront listings by land or boat with a Bayhaven coastal specialist. Includes full elevation and bulkhead packet.</p>
+            <p style="margin-top:18px;font-family:var(--font-mono);font-size:0.85rem;">Direct Line: <a href="tel:+18329050570">832-905-0570</a></p>
+          </div>
+          <form class="ce-form" data-preview-form>
+            <div class="ce-field">
+              <label for="ce-name">Full Name</label>
+              <input id="ce-name" name="name" type="text" placeholder="Jordan Smith" required>
+            </div>
+            <div class="ce-field">
+              <label for="ce-water">Waterfront Preference</label>
+              <select id="ce-water" name="water">
+                <option value="deepwater">Deepwater Canal And Boat Lift</option>
+                <option value="bayfront">Open Bayfront Estate</option>
+                <option value="marina">Lock-And-Leave Marina Villa</option>
+              </select>
+            </div>
+            <div class="ce-field">
+              <label for="ce-msg">Target Price Band Or Boat Draft</label>
+              <textarea id="ce-msg" name="msg" rows="3" placeholder="Share preferred communities, slip needs, or timing"></textarea>
+            </div>
+            <button type="submit" class="ce-btn">Schedule Dockside Showing</button>
+            <p class="preview-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Bayhaven Waterfront Realty</p>
+          <p class="footer-note">Sample Coastal Estate real estate preview built by Riva Strategies, a digital marketing and web development firm.</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Real Estate Styles</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/real-estate/">All 4 Styles</a></li>
+            <li><a href="/webdesign/real-estate/luxury-noir/">Luxury Noir</a></li>
+            <li><a href="/webdesign/real-estate/coastal-estate/">Coastal Estate</a></li>
+            <li><a href="/webdesign/real-estate/swiss-modern-listings/">Swiss Modern Listings</a></li>
+            <li><a href="/webdesign/real-estate/warm-hill-country/">Warm Hill Country</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Direct Contact</h2>
+          <ul class="footer-links">
+            <li><a href="tel:+18329050570">832-905-0570</a></li>
+            <li><a href="/webdesign/">Back To Design Menu</a></li>
+            <li><a href="https://rivastrategies.com">Riva Strategies</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+            <li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Coastal Estate Style Preview (Noindex)</span>
+        <a class="built-by" href="https://rivastrategies.com">
+          <img src="/webdesign/assets/img/riva-logo-light.webp" alt="Riva Strategies Logo" width="55" height="20" style="height:20px;width:auto;">
+          <span>Built By Riva Strategies</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="hosp-switcher-bar" aria-label="Real Estate Style Switcher">
+    <a class="hosp-switcher-link hosp-switcher-link--home" href="/webdesign/">Back To Design Menu</a>
+    <a class="hosp-switcher-link" href="/webdesign/real-estate/">All 4 Styles</a>
+    <a class="hosp-switcher-link" href="/webdesign/real-estate/luxury-noir/">Luxury Noir</a>
+    <a class="hosp-switcher-link" href="/webdesign/real-estate/coastal-estate/" aria-current="page">Coastal Estate</a>
+    <a class="hosp-switcher-link" href="/webdesign/real-estate/swiss-modern-listings/">Swiss Modern</a>
+    <a class="hosp-switcher-link" href="/webdesign/real-estate/warm-hill-country/">Hill Country</a>
+  </nav>
+
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+    <p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+    </div>
+  </aside>
+
+  <script src="/webdesign/assets/shared.js" defer></script>
+  <script>
+    (() => {
+      const priceEl = document.getElementById("ce-price");
+      const downEl = document.getElementById("ce-down");
+      const termEl = document.getElementById("ce-term");
+      const priceLbl = document.getElementById("ce-price-label");
+      const downLbl = document.getElementById("ce-down-label");
+      const totalEl = document.getElementById("ce-total");
+      const piEl = document.getElementById("ce-pi");
+      const escrowEl = document.getElementById("ce-escrow");
+      const cashEl = document.getElementById("ce-cash");
+
+      const money = (n) => "$" + Math.round(n).toLocaleString("en-US");
+      const update = () => {
+        const price = Number(priceEl.value);
+        const downPct = Number(downEl.value);
+        const [rateStr, yearsStr] = termEl.value.split("|");
+        const rate = Number(rateStr);
+        const years = Number(yearsStr);
+
+        priceLbl.textContent = money(price);
+        downLbl.textContent = Math.round(downPct * 100) + "%";
+
+        const cashDown = years === 0 ? price : price * downPct;
+        const loan = Math.max(0, price - cashDown);
+        let pi = 0;
+        if (loan > 0 && rate > 0 && years > 0) {
+          const r = (rate / 100) / 12;
+          const n = years * 12;
+          pi = loan * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+        }
+        // Coastal estimate: ~2.1% annual property tax + ~0.45% windstorm/flood
+        const escrow = (price * 0.0255) / 12;
+        totalEl.textContent = money(pi + escrow) + " / mo";
+        piEl.textContent = years === 0 ? "$0 / mo (Cash)" : money(pi) + " / mo";
+        escrowEl.textContent = money(escrow) + " / mo";
+        cashEl.textContent = money(cashDown);
+      };
+      [priceEl, downEl, termEl].forEach((el) => el.addEventListener("input", update));
+      [downEl, termEl].forEach((el) => el.addEventListener("change", update));
+      update();
+    })();
+  </script>
+</body>
+</html>

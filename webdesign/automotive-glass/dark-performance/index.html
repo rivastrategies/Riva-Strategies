@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Apex Coat Studio | Dark Performance Exotic Detailing Preview</title>
+  <meta name="description" content="Sample Dark Performance exotic detailing, paint correction, PPF, and ceramic studio website preview built by Riva Strategies.">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    :root {
+      --bg: #141518;
+      --surface: #1C1E23;
+      --titanium: #8A8D93;
+      --ink: #F2F4F7;
+      --ink-muted: #B8BCC4;
+      --accent: #3DFF7A;
+      --accent-ink: #141518;
+      --line: rgba(138, 141, 147, 0.28);
+      --glass-bg: rgba(20, 21, 24, 0.9);
+      --glass-solid: #1E2026;
+      --glass-solid-ink: #F2F4F7;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .dp-header {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 0;
+    }
+    .dp-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .dp-brand {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      text-decoration: none;
+    }
+    .dp-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 0.875rem;
+    }
+    .dp-nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .dp-nav a:hover {
+      color: var(--ink);
+    }
+    .dp-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--accent);
+      cursor: pointer;
+    }
+    .dp-btn:hover {
+      opacity: 0.92;
+    }
+    .dp-btn--outline {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--titanium);
+    }
+    .dp-btn--outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .dp-hero {
+      padding: clamp(44px, 6vw, 88px) 0 clamp(40px, 5vw, 72px);
+      border-bottom: 1px solid var(--line);
+    }
+    .dp-hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: clamp(24px, 4vw, 56px);
+      align-items: center;
+    }
+    .dp-h1 {
+      font-size: clamp(2.5rem, 5.8vw, 4.7rem);
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+      font-weight: 700;
+      margin: 0 0 20px;
+    }
+    .dp-lead {
+      font-size: clamp(1rem, 1.4vw, 1.15rem);
+      color: var(--ink-muted);
+      margin: 0 0 28px;
+      max-width: 48ch;
+    }
+    .dp-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .dp-hero-frame {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      aspect-ratio: 16 / 9;
+      background: #0D0E10;
+    }
+    .dp-hero-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .dp-section {
+      padding: clamp(52px, 6.5vw, 96px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .dp-section-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 32px;
+    }
+    .dp-h2 {
+      font-size: clamp(1.85rem, 3.8vw, 3rem);
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      font-weight: 700;
+      margin: 0;
+    }
+    .dp-sub {
+      color: var(--ink-muted);
+      margin: 0;
+      font-size: 0.98rem;
+    }
+    /* Editorial specification rows (not card grid) */
+    .spec-list {
+      border-top: 1px solid var(--line);
+    }
+    .spec-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1.6fr 0.9fr;
+      gap: 24px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+    .spec-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0 0 6px;
+    }
+    .spec-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin: 0;
+    }
+    .spec-desc {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+    }
+    .spec-scope {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink);
+      text-align: right;
+    }
+    .photo-note {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin: 0 0 16px;
+    }
+    .dp-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .dp-shot {
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .dp-shot img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .dp-shot figcaption {
+      padding: 14px 16px;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--line);
+    }
+    .dp-shot strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 4px;
+      font-size: 0.95rem;
+    }
+    .dp-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 36px;
+      align-items: start;
+    }
+    .dp-form {
+      display: grid;
+      gap: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 26px;
+    }
+    .dp-field {
+      display: grid;
+      gap: 6px;
+    }
+    .dp-field label {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .dp-field input, .dp-field select, .dp-field textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .preview-status {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      margin: 0;
+      min-height: 1.2em;
+    }
+    @media (max-width: 900px) {
+      .dp-hero-grid, .dp-section-head, .spec-row, .dp-form-grid {
+        grid-template-columns: 1fr;
+      }
+      .spec-scope {
+        text-align: left;
+      }
+      .dp-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .dp-shot figcaption {
+        padding: 10px 12px;
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoRepair",
+    "name": "Apex Coat Studio",
+    "description": "Sample Dark Performance exotic detailing, paint correction, PPF, and ceramic coating studio preview.",
+    "telephone": "+1-832-905-0570",
+    "areaServed": "Houston-Gulf Coast, TX"
+  }
+  </script>
+</head>
+<body class="has-hosp-switcher">
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <header class="dp-header">
+    <div class="container dp-header-inner">
+      <a class="dp-brand" href="/webdesign/automotive-glass/dark-performance/">Apex Coat Studio</a>
+      <nav class="dp-nav" aria-label="Primary Navigation">
+        <a href="#correction-wipe">Paint Correction Wipe</a>
+        <a href="#protocols">Protection Packages</a>
+        <a href="#studio-work">Studio Gallery</a>
+        <a href="#book-bay" class="dp-btn">Reserve Studio Bay</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="dp-hero">
+      <div class="container dp-hero-grid">
+        <div>
+          <h1 class="dp-h1">Mirror-Grade Paint Correction Under Controlled Light</h1>
+          <p class="dp-lead">Multi-stage rotary and dual-action leveling, optical-grade paint protection film, and infrared-cured ceramic coatings built for exotic and collector vehicles.</p>
+          <div class="dp-actions">
+            <a class="dp-btn" href="#correction-wipe">Compare Before And After</a>
+            <a class="dp-btn dp-btn--outline" href="#book-bay">Request Paint Inspection</a>
+          </div>
+        </div>
+        <div class="dp-hero-frame">
+          <img src="/webdesign/assets/img/automotive-glass/dark-hero.webp" alt="Black exotic sports car under low-light studio inspection beams" width="1280" height="720" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section id="correction-wipe" class="dp-section" aria-labelledby="wipe-heading">
+      <div class="container">
+        <div class="dp-section-head">
+          <h2 id="wipe-heading" class="dp-h2">Before And After Paint Correction Wipe</h2>
+          <p class="dp-sub">Drag across the stage or select a preset split to compare active machine compounding against the finished infrared-cured ceramic surface.</p>
+        </div>
+
+        <div data-touch-surface>
+          <div class="touch-stage" data-initial="50" data-left-label="Compounding Prep" data-right-label="Ceramic Finish">
+            <div class="touch-layer">
+              <img src="/webdesign/assets/img/automotive-glass/dark-wipe-after.webp" alt="Finished black sports car showing deep ceramic gloss reflections" width="1280" height="720">
+            </div>
+            <div class="touch-layer touch-layer--top">
+              <img src="/webdesign/assets/img/automotive-glass/dark-wipe-before.webp" alt="Technician performing multi-stage machine polishing during paint prep" width="1280" height="720">
+            </div>
+            <div class="touch-divider" aria-hidden="true"></div>
+            <div class="touch-knob" role="slider" tabindex="0" aria-label="Paint Correction Wipe Position" aria-valuemin="6" aria-valuemax="94" aria-valuenow="50">||</div>
+            <span class="touch-label touch-label--left">Compounding Prep</span>
+            <span class="touch-label touch-label--right">Ceramic Finish</span>
+          </div>
+          <div class="touch-controls">
+            <div class="touch-presets">
+              <button type="button" class="touch-preset" data-wipe-preset="20" aria-pressed="false">20% Prep</button>
+              <button type="button" class="touch-preset" data-wipe-preset="50" aria-pressed="true">50% Split</button>
+              <button type="button" class="touch-preset" data-wipe-preset="82" aria-pressed="false">82% Prep</button>
+            </div>
+            <span class="touch-readout">Compounding Prep 50% / Ceramic Finish 50%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="protocols" class="dp-section" aria-labelledby="protocols-heading">
+      <div class="container">
+        <div class="dp-section-head">
+          <h2 id="protocols-heading" class="dp-h2">Studio Protection Specifications</h2>
+          <p class="dp-sub">Every vehicle begins with ultrasonic clear-coat depth mapping so machine pads, compounds, and film edges match factory tolerances.</p>
+        </div>
+
+        <div class="spec-list">
+          <div class="spec-row">
+            <div>
+              <p class="spec-tag">Surface Leveling</p>
+              <h3 class="spec-title">Two-Stage Paint Correction</h3>
+            </div>
+            <p class="spec-desc">Removes swirl marks, wash marring, light oxidation, and dealership rotary holograms under multi-Kelvin color-matched LED banks.</p>
+            <div class="spec-scope">Micron Gauge Logged</div>
+          </div>
+          <div class="spec-row">
+            <div>
+              <p class="spec-tag">Impact Shield</p>
+              <h3 class="spec-title">Custom-Wrapped Paint Protection Film</h3>
+            </div>
+            <p class="spec-desc">Self-healing urethane film plotted to factory contours with tucked edges around hoods, front fascias, mirrors, and rocker panels.</p>
+            <div class="spec-scope">Track Front Or Full Body</div>
+          </div>
+          <div class="spec-row">
+            <div>
+              <p class="spec-tag">Hydrophobic Bond</p>
+              <h3 class="spec-title">Infrared-Cured Ceramic Coating</h3>
+            </div>
+            <p class="spec-desc">Dual-layer SiO2 coating applied to paintwork, brake calipers, forged wheels, and exterior glass inside a climate-controlled bay.</p>
+            <div class="spec-scope">Paint, Glass And Wheels</div>
+          </div>
+          <div class="spec-row">
+            <div>
+              <p class="spec-tag">Optical Clarity</p>
+              <h3 class="spec-title">Windshield Protection Film And Glass Polish</h3>
+            </div>
+            <p class="spec-desc">Sacrificial exterior windshield film and hydrophobic glass sealing designed to reduce highway pitting and improve night rain visibility.</p>
+            <div class="spec-scope">Zero Distortion Optics</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="studio-work" class="dp-section" aria-labelledby="gallery-heading">
+      <div class="container">
+        <div class="dp-section-head">
+          <h2 id="gallery-heading" class="dp-h2">Bay Inspection And Finish Gallery</h2>
+          <p class="dp-sub">Close-range documentation from decontamination wash bays, wheel-off caliper coating, and final sunlight verification.</p>
+        </div>
+        <p class="photo-note">Sample Concept Photography: Editorial Automotive Reference Images Shown For Visual Direction Only.</p>
+        <div class="dp-gallery">
+          <figure class="dp-shot">
+            <img src="/webdesign/assets/img/automotive-glass/dark-g1.webp" alt="Luxury performance vehicles staged inside a modern wash and decontamination bay" width="640" height="480" loading="lazy">
+            <figcaption>
+              <strong>Decontamination Wash Bay</strong>
+              Iron fallout removal, pH-neutral foam bath, and deionized rinse prior to machine polishing.
+            </figcaption>
+          </figure>
+          <figure class="dp-shot">
+            <img src="/webdesign/assets/img/automotive-glass/dark-g2.webp" alt="Detailer applying ceramic surface prep spray across dark bodywork" width="640" height="480" loading="lazy">
+            <figcaption>
+              <strong>Panel Wipe And Ceramic Bonding</strong>
+              Isopropyl panel neutralization before high-solids ceramic layer application.
+            </figcaption>
+          </figure>
+          <figure class="dp-shot">
+            <img src="/webdesign/assets/img/automotive-glass/dark-g3.webp" alt="Close-up of a performance wheel receiving thorough barrel cleaning" width="640" height="480" loading="lazy">
+            <figcaption>
+              <strong>Wheel-Off Barrel And Caliper Coat</strong>
+              High-temperature ceramic shield protecting forged spokes and painted brake hardware.
+            </figcaption>
+          </figure>
+          <figure class="dp-shot">
+            <img src="/webdesign/assets/img/automotive-glass/dark-g4.webp" alt="Black grand tourer finished with deep mirror reflection on open road" width="640" height="480" loading="lazy">
+            <figcaption>
+              <strong>Final Daylight Inspection</strong>
+              Post-cure clarity check across horizontal panels, trim lines, and laminated glass.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="book-bay" class="dp-section" aria-labelledby="book-heading">
+      <div class="container dp-form-grid">
+        <div>
+          <h2 id="book-heading" class="dp-h2">Schedule A Bay Inspection</h2>
+          <p class="dp-sub" style="margin-top:14px;">Bring your vehicle in for a complimentary clear-coat micron reading and tailored protection scope. Call <a href="tel:+18329050570">832-905-0570</a> or send vehicle details below.</p>
+        </div>
+        <form class="dp-form" data-preview-form>
+          <div class="dp-field">
+            <label for="dp-name">Full Name</label>
+            <input id="dp-name" name="name" type="text" required placeholder="Alex Morgan">
+          </div>
+          <div class="dp-field">
+            <label for="dp-vehicle">Year, Make And Model</label>
+            <input id="dp-vehicle" name="vehicle" type="text" required placeholder="2025 Porsche 911 Carrera GTS">
+          </div>
+          <div class="dp-field">
+            <label for="dp-service">Primary Protection Focus</label>
+            <select id="dp-service" name="service">
+              <option>Paint Correction And Ceramic Coating</option>
+              <option>Full Front Paint Protection Film</option>
+              <option>Full Body Stealth Or Gloss PPF</option>
+              <option>Windshield Film And Glass Coating</option>
+            </select>
+          </div>
+          <button type="submit" class="dp-btn">Request Inspection Window</button>
+          <p class="preview-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Apex Coat Studio</p>
+          <p class="footer-note">Sample Dark Performance automotive detailing preview built by Riva Strategies, a digital marketing and web development firm.</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Automotive Styles</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/automotive-glass/">All 4 Styles</a></li>
+            <li><a href="/webdesign/automotive-glass/dark-performance/">Dark Performance</a></li>
+            <li><a href="/webdesign/automotive-glass/swiss-optics/">Swiss Optics</a></li>
+            <li><a href="/webdesign/automotive-glass/warm-heritage/">Warm Heritage</a></li>
+            <li><a href="/webdesign/automotive-glass/bold-fleet/">Bold Fleet</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Direct Contact</h2>
+          <ul class="footer-links">
+            <li><a href="tel:+18329050570">832-905-0570</a></li>
+            <li><a href="/webdesign/">Back To Design Menu</a></li>
+            <li><a href="https://rivastrategies.com">Riva Strategies</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+            <li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Dark Performance Style Preview (Noindex)</span>
+        <a class="built-by" href="https://rivastrategies.com">
+          <img src="/webdesign/assets/img/riva-logo-dark.webp" alt="Riva Strategies Logo" width="55" height="20" style="height:20px;width:auto;">
+          <span>Built By Riva Strategies</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="hosp-switcher-bar" aria-label="Automotive And Auto Glass Style Switcher">
+    <a class="hosp-switcher-link hosp-switcher-link--home" href="/webdesign/">Back To Design Menu</a>
+    <a class="hosp-switcher-link" href="/webdesign/automotive-glass/">All 4 Styles</a>
+    <a class="hosp-switcher-link" href="/webdesign/automotive-glass/dark-performance/" aria-current="page">Dark Performance</a>
+    <a class="hosp-switcher-link" href="/webdesign/automotive-glass/swiss-optics/">Swiss Optics</a>
+    <a class="hosp-switcher-link" href="/webdesign/automotive-glass/warm-heritage/">Warm Heritage</a>
+    <a class="hosp-switcher-link" href="/webdesign/automotive-glass/bold-fleet/">Bold Fleet</a>
+  </nav>
+
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+    <p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+    </div>
+  </aside>
+
+  <script src="/webdesign/assets/shared.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Alder And Vance Counsel | Swiss Counsel Law Firm Preview</title>
+  <meta name="description" content="Swiss Counsel corporate litigation and commercial law website direction by Riva Strategies. Quanova VANTREL 60/30/10 palette with interactive Matter Scope And Retainer Estimator.">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    :root {
+      --bg: #EBECEF;
+      --surface: #F7F8FA;
+      --ink: #23262B;
+      --ink-muted: #50555F;
+      --accent: #2F6BFF;
+      --accent-ink: #FFFFFF;
+      --line: rgba(35, 38, 43, 0.16);
+      --glass-bg: rgba(235, 236, 239, 0.9);
+      --glass-solid: #23262B;
+      --glass-solid-ink: #EBECEF;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Helvetica Neue", "Inter", system-ui, -apple-system, sans-serif;
+    }
+    .sw-header {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 0;
+    }
+    .sw-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .sw-brand {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      text-decoration: none;
+    }
+    .sw-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.875rem;
+      flex-wrap: wrap;
+    }
+    .sw-nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .sw-nav a:hover {
+      color: var(--ink);
+    }
+    .sw-hero {
+      padding: clamp(28px, 4vw, 56px) 0 clamp(32px, 4.5vw, 56px);
+      border-bottom: 1px solid var(--line);
+    }
+    .sw-hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(24px, 4vw, 48px);
+      align-items: center;
+    }
+    .sw-h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.85rem);
+      font-weight: 600;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      margin: 0 0 18px;
+      max-width: 14ch;
+    }
+    .sw-lead {
+      font-size: clamp(1rem, 1.35vw, 1.125rem);
+      color: var(--ink-muted);
+      margin: 0 0 24px;
+      max-width: 48ch;
+      line-height: 1.55;
+    }
+    .sw-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .sw-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 1px solid var(--accent);
+      cursor: pointer;
+    }
+    .sw-btn:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+    .sw-tel {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--ink);
+      text-decoration: none;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .sw-hero-media {
+      margin: 0;
+      border: 1px solid var(--line);
+      background: #23262B;
+      aspect-ratio: 14 / 9;
+      overflow: hidden;
+    }
+    .sw-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .sw-section {
+      padding: clamp(40px, 5.5vw, 72px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .sw-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+    .sw-h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2.3rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      margin: 0;
+    }
+    .sw-sub {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+    .sw-matrix {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+    .matrix-cell {
+      padding: 22px 18px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .matrix-cell h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+    }
+    .matrix-cell p {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+    /* Interactive Matter Scope Estimator */
+    .est-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .est-form {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 24px;
+      display: grid;
+      gap: 18px;
+    }
+    .est-field {
+      display: grid;
+      gap: 6px;
+    }
+    .est-field label {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink);
+    }
+    .est-field select {
+      min-height: 44px;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+    }
+    .est-output {
+      background: #23262B;
+      color: #EBECEF;
+      padding: 26px;
+      display: grid;
+      gap: 16px;
+    }
+    .est-out-title {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #A9B2C3;
+      margin: 0;
+    }
+    .est-retainer {
+      font-size: clamp(1.6rem, 3vw, 2.35rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      margin: 0;
+      color: #FFFFFF;
+    }
+    .est-rows {
+      display: grid;
+      gap: 10px;
+      border-top: 1px solid rgba(235, 236, 239, 0.16);
+      padding-top: 14px;
+      font-size: 0.9rem;
+    }
+    .est-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(235, 236, 239, 0.12);
+      padding-bottom: 8px;
+    }
+    .est-row span:first-child {
+      color: #B4BAC6;
+    }
+    .est-row strong {
+      text-align: right;
+      font-weight: 600;
+    }
+    .photo-note {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin: 0 0 18px;
+    }
+    .sw-gallery {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .sw-shot {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .sw-shot img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+    .sw-shot figcaption {
+      padding: 12px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+    .sw-shot figcaption strong {
+      display: block;
+      color: var(--ink);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .intake-form {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 22px;
+    }
+    .intake-form .est-field input {
+      min-height: 44px;
+      padding: 0 12px;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+    }
+    .intake-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+    .preview-status {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+    @media (max-width: 960px) {
+      .sw-hero-grid, .sw-head, .est-grid {
+        grid-template-columns: 1fr;
+      }
+      .sw-matrix, .sw-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .intake-form {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 560px) {
+      .sw-matrix, .sw-gallery {
+        gap: 10px;
+      }
+      .matrix-cell {
+        padding: 14px 12px;
+      }
+      .matrix-cell h3 {
+        font-size: 0.9rem;
+      }
+      .matrix-cell p {
+        font-size: 0.78rem;
+      }
+      .sw-shot figcaption {
+        padding: 9px;
+        font-size: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body class="has-hosp-switcher">
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <header class="sw-header">
+    <div class="container sw-header-inner">
+      <a class="sw-brand" href="/webdesign/legal-accounting/swiss-counsel/">Alder And Vance Counsel</a>
+      <nav class="sw-nav" aria-label="Primary Navigation">
+        <a href="#practices">Practice Areas</a>
+        <a href="#scope-estimator">Matter Estimator</a>
+        <a href="#chambers-gallery">Chambers</a>
+        <a href="#conflict-check">Conflict Check</a>
+        <a href="tel:+18329050570">832-905-0570</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="sw-hero">
+      <div class="container sw-hero-grid">
+        <div>
+          <h1 class="sw-h1">Commercial Litigation And Corporate Counsel</h1>
+          <p class="sw-lead">Trial-ready representation for Texas operating companies, boards, and founders navigating contract disputes, M&amp;A transactions, and regulatory defense.</p>
+          <div class="sw-actions">
+            <a class="sw-btn" href="#conflict-check">Request Conflict Check</a>
+            <a class="sw-tel" href="tel:+18329050570">Direct Desk: 832-905-0570</a>
+          </div>
+        </div>
+        <figure class="sw-hero-media">
+          <img src="/webdesign/assets/img/legal-accounting/swiss-hero.webp" alt="Corporate litigation boardroom with glass partitions and long conference table" width="1400" height="900" fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+
+    <section id="practices" class="sw-section" aria-labelledby="practices-heading">
+      <div class="container">
+        <div class="sw-head">
+          <h2 id="practices-heading" class="sw-h2">Core Practice Disciplines</h2>
+          <p class="sw-sub">Structured partner staffing on every docket, combining courtroom preparation with board-level commercial judgment.</p>
+        </div>
+        <div class="sw-matrix">
+          <article class="matrix-cell">
+            <h3>Commercial Litigation</h3>
+            <p>Breach of contract, partnership disputes, trade secret injunctions, and state or federal appellate representation.</p>
+          </article>
+          <article class="matrix-cell">
+            <h3>Mergers And Acquisitions</h3>
+            <p>Buy-side and sell-side asset purchase agreements, due diligence audits, and post-closing escrow governance.</p>
+          </article>
+          <article class="matrix-cell">
+            <h3>Outside General Counsel</h3>
+            <p>Fixed-cadence board advisory, vendor contract playbooks, and corporate governance documentation.</p>
+          </article>
+          <article class="matrix-cell">
+            <h3>Employment Defense</h3>
+            <p>Executive severance structuring, non-solicitation enforcement, and internal compliance investigations.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="scope-estimator" class="sw-section" aria-labelledby="estimator-heading">
+      <div class="container">
+        <div class="sw-head">
+          <h2 id="estimator-heading" class="sw-h2">Matter Scope And Retainer Estimator</h2>
+          <p class="sw-sub">Configure matter type, procedural complexity, and target schedule to review indicative counsel staffing and initial retainer bands.</p>
+        </div>
+        <div class="est-grid">
+          <div class="est-form">
+            <div class="est-field">
+              <label for="matter-type">Practice Discipline</label>
+              <select id="matter-type">
+                <option value="litigation">Commercial Litigation Defense Or Prosecution</option>
+                <option value="ma">Middle-Market M&amp;A Transaction</option>
+                <option value="ogc">Outside General Counsel Retainer</option>
+                <option value="employment">Executive And Employment Compliance</option>
+              </select>
+            </div>
+            <div class="est-field">
+              <label for="matter-complexity">Procedural Complexity</label>
+              <select id="matter-complexity">
+                <option value="standard">Focused Single-Entity Matter</option>
+                <option value="multi">Multi-Party Or Multi-Jurisdiction</option>
+                <option value="expedited">Emergency Injunction Or Accelerated Closing</option>
+              </select>
+            </div>
+            <div class="est-field">
+              <label for="matter-horizon">Engagement Horizon</label>
+              <select id="matter-horizon">
+                <option value="phase1">Initial Assessment And Strategy (30 Days)</option>
+                <option value="quarter">Active Quarterly Representation</option>
+                <option value="full">Full Docket Or Closing Cycle</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="est-output" aria-live="polite">
+            <p class="est-out-title">Indicative Engagement Profile</p>
+            <p id="est-band" class="est-retainer">$12,500 To $18,000</p>
+            <div class="est-rows">
+              <div class="est-row"><span>Lead Staffing</span><strong id="est-team">1 Litigation Partner, 1 Senior Associate</strong></div>
+              <div class="est-row"><span>First Deliverable</span><strong id="est-deliverable">Case Assessment Memorandum And Preservation Notice</strong></div>
+              <div class="est-row"><span>Conflict Clearance</span><strong id="est-clearance">Within 1 Business Day</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="chambers-gallery" class="sw-section" aria-labelledby="gallery-heading">
+      <div class="container">
+        <div class="sw-head">
+          <h2 id="gallery-heading" class="sw-h2">Houston Offices And Trial Rooms</h2>
+          <p class="sw-sub">Dedicated deposition suites, acoustic conference rooms, and secure document review rooms built for complex commercial dockets.</p>
+        </div>
+        <p class="photo-note">Sample Concept Photography: Editorial Architectural And Office Reference Images Shown For Visual Direction Only.</p>
+        <div class="sw-gallery">
+          <figure class="sw-shot">
+            <img src="/webdesign/assets/img/legal-accounting/swiss-g1.webp" alt="Glass-walled legal conference corridor in a modern office" width="640" height="480" loading="lazy">
+            <figcaption><strong>Deposition Corridor</strong>Private sound-isolated witness and mediation suites.</figcaption>
+          </figure>
+          <figure class="sw-shot">
+            <img src="/webdesign/assets/img/legal-accounting/swiss-g2.webp" alt="Modern commercial tower atrium with clean structural glass" width="640" height="480" loading="lazy">
+            <figcaption><strong>Client Reception Atrium</strong>Direct private elevator access for confidential board meetings.</figcaption>
+          </figure>
+          <figure class="sw-shot">
+            <img src="/webdesign/assets/img/legal-accounting/swiss-g3.webp" alt="Executive glass conference room arranged for legal counsel" width="640" height="480" loading="lazy">
+            <figcaption><strong>Deal Closing Room</strong>Dual-screen contract markup and virtual data room stations.</figcaption>
+          </figure>
+          <figure class="sw-shot">
+            <img src="/webdesign/assets/img/legal-accounting/swiss-g4.webp" alt="Contemporary commercial office tower exterior facade" width="640" height="480" loading="lazy">
+            <figcaption><strong>Gulf Coast Commercial Hub</strong>Minutes from federal and Harris County civil courthouses.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="conflict-check" class="sw-section" aria-labelledby="intake-heading">
+      <div class="container">
+        <div class="sw-head">
+          <h2 id="intake-heading" class="sw-h2">Initiate A Confidential Conflict Check</h2>
+          <p class="sw-sub">Submit party names and general matter category only. Do not send privileged documents prior to formal engagement.</p>
+        </div>
+        <form class="intake-form" data-preview-form>
+          <div class="est-field">
+            <label for="sw-name">Your Name</label>
+            <input id="sw-name" type="text" required placeholder="Jordan Smith">
+          </div>
+          <div class="est-field">
+            <label for="sw-company">Company Or Entity</label>
+            <input id="sw-company" type="text" required placeholder="Gulf Coast Holdings LLC">
+          </div>
+          <div class="est-field">
+            <label for="sw-email">Work Email</label>
+            <input id="sw-email" type="email" required placeholder="counsel@company.com">
+          </div>
+          <div class="intake-actions">
+            <button type="submit" class="sw-btn">Request Conflict Check</button>
+            <p class="preview-status" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Alder And Vance Counsel</p>
+          <p class="footer-note">Sample Swiss Counsel law firm preview built by Riva Strategies, a digital marketing and web development firm.</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Legal And Advisory Styles</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/legal-accounting/">All 4 Styles</a></li>
+            <li><a href="/webdesign/legal-accounting/swiss-counsel/">Swiss Counsel</a></li>
+            <li><a href="/webdesign/legal-accounting/obsidian-advisory/">Obsidian Advisory</a></li>
+            <li><a href="/webdesign/legal-accounting/heritage-chambers/">Heritage Chambers</a></li>
+            <li><a href="/webdesign/legal-accounting/modern-cpa/">Modern CPA</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Direct Contact</h2>
+          <ul class="footer-links">
+            <li><a href="tel:+18329050570">832-905-0570</a></li>
+            <li><a href="/webdesign/">Back To Design Menu</a></li>
+            <li><a href="https://rivastrategies.com">Riva Strategies</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+            <li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Swiss Counsel Style Preview (Noindex)</span>
+        <a class="built-by" href="https://rivastrategies.com">
+          <img src="/webdesign/assets/img/riva-logo-light.webp" alt="Riva Strategies Logo" width="55" height="20" style="height:20px;width:auto;">
+          <span>Built By Riva Strategies</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="hosp-switcher-bar" aria-label="Law, CPA And Financial Advisory Style Switcher">
+    <a class="hosp-switcher-link hosp-switcher-link--home" href="/webdesign/">Back To Design Menu</a>
+    <a class="hosp-switcher-link" href="/webdesign/legal-accounting/">All 4 Styles</a>
+    <a class="hosp-switcher-link" href="/webdesign/legal-accounting/swiss-counsel/" aria-current="page">Swiss Counsel</a>
+    <a class="hosp-switcher-link" href="/webdesign/legal-accounting/obsidian-advisory/">Obsidian Advisory</a>
+    <a class="hosp-switcher-link" href="/webdesign/legal-accounting/heritage-chambers/">Heritage Chambers</a>
+    <a class="hosp-switcher-link" href="/webdesign/legal-accounting/modern-cpa/">Modern CPA</a>
+  </nav>
+
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+    <p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+    </div>
+  </aside>
+
+  <script src="/webdesign/assets/shared.js" defer></script>
+  <script>
+    (() => {
+      const typeEl = document.getElementById("matter-type");
+      const compEl = document.getElementById("matter-complexity");
+      const horEl = document.getElementById("matter-horizon");
+      const bandEl = document.getElementById("est-band");
+      const teamEl = document.getElementById("est-team");
+      const delivEl = document.getElementById("est-deliverable");
+      const clearEl = document.getElementById("est-clearance");
+
+      const base = {
+        litigation: { lo: 12500, hi: 18000, team: "1 Litigation Partner, 1 Senior Associate", deliv: "Case Assessment Memorandum And Preservation Notice" },
+        ma: { lo: 18000, hi: 26000, team: "1 Corporate Partner, 1 Tax Counsel, 1 Associate", deliv: "LOI Review And Diligence Request Matrix" },
+        ogc: { lo: 6500, hi: 9500, team: "1 Dedicated Outside General Counsel Partner", deliv: "Contract Playbook And Governance Audit" },
+        employment: { lo: 8500, hi: 13000, team: "1 Employment Partner, 1 Compliance Associate", deliv: "Policy Risk Memo And Executive Agreement Review" }
+      };
+      const compMult = { standard: 1, multi: 1.45, expedited: 1.75 };
+      const horMult = { phase1: 1, quarter: 1.5, full: 2.2 };
+
+      const fmt = (n) => "$" + (Math.round(n / 500) * 500).toLocaleString("en-US");
+      const update = () => {
+        const b = base[typeEl.value] || base.litigation;
+        const m = (compMult[compEl.value] || 1) * (horMult[horEl.value] || 1);
+        bandEl.textContent = fmt(b.lo * m) + " To " + fmt(b.hi * m);
+        teamEl.textContent = b.team;
+        delivEl.textContent = b.deliv;
+        clearEl.textContent = compEl.value === "expedited" ? "Same-Day Priority Clearance" : "Within 1 Business Day";
+      };
+      [typeEl, compEl, horEl].forEach((el) => el.addEventListener("change", update));
+      update();
+    })();
+  </script>
+</body>
+</html>

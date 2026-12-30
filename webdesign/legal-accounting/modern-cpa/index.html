@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Clearwater CPA And Advisory | Modern CPA Preview</title>
+  <meta name="description" content="Modern CPA tax strategy, audit readiness, and fractional CFO website direction by Riva Strategies. Quanova Velora 60/30/10 palette with interactive Quarterly Tax Calendar Switcher.">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    :root {
+      --bg: #DCEEEF;
+      --surface: #F2F9FA;
+      --ink: #1F2E3D;
+      --ink-muted: #425567;
+      --accent: #FFB020;
+      --accent-ink: #111316;
+      --line: rgba(31, 46, 61, 0.16);
+      --glass-bg: rgba(31, 46, 61, 0.92);
+      --glass-solid: #1F2E3D;
+      --glass-solid-ink: #DCEEEF;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", "Helvetica Neue", system-ui, sans-serif;
+    }
+    .cpa-header {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: #1F2E3D;
+      color: #DCEEEF;
+      border-bottom: 1px solid rgba(220, 238, 239, 0.16);
+      padding: 16px 0;
+    }
+    .cpa-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .cpa-brand {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: #FFFFFF;
+    }
+    .cpa-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.875rem;
+      flex-wrap: wrap;
+    }
+    .cpa-nav a {
+      text-decoration: none;
+      color: #C4DBE0;
+      font-weight: 500;
+    }
+    .cpa-nav a:hover {
+      color: var(--accent);
+    }
+    .cpa-hero {
+      background: #1F2E3D;
+      color: #FFFFFF;
+      padding: clamp(28px, 4.5vw, 56px) 0 clamp(36px, 5vw, 64px);
+    }
+    .cpa-hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(24px, 4vw, 48px);
+      align-items: center;
+    }
+    .cpa-h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.7rem);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      margin: 0 0 18px;
+      max-width: 14ch;
+    }
+    .cpa-lead {
+      font-size: clamp(1rem, 1.35vw, 1.12rem);
+      color: #C6DCE0;
+      margin: 0 0 24px;
+      max-width: 48ch;
+      line-height: 1.55;
+    }
+    .cpa-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+    .cpa-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 1px solid var(--accent);
+      cursor: pointer;
+    }
+    .cpa-btn:hover {
+      background: #FFFFFF;
+      border-color: #FFFFFF;
+    }
+    .cpa-tel {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: #DCEEEF;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(220, 238, 239, 0.35);
+      padding-bottom: 2px;
+    }
+    .cpa-hero-media {
+      margin: 0;
+      border: 1px solid rgba(220, 238, 239, 0.22);
+      border-radius: 8px;
+      overflow: hidden;
+      background: #14202B;
+      aspect-ratio: 14 / 9;
+    }
+    .cpa-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .cpa-section {
+      padding: clamp(40px, 5.5vw, 72px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .cpa-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+    .cpa-h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2.3rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin: 0;
+    }
+    .cpa-sub {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+    .cpa-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .cpa-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--ink);
+      padding: 20px 18px;
+    }
+    .cpa-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0 0 8px;
+    }
+    .cpa-card p {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+    /* Interactive Quarterly Tax Calendar Switcher */
+    .cal-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .cal-tab {
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cal-tab[aria-selected="true"] {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+    .cal-quarters {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .cal-q {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 18px 16px;
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+    .cal-q-date {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--accent);
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      width: fit-content;
+    }
+    .cal-q h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin: 0;
+    }
+    .cal-q p {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      margin: 0;
+      line-height: 1.48;
+    }
+    .photo-note {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin: 0 0 18px;
+    }
+    .cpa-gallery {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .cpa-shot {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .cpa-shot img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+    .cpa-shot figcaption {
+      padding: 12px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+    .cpa-shot figcaption strong {
+      display: block;
+      color: var(--ink);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .cpa-form {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 22px;
+    }
+    .cpa-field {
+      display: grid;
+      gap: 6px;
+    }
+    .cpa-field label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .cpa-field input {
+      min-height: 44px;
+      padding: 0 12px;
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .cpa-form-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+    .cpa-form-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: 6px;
+      background: var(--ink);
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border: 1px solid var(--ink);
+      cursor: pointer;
+    }
+    .cpa-form-btn:hover {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+    .preview-status {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+    .hosp-switcher-bar {
+      background: rgba(242, 249, 250, 0.94);
+      color: var(--ink);
+    }
+    @media (max-width: 960px) {
+      .cpa-hero-grid, .cpa-head, .cpa-form {
+        grid-template-columns: 1fr;
+      }
+      .cpa-grid, .cal-quarters, .cpa-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 560px) {
+      .cpa-grid, .cal-quarters, .cpa-gallery {
+        gap: 10px;
+      }
+      .cpa-card, .cal-q {
+        padding: 13px 11px;
+      }
+      .cpa-card h3, .cal-q h3 { font-size: 0.9rem; }
+      .cpa-card p, .cal-q p { font-size: 0.77rem; }
+      .cpa-shot figcaption { padding: 9px; font-size: 0.74rem; }
+    }
+  </style>
+</head>
+<body class="has-hosp-switcher">
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <header class="cpa-header">
+    <div class="container cpa-header-inner">
+      <a class="cpa-brand" href="/webdesign/legal-accounting/modern-cpa/">Clearwater CPA And Advisory</a>
+      <nav class="cpa-nav" aria-label="Primary Navigation">
+        <a href="#services">Advisory Services</a>
+        <a href="#tax-calendar">Tax Calendar</a>
+        <a href="#practice-gallery">Advisory Team</a>
+        <a href="#strategy-review">Tax Review</a>
+        <a href="tel:+18329050570">832-905-0570</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="cpa-hero">
+      <div class="container cpa-hero-grid">
+        <div>
+          <h1 class="cpa-h1">Proactive Tax Strategy And Fractional CFO Advisory</h1>
+          <p class="cpa-lead">Year-round entity structuring, monthly financial close, and federal plus Texas franchise tax compliance for growing operating businesses.</p>
+          <div class="cpa-actions">
+            <a class="cpa-btn" href="#strategy-review">Book Tax Strategy Review</a>
+            <a class="cpa-tel" href="tel:+18329050570">CPA Desk: 832-905-0570</a>
+          </div>
+        </div>
+        <figure class="cpa-hero-media">
+          <img src="/webdesign/assets/img/legal-accounting/cpa-hero.webp" alt="Modern CPA desk with financial ledger and advisory laptop" width="1400" height="900" fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+
+    <section id="services" class="cpa-section" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="cpa-head">
+          <h2 id="services-heading" class="cpa-h2">Core Accounting And CFO Services</h2>
+          <p class="cpa-sub">Clean monthly books drive accurate quarterly projections, eliminating April surprises and lender friction.</p>
+        </div>
+        <div class="cpa-grid">
+          <article class="cpa-card">
+            <h3>Entity And Tax Strategy</h3>
+            <p>S-Corp reasonable compensation studies, pass-through entity elections, and multi-year depreciation planning.</p>
+          </article>
+          <article class="cpa-card">
+            <h3>Fractional CFO Oversight</h3>
+            <p>13-week cash flow forecasting, margin analysis by service line, and bank covenant reporting packages.</p>
+          </article>
+          <article class="cpa-card">
+            <h3>Audit Readiness</h3>
+            <p>GAAP accrual cleanup, revenue recognition documentation, and pre-diligence quality of earnings support.</p>
+          </article>
+          <article class="cpa-card">
+            <h3>Texas Franchise And SALT</h3>
+            <p>Texas Comptroller No-Tax-Due and EZ computation filings alongside multi-state nexus monitoring.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tax-calendar" class="cpa-section" aria-labelledby="calendar-heading">
+      <div class="container">
+        <div class="cpa-head">
+          <h2 id="calendar-heading" class="cpa-h2">Quarterly Tax And Compliance Calendar</h2>
+          <p class="cpa-sub">Select your entity structure to inspect key federal and Texas filing dates plus proactive CFO checkpoints.</p>
+        </div>
+        <div class="cal-tabs" role="tablist" aria-label="Entity Tax Structure">
+          <button type="button" class="cal-tab" role="tab" data-entity="scorp" aria-selected="true">S-Corp And Partnership</button>
+          <button type="button" class="cal-tab" role="tab" data-entity="ccorp" aria-selected="false">C-Corporation</button>
+          <button type="button" class="cal-tab" role="tab" data-entity="hnw" aria-selected="false">High-Net-Worth Individual</button>
+          <button type="button" class="cal-tab" role="tab" data-entity="multistate" aria-selected="false">Multi-State Operating Group</button>
+        </div>
+        <div id="cal-quarters" class="cal-quarters" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="practice-gallery" class="cpa-section" aria-labelledby="cpa-gallery-heading">
+      <div class="container">
+        <div class="cpa-head">
+          <h2 id="cpa-gallery-heading" class="cpa-h2">Collaborative Advisory Sessions</h2>
+          <p class="cpa-sub">Direct partner access during quarterly tax projections, lender reviews, and year-end close meetings.</p>
+        </div>
+        <p class="photo-note">Sample Concept Photography: Editorial Accounting And Advisory Reference Images Shown For Visual Direction Only.</p>
+        <div class="cpa-gallery">
+          <figure class="cpa-shot">
+            <img src="/webdesign/assets/img/legal-accounting/cpa-g1.webp" alt="Accounting advisory team reviewing quarterly tax workpapers together" width="640" height="480" loading="lazy">
+            <figcaption><strong>Quarterly Workpaper Review</strong>Line-by-line review of margin trends and deductions.</figcaption>
+          </figure>
+          <figure class="cpa-shot">
+            <img src="/webdesign/assets/img/legal-accounting/cpa-g2.webp" alt="Two advisors discussing financial projections in a bright meeting room" width="640" height="480" loading="lazy">
+            <figcaption><strong>CFO Cash Flow Briefing</strong>Rolling 13-week treasury and distribution modeling.</figcaption>
+          </figure>
+          <figure class="cpa-shot">
+            <img src="/webdesign/assets/img/legal-accounting/cpa-g3.webp" alt="Client and CPA reviewing year-end entity structuring documents" width="640" height="480" loading="lazy">
+            <figcaption><strong>Year-End Tax Structuring</strong>Equipment expensing and retirement contribution sizing.</figcaption>
+          </figure>
+          <figure class="cpa-shot">
+            <img src="/webdesign/assets/img/legal-accounting/cpa-g4.webp" alt="Financial analyst examining cloud accounting dashboard on laptop" width="640" height="480" loading="lazy">
+            <figcaption><strong>Monthly Cloud Close</strong>Standardized QuickBooks Online and ERP reconciliations.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="strategy-review" class="cpa-section" aria-labelledby="review-heading">
+      <div class="container">
+        <div class="cpa-head">
+          <h2 id="review-heading" class="cpa-h2">Book A Tax Strategy Review</h2>
+          <p class="hc-sub cpa-sub">Share your entity type and prior-year return status to schedule a focused 30-minute diagnostic with a CPA partner.</p>
+        </div>
+        <form class="cpa-form" data-preview-form>
+          <div class="cpa-field">
+            <label for="cpa-name">Your Name</label>
+            <input id="cpa-name" type="text" required placeholder="Jordan Smith">
+          </div>
+          <div class="cpa-field">
+            <label for="cpa-company">Business Name</label>
+            <input id="cpa-company" type="text" required placeholder="Bay Area Operating Co">
+          </div>
+          <div class="cpa-field">
+            <label for="cpa-email">Work Email</label>
+            <input id="cpa-email" type="email" required placeholder="finance@company.com">
+          </div>
+          <div class="cpa-form-actions">
+            <button type="submit" class="cpa-form-btn">Book Tax Strategy Review</button>
+            <p class="preview-status" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Clearwater CPA And Advisory</p>
+          <p class="footer-note">Sample Modern CPA preview built by Riva Strategies, a digital marketing and web development firm.</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Legal And Advisory Styles</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/legal-accounting/">All 4 Styles</a></li>
+            <li><a href="/webdesign/legal-accounting/swiss-counsel/">Swiss Counsel</a></li>
+            <li><a href="/webdesign/legal-accounting/obsidian-advisory/">Obsidian Advisory</a></li>
+            <li><a href="/webdesign/legal-accounting/heritage-chambers/">Heritage Chambers</a></li>
+            <li><a href="/webdesign/legal-accounting/modern-cpa/">Modern CPA</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Direct Contact</h2>
+          <ul class="footer-links">
+            <li><a href="tel:+18329050570">832-905-0570</a></li>
+            <li><a href="/webdesign/">Back To Design Menu</a></li>
+            <li><a href="https://rivastrategies.com">Riva Strategies</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+            <li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Modern CPA Style Preview (Noindex)</span>
+        <a class="built-by" href="https://rivastrategies.com">
+          <img src="/webdesign/assets/img/riva-logo-light.webp" alt="Riva Strategies Logo" width="55" height="20" style="height:20px;width:auto;">
+          <span>Built By Riva Strategies</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="hosp-switcher-bar" aria-label="Law, CPA And Financial Advisory Style Switcher">
+    <a class="hosp-switcher-link hosp-switcher-link--home" href="/webdesign/">Back To Design Menu</a>
+    <a class="hosp-switcher-link" href="/webdesign/legal-accounting/">All 4 Styles</a>
+    <a class="hosp-switcher-link" href="/webdesign/legal-accounting/swiss-counsel/">Swiss Counsel</a>
+    <a class="hosp-switcher-link" href="/webdesign/legal-accounting/obsidian-advisory/">Obsidian Advisory</a>
+    <a class="hosp-switcher-link" href="/webdesign/legal-accounting/heritage-chambers/">Heritage Chambers</a>
+    <a class="hosp-switcher-link" href="/webdesign/legal-accounting/modern-cpa/" aria-current="page">Modern CPA</a>
+  </nav>
+
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+    <p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+    </div>
+  </aside>
+
+  <script src="/webdesign/assets/shared.js" defer></script>
+  <script>
+    (() => {
+      const schedules = {
+        scorp: [
+          { q: "Q1: Mar 15", title: "Forms 1120-S And 1065 Due", desc: "Issue Schedule K-1s to shareholders or file Form 7004 six-month extension and finalize W-2 officer payroll audit." },
+          { q: "Q2: May 15", title: "Texas Franchise Tax Filing", desc: "Submit Texas Comptroller Public Information Report and franchise return alongside Q2 estimated safe-harbor check." },
+          { q: "Q3: Sep 15", title: "Extended Pass-Through Deadline", desc: "Finalize extended S-Corp and partnership returns, review YTD profit margin, and calibrate Q3 owner estimates." },
+          { q: "Q4: Dec 15", title: "Year-End Tax Projection", desc: "Lock in Section 179 purchases, Solo 401(k) or SEP funding targets, and Q4 officer bonus withholding." }
+        ],
+        ccorp: [
+          { q: "Q1: Jan 31", title: "1099-NEC And W-2 Filings", desc: "Complete contractor and payroll filings, reconcile prior-year accrual cutoffs, and prepare audit workpapers." },
+          { q: "Q2: Apr 15", title: "Form 1120 And Q1 Estimate", desc: "File calendar-year corporate return or Form 7004 extension and remit first corporate estimated payment." },
+          { q: "Q3: Sep 15", title: "Q3 Corporate Installment", desc: "Review annualized income installment method, R&D credit documentation, and intercompany management fees." },
+          { q: "Q4: Dec 15", title: "Q4 Estimate And Board Minutes", desc: "Remit final corporate estimate, document dividend or retained earnings resolutions, and close fixed-asset ledger." }
+        ],
+        hnw: [
+          { q: "Q1: Jan 15", title: "Prior-Year Q4 Estimate", desc: "Finalize Q4 federal estimated payment and aggregate brokerage 1099-DIV, 1099-B, and private K-1 trackers." },
+          { q: "Q2: Apr 15", title: "Form 1040 And Q1 Estimate", desc: "File individual return or Form 4868 extension with balance due, plus IRA and HSA contribution verification." },
+          { q: "Q3: Sep 15", title: "Q3 Estimate And Capital Gains", desc: "Audit realized capital gains, harvest offsetting tax losses, and review municipal bond income projections." },
+          { q: "Q4: Dec 31", title: "Charitable And Gift Cutoff", desc: "Complete donor-advised fund stock transfers, annual exclusion gifts, and Roth conversion bracket sizing." }
+        ],
+        multistate: [
+          { q: "Q1: Mar 15", title: "Economic Nexus Audit", desc: "Evaluate trailing 12-month sales and payroll thresholds across operating states for sales and income tax." },
+          { q: "Q2: May 15", title: "Texas And State Apportionment", desc: "File Texas Franchise Tax and state composite or pass-through entity tax (PTET) elections by state deadline." },
+          { q: "Q3: Sep 15", title: "Consolidated Mid-Year Close", desc: "Eliminate intercompany balances, validate state estimated vouchers, and benchmark EBITDA by division." },
+          { q: "Q4: Dec 15", title: "PTET Payment Execution", desc: "Remit state pass-through entity tax before Dec 31 to preserve federal deduction timing for partners." }
+        ]
+      };
+
+      const tabs = document.querySelectorAll(".cal-tab");
+      const out = document.getElementById("cal-quarters");
+
+      const render = (key) => {
+        const list = schedules[key] || schedules.scorp;
+        out.innerHTML = "";
+        list.forEach((item) => {
+          const art = document.createElement("article");
+          art.className = "cal-q";
+          art.innerHTML = "<span class='cal-q-date'></span><h3></h3><p></p>";
+          art.querySelector(".cal-q-date").textContent = item.q;
+          art.querySelector("h3").textContent = item.title;
+          art.querySelector("p").textContent = item.desc;
+          out.appendChild(art);
+        });
+        tabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.entity === key)));
+      };
+
+      tabs.forEach((t) => t.addEventListener("click", () => render(t.dataset.entity)));
+      render("scorp");
+    })();
+  </script>
+</body>
+</html>

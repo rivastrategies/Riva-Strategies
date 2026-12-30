@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Solis Raw Bar And Oyster House | Coastal Minimal Hospitality Sample By Riva Strategies</title>
+  <meta name="description" content="Crisp Coastal Minimal hospitality website sample concept by Riva Strategies featuring gallery white, deep sea-slate, sea-glass teal accent, Swiss grid typography, and a live Raw Bar And Oyster Board filter.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    :root {
+      --bg: #F9FBFA;
+      --ink: #13262F;
+      --ink-strong: #0B1920;
+      --ink-muted: #4A606B;
+      --surface-alt: #EFF4F3;
+      --accent: #0A756E;
+      --accent-ink: #F9FBFA;
+      --line: rgba(19, 38, 47, 0.14);
+      --line-strong: rgba(19, 38, 47, 0.28);
+      --glass-bg: rgba(249, 251, 250, 0.88);
+      --glass-solid: #EFF4F3;
+      --glass-solid-ink: #13262F;
+      --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+      --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+    }
+
+    /* Swiss Architectural Header */
+    .cm-header {
+      border-bottom: 1px solid var(--line);
+      padding: 16px 0;
+    }
+    .cm-header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .cm-brand {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink-strong);
+    }
+    .cm-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.85rem;
+    }
+    .cm-nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+    }
+    .cm-nav a:hover {
+      color: var(--accent);
+    }
+
+    /* Architectural Gallery Hero (60% Open Canvas) */
+    .cm-hero {
+      padding: clamp(64px, 9vw, 128px) 0 clamp(56px, 7vw, 96px);
+      border-bottom: 1px solid var(--line);
+    }
+    .cm-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.4rem, 10vw, 8.8rem);
+      font-weight: 400;
+      line-height: 0.9;
+      letter-spacing: -0.045em;
+      margin: 0 0 clamp(32px, 5vw, 56px);
+      color: var(--ink-strong);
+      text-wrap: balance;
+    }
+    .cm-hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: clamp(28px, 5vw, 72px);
+      align-items: end;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+      margin-bottom: clamp(40px, 6vw, 72px);
+    }
+    .cm-lead {
+      font-size: clamp(1.02rem, 1.35vw, 1.18rem);
+      line-height: 1.6;
+      color: var(--ink-muted);
+      max-width: 48ch;
+      margin: 0;
+    }
+    .cm-dock-wrap {
+      display: flex;
+      justify-content: flex-end;
+    }
+    .cm-photo-block {
+      margin: 0;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+    }
+    .cm-photo-block img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .cm-photo-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 16px;
+      border-top: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* Section Grid */
+    .cm-section {
+      padding: clamp(64px, 8vw, 112px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .cm-section--alt {
+      background: var(--surface-alt);
+    }
+    .cm-section-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: end;
+      margin-bottom: clamp(32px, 4vw, 48px);
+    }
+    .cm-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      margin: 0;
+      color: var(--ink-strong);
+      text-wrap: balance;
+    }
+    .cm-sub {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      max-width: 50ch;
+    }
+
+    /* Live Raw Bar And Oyster Board */
+    .board-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line-strong);
+    }
+    .board-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .board-filter-btn {
+      min-height: 40px;
+      padding: 0 16px;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .board-filter-btn:hover {
+      border-color: var(--accent);
+    }
+    .board-filter-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+    .board-count {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+    .board-ledger {
+      width: 100%;
+    }
+    .board-row {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1.6fr 0.9fr 0.7fr;
+      gap: 16px;
+      align-items: center;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.92rem;
+    }
+    .board-row--head {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line-strong);
+    }
+    .board-row[hidden] {
+      display: none;
+    }
+    .board-name {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 500;
+      color: var(--ink-strong);
+    }
+    .board-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .board-price {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      text-align: right;
+      color: var(--ink-strong);
+    }
+
+    /* Coastal Menu Columns */
+    .cm-menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(28px, 5vw, 72px);
+    }
+    .cm-menu-col h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line-strong);
+    }
+    .cm-menu-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 18px;
+    }
+    .cm-menu-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4px 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .cm-item-name {
+      font-weight: 500;
+      color: var(--ink-strong);
+    }
+    .cm-item-note {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent);
+    }
+    .cm-item-desc {
+      grid-column: 1 / -1;
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    /* Architecture & Sourcing Strip */
+    .cm-spec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+    }
+    .cm-spec-cell {
+      padding: 28px 24px;
+      border-right: 1px solid var(--line);
+    }
+    .cm-spec-cell:first-child {
+      padding-left: 0;
+    }
+    .cm-spec-cell:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+    .cm-spec-cell h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin: 0 0 10px;
+      color: var(--ink-strong);
+    }
+    .cm-spec-cell p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    /* Reservations & Reviews */
+    .cm-split {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: clamp(28px, 5vw, 72px);
+      align-items: start;
+    }
+    .cm-form {
+      display: grid;
+      gap: 16px;
+    }
+    .cm-field {
+      display: grid;
+      gap: 6px;
+    }
+    .cm-field label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+    .cm-field input {
+      min-height: 46px;
+      padding: 0 14px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      color: var(--ink-strong);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    .preview-status {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--accent);
+      min-height: 1.2em;
+    }
+    .cm-review-rows {
+      border-top: 1px solid var(--line-strong);
+    }
+    .cm-review-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+      align-items: baseline;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .cm-review-row p {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--ink-strong);
+    }
+    .cm-review-meta {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      text-align: right;
+    }
+
+    @media (max-width: 960px) {
+      .cm-hero-grid,
+      .cm-section-head,
+      .cm-menu-grid,
+      .cm-spec-grid,
+      .cm-split,
+      .cm-review-row {
+        grid-template-columns: 1fr;
+      }
+      .cm-dock-wrap {
+        justify-content: flex-start;
+      }
+      .cm-spec-cell {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        padding: 22px 0;
+      }
+      .cm-spec-cell:last-child {
+        border-bottom: none;
+      }
+      .board-row--head {
+        display: none;
+      }
+      .board-row {
+        grid-template-columns: 1fr auto;
+        gap: 6px 12px;
+      }
+      .board-profile {
+        grid-column: 1 / -1;
+        color: var(--ink-muted);
+        font-size: 0.86rem;
+      }
+      .cm-review-meta {
+        text-align: left;
+      }
+    }
+    @media (max-width: 720px) {
+      .cm-header-inner {
+        flex-wrap: wrap;
+      }
+      .cm-nav {
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+    }
+
+    .cm-photo-note {
+      margin: 14px 0 0;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+    .cm-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--border);
+      border-left: 1px solid var(--border);
+      margin: 26px 0 44px;
+    }
+    .cm-photo-card {
+      margin: 0;
+      padding: 14px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg, #FFFFFF);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .cm-photo-frame {
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      background: var(--surface-alt);
+    }
+    .cm-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cm-photo-card:hover .cm-photo-frame img {
+      transform: scale(1.035);
+    }
+    .cm-photo-cap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .cm-photo-meta {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .cm-photo-title {
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    @media (max-width: 900px) {
+      .cm-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cm-photo-frame img { transition: none; }
+      .cm-photo-card:hover .cm-photo-frame img { transform: none; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Solis Raw Bar And Oyster House (Sample Concept)",
+    "servesCuisine": "Coastal Seafood, Raw Bar, And Elevated Brunch",
+    "telephone": "+1-832-905-0570",
+    "description": "Crisp Coastal Minimal hospitality website sample concept built by Riva Strategies."
+  }
+  </script>
+</head>
+<body class="has-hosp-switcher">
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <header class="cm-header">
+    <div class="container cm-header-inner">
+      <a class="cm-brand" href="/webdesign/hospitality/coastal-minimal/">Solis Raw Bar</a>
+      <nav class="cm-nav" aria-label="Primary Navigation">
+        <a href="#oyster-board">Oyster Board</a>
+        <a href="#coastal-menu">Menu</a>
+        <a href="#sourcing">Sourcing</a>
+        <a href="#reservations">Reservations</a>
+        <a href="/webdesign/reviews/">Reviews</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="cm-hero">
+      <div class="container">
+        <h1 class="cm-title">Solis Raw Bar</h1>
+        <div class="cm-hero-grid">
+          <p class="cm-lead">Daylight-filled limestone counter, cold-water oysters shucked to order, and crisp coastal brunch. Sample Concept demonstrating Riva Strategies Crisp Coastal Minimal architectural grid.</p>
+          <div class="cm-dock-wrap">
+            <div class="glass-dock" role="group" aria-label="Primary Actions">
+              <a class="dock-btn dock-btn--primary" href="#reservations">Book The Raw Bar</a>
+              <a class="dock-btn dock-btn--ghost" href="#oyster-board">Live Oyster Board</a>
+            </div>
+          </div>
+        </div>
+
+        <figure class="cm-photo-block">
+          <img src="/webdesign/assets/img/hospitality-coastal-minimal.webp" width="1200" height="675" alt="Bright minimalist coastal raw bar interior with whitewashed plaster walls, pale limestone counter, light oak stools, and natural morning daylight" fetchpriority="high" decoding="async">
+          <figcaption class="cm-photo-meta">
+            <span>Crisp Coastal Minimal: 60% Gallery White #F9FBFA, 30% Deep Sea-Slate #13262F, 10% Sea-Glass Teal #0A756E</span>
+            <span>Sample Concept Visual: Live Builds Always Use Real Photography From Your Venue</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="cm-section cm-section--alt" id="oyster-board" aria-labelledby="board-heading">
+      <div class="container">
+        <div class="cm-section-head">
+          <h2 id="board-heading" class="cm-heading">Daily Raw Bar And Oyster Board</h2>
+          <p class="cm-sub">Filter live by coast, chilled crudo, or dietary preference. Built with pure semantic HTML and zero bloat so guests check today's shuck list instantaneously on mobile.</p>
+        </div>
+
+        <div class="board-toolbar">
+          <div class="board-filters" role="group" aria-label="Filter Raw Bar Selections">
+            <button type="button" class="board-filter-btn" data-board-filter="all" aria-pressed="true">All Selections</button>
+            <button type="button" class="board-filter-btn" data-board-filter="east" aria-pressed="false">East Coast</button>
+            <button type="button" class="board-filter-btn" data-board-filter="gulf-west" aria-pressed="false">Gulf And West</button>
+            <button type="button" class="board-filter-btn" data-board-filter="crudo" aria-pressed="false">Crudo And Chilled</button>
+            <button type="button" class="board-filter-btn" data-board-filter="gf" aria-pressed="false">Gluten-Free</button>
+          </div>
+          <span class="board-count" id="board-count" aria-live="polite">Showing 6 Of 6 Selections</span>
+        </div>
+
+        <div class="board-ledger" role="region" aria-label="Raw Bar Ledger">
+          <div class="board-row board-row--head" aria-hidden="true">
+            <span>Selection</span>
+            <span>Origin</span>
+            <span>Salinity And Finish</span>
+            <span>Dietary</span>
+            <span style="text-align:right;">Market</span>
+          </div>
+          <div class="board-row" data-tags="east gf">
+            <span class="board-name">Blue Point Oysters</span>
+            <span>Long Island Sound</span>
+            <span class="board-profile">Medium brine, clean mineral snap, sweet finish</span>
+            <span class="board-tag">Gluten-Free</span>
+            <span class="board-price">Half / Full</span>
+          </div>
+          <div class="board-row" data-tags="east gf">
+            <span class="board-name">Wellfleet Selects</span>
+            <span>Cape Cod, MA</span>
+            <span class="board-profile">Crisp high salinity, plump meat, bright sea-spray finish</span>
+            <span class="board-tag">Gluten-Free</span>
+            <span class="board-price">Half / Full</span>
+          </div>
+          <div class="board-row" data-tags="gulf-west gf">
+            <span class="board-name">Kusshi Cold-Water</span>
+            <span>British Columbia</span>
+            <span class="board-profile">Deep cup, delicate cucumber sweetness, mild brine</span>
+            <span class="board-tag">Gluten-Free</span>
+            <span class="board-price">Half / Full</span>
+          </div>
+          <div class="board-row" data-tags="gulf-west gf">
+            <span class="board-name">Galveston Bay Selects</span>
+            <span>Texas Gulf Coast</span>
+            <span class="board-profile">Savory coastal mineral depth, buttery texture</span>
+            <span class="board-tag">Gluten-Free</span>
+            <span class="board-price">Half / Full</span>
+          </div>
+          <div class="board-row" data-tags="crudo gf">
+            <span class="board-name">Yellowtail Crudo</span>
+            <span>Chilled Raw Bar</span>
+            <span class="board-profile">White soy citrus, shaved fennel, green chili oil, sea salt</span>
+            <span class="board-tag">Gluten-Free</span>
+            <span class="board-price">Chilled Plate</span>
+          </div>
+          <div class="board-row" data-tags="crudo">
+            <span class="board-name">Chilled Gulf Shrimp And Toast</span>
+            <span>Chilled Raw Bar</span>
+            <span class="board-profile">Poached in court bouillon, preserved lemon aioli, grilled brioche</span>
+            <span class="board-tag">Raw Bar</span>
+            <span class="board-price">Chilled Plate</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cm-section" id="coastal-menu" aria-labelledby="cm-menu-heading">
+      <div class="container">
+        <div class="cm-section-head">
+          <h2 id="cm-menu-heading" class="cm-heading">Daylight Brunch And Evening Table</h2>
+          <p class="cm-sub">Clean two-column Swiss menu architecture tailored for seafood concepts, coastal bistros, wine cafés, and elevated weekend brunch venues.</p>
+          <p class="cm-photo-note">Sample concept dish photography shown for layout preview. Live restaurant builds swap in real photography from your own kitchen.</p>
+        </div>
+
+        <div class="cm-photo-grid" aria-label="Featured Raw Bar And Coastal Plates">
+          <figure class="cm-photo-card">
+            <div class="cm-photo-frame">
+              <img src="/webdesign/assets/img/menu/solis-oysters.webp" width="640" height="480" loading="lazy" decoding="async" alt="Fresh Oysters On Ice served on a chilled metal platter with lemon wedges and mignonette">
+            </div>
+            <figcaption class="cm-photo-cap">
+              <span class="cm-photo-meta">01 / Raw Bar</span>
+              <span class="cm-photo-title">Fresh Oysters On Ice</span>
+            </figcaption>
+          </figure>
+          <figure class="cm-photo-card">
+            <div class="cm-photo-frame">
+              <img src="/webdesign/assets/img/menu/solis-branzino.webp" width="640" height="480" loading="lazy" decoding="async" alt="Whole Grilled Branzino served with charred lemon and fresh coastal herbs">
+            </div>
+            <figcaption class="cm-photo-cap">
+              <span class="cm-photo-meta">02 / Daily Catch</span>
+              <span class="cm-photo-title">Whole Grilled Branzino</span>
+            </figcaption>
+          </figure>
+          <figure class="cm-photo-card">
+            <div class="cm-photo-frame">
+              <img src="/webdesign/assets/img/menu/solis-scallops.webp" width="640" height="480" loading="lazy" decoding="async" alt="Seared Sea Scallops presented on natural scallop shells with golden crust">
+            </div>
+            <figcaption class="cm-photo-cap">
+              <span class="cm-photo-meta">03 / Seasonal</span>
+              <span class="cm-photo-title">Seared Sea Scallops</span>
+            </figcaption>
+          </figure>
+          <figure class="cm-photo-card">
+            <div class="cm-photo-frame">
+              <img src="/webdesign/assets/img/menu/solis-spritz.webp" width="640" height="480" loading="lazy" decoding="async" alt="Coastal Bergamot Spritz poured over clear ice with fresh citrus slice in bright daylight">
+            </div>
+            <figcaption class="cm-photo-cap">
+              <span class="cm-photo-meta">04 / Spritz Bar</span>
+              <span class="cm-photo-title">Coastal Bergamot Spritz</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="cm-menu-grid">
+          <div class="cm-menu-col">
+            <h3>Coastal Mains And Wood Grill</h3>
+            <ul class="cm-menu-list">
+              <li class="cm-menu-item">
+                <span class="cm-item-name">Whole Grilled Branzino</span>
+                <span class="cm-item-note">Daily Catch</span>
+                <p class="cm-item-desc">Sample dish slot: charred Meyer lemon, caperberry olive oil, and herb salad.</p>
+              </li>
+              <li class="cm-menu-item">
+                <span class="cm-item-name">Seared Sea Scallops</span>
+                <span class="cm-item-note">Seasonal</span>
+                <p class="cm-item-desc">Sample dish slot: sweet corn velouté, crisp shallots, and micro basil.</p>
+              </li>
+              <li class="cm-menu-item">
+                <span class="cm-item-name">Lobster Roll On Warm Brioche</span>
+                <span class="cm-item-note">Lunch And Brunch</span>
+                <p class="cm-item-desc">Sample dish slot: drawn lemon butter, chives, and sea-salt kettle chips.</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="cm-menu-col">
+            <h3>Crisp Whites And Spritz Bar</h3>
+            <ul class="cm-menu-list">
+              <li class="cm-menu-item">
+                <span class="cm-item-name">Muscadet Sèvre Et Maine</span>
+                <span class="cm-item-note">By The Glass</span>
+                <p class="cm-item-desc">Sample pour slot: electric salinity and green apple built specifically for raw oysters.</p>
+              </li>
+              <li class="cm-menu-item">
+                <span class="cm-item-name">Coastal Bergamot Spritz</span>
+                <span class="cm-item-note">House Bar</span>
+                <p class="cm-item-desc">Sample cocktail slot: Italian bergamot liqueur, dry prosecco, soda, and rosemary.</p>
+              </li>
+              <li class="cm-menu-item">
+                <span class="cm-item-name">Zero-Proof Sea-Salt Grapefruit Tonic</span>
+                <span class="cm-item-note">Zero-Proof</span>
+                <p class="cm-item-desc">Sample cocktail slot: fresh ruby grapefruit, botanical tonic, and smoked sea salt rim.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cm-section cm-section--alt" id="sourcing" aria-labelledby="sourcing-heading">
+      <div class="container">
+        <div class="cm-section-head">
+          <h2 id="sourcing-heading" class="cm-heading">Architecture And Daily Sourcing</h2>
+          <p class="cm-sub">Sample venue story slot highlighting clean architectural framing, abundant negative space, and transparent farm-to-coast sourcing.</p>
+        </div>
+
+        <div class="cm-spec-grid">
+          <div class="cm-spec-cell">
+            <h3>Daily Tide Sourcing</h3>
+            <p>Sample story slot: Cold-water and Gulf harvests received daily so the raw bar board reflects what arrived that morning.</p>
+          </div>
+          <div class="cm-spec-cell">
+            <h3>Limestone Counter</h3>
+            <p>Sample story slot: Twelve walk-in seats along the honed stone bar for solo lunches, champagne hours, and chef interaction.</p>
+          </div>
+          <div class="cm-spec-cell">
+            <h3>Daylight To Dusk</h3>
+            <p>Sample story slot: Bright architectural brunch service transitioning naturally into an intimate candlelit seafood supper.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cm-section" id="reservations" aria-labelledby="cm-res-heading">
+      <div class="container">
+        <div class="cm-split">
+          <div>
+            <h2 id="cm-res-heading" class="cm-heading">Counter Seats And Private Patio</h2>
+            <p class="cm-sub" style="margin-top:14px;">Book the main dining room, request raw bar counter seating, or inquire about daytime bridal luncheons and sunset patio buyouts. Sample line: <a href="tel:+18329050570">832-905-0570</a>.</p>
+          </div>
+          <form class="cm-form" data-preview-form>
+            <div class="cm-field">
+              <label for="cm-name">Guest Name</label>
+              <input id="cm-name" name="name" type="text" placeholder="Jordan Smith" required>
+            </div>
+            <div class="cm-field">
+              <label for="cm-date">Preferred Service And Guest Count</label>
+              <input id="cm-date" name="details" type="text" placeholder="Sunday Brunch, 4 Guests" required>
+            </div>
+            <div>
+              <button class="dock-btn dock-btn--primary" type="submit">Request Table Or Event</button>
+              <div class="preview-status" role="status" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="cm-section cm-section--alt" id="guest-reviews" aria-labelledby="cm-rev-heading">
+      <div class="container">
+        <div class="cm-section-head">
+          <h2 id="cm-rev-heading" class="cm-heading">Verified Guest Reviews</h2>
+          <p class="cm-sub">Sample Concept layout: Production builds connect directly to verified guest testimonials and the dedicated <a href="/webdesign/reviews/">/reviews/</a> archive.</p>
+        </div>
+        <div class="cm-review-rows">
+          <div class="cm-review-row">
+            <p>"Verified guest review slot highlighting fresh oyster selection, bright sunlit counter design, and crisp coastal wines."</p>
+            <span class="cm-review-meta">Verified Google Review Slot</span>
+          </div>
+          <div class="cm-review-row">
+            <p>"Verified guest review slot highlighting weekend brunch pacing, attentive staff, and effortless dietary filtering."</p>
+            <span class="cm-review-meta">Verified Resy Review Slot</span>
+          </div>
+          <div class="cm-review-row">
+            <p>"Verified guest review slot highlighting private patio luncheon hosting and chilled raw bar towers."</p>
+            <span class="cm-review-meta">Verified Guest Feedback Slot</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Solis Raw Bar And Oyster House</p>
+          <p class="footer-note">Crisp Coastal Minimal Sample Concept built by Riva Strategies (60% #F9FBFA, 30% #13262F, 10% #0A756E).</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Explore</h2>
+          <ul class="footer-links">
+            <li><a href="#oyster-board">Oyster Board</a></li>
+            <li><a href="#coastal-menu">Brunch And Dinner</a></li>
+            <li><a href="#sourcing">Sourcing</a></li>
+            <li><a href="#reservations">Reservations</a></li>
+            <li><a href="/webdesign/hospitality/">All 4 Hospitality Styles</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Pre-Wired Routes</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/reviews/">Verified Reviews Route</a></li>
+            <li><a href="/webdesign/press/">Press Releases Route</a></li>
+            <li><a href="tel:+18329050570">832-905-0570</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+            <li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Sample Hospitality Concept: Crisp Coastal Minimal (Noindex Preview)</span>
+        <a class="built-by" href="https://rivastrategies.com">
+          <span class="built-by-mark" aria-hidden="true">R</span>
+          <span>Built By Riva Strategies</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="hosp-switcher-bar" aria-label="Hospitality Style Switcher">
+    <a class="hosp-switcher-link hosp-switcher-link--home" href="/webdesign/hospitality/">All 4 Styles</a>
+    <a class="hosp-switcher-link" href="/webdesign/hospitality/dark-editorial/">01 Dark Editorial</a>
+    <a class="hosp-switcher-link" href="/webdesign/hospitality/warm-heritage/">02 Warm Heritage</a>
+    <a class="hosp-switcher-link" href="/webdesign/hospitality/coastal-minimal/" aria-current="page">03 Coastal Minimal</a>
+    <a class="hosp-switcher-link" href="/webdesign/hospitality/bold-graphic/">04 Bold Graphic</a>
+    <a class="hosp-switcher-link" href="/webdesign/">Design Menu</a>
+  </nav>
+
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+    <p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+    </div>
+  </aside>
+
+  <script src="/webdesign/assets/shared.js" defer></script>
+  <script>
+    (() => {
+      const buttons = document.querySelectorAll("[data-board-filter]");
+      const rows = document.querySelectorAll(".board-row[data-tags]");
+      const countEl = document.getElementById("board-count");
+
+      const applyFilter = (key) => {
+        let visible = 0;
+        rows.forEach((row) => {
+          const tags = (row.getAttribute("data-tags") || "").split(" ");
+          const match = key === "all" || tags.includes(key);
+          row.hidden = !match;
+          if (match) visible += 1;
+        });
+        if (countEl) {
+          countEl.textContent = "Showing " + visible + " Of " + rows.length + " Selections";
+        }
+        buttons.forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.getAttribute("data-board-filter") === key));
+        });
+      };
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => applyFilter(btn.getAttribute("data-board-filter")));
+      });
+    })();
+  </script>
+</body>
+</html>

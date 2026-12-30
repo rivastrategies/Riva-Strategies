@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Kuro Table And Bar | Dark Moody Editorial Hospitality Sample By Riva Strategies</title>
+  <meta name="description" content="Dark Moody Editorial hospitality website sample concept using Quanova Group 23 UMAVO Ramen palette with full-bleed atmospheric hero, Transition As Scroll editorial pacing, and Prep Table To Plated Dish touchable surface.">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    :root {
+      --bg: #1B1A1D;
+      --ink: #CBD5DE;
+      --ink-strong: #F0F4F8;
+      --ink-muted: #9AA5B1;
+      --surface-alt: #232226;
+      --accent: #F23A1E;
+      --accent-ink: #0B0A0C;
+      --line: rgba(203, 213, 222, 0.16);
+      --glass-bg: rgba(27, 26, 29, 0.86);
+      --glass-solid: #232226;
+      --glass-solid-ink: #F0F4F8;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    /* Full-Bleed Atmospheric Editorial Hero Stage */
+    .scroll-stage {
+      height: 145dvh;
+      position: relative;
+    }
+    .scroll-sticky {
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 36px 0 116px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      isolation: isolate;
+    }
+    .hero-bg-media {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+    }
+    .hero-bg-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      transform: scale(calc(1.04 - var(--scroll-p, 0) * 0.04));
+      will-change: transform;
+    }
+    .hero-bg-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        to top,
+        rgba(27, 26, 29, 0.94) 0%,
+        rgba(27, 26, 29, 0.56) 46%,
+        rgba(27, 26, 29, 0.36) 100%
+      );
+    }
+    .hero-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(240, 244, 248, 0.84);
+    }
+    .hero-center {
+      display: grid;
+      gap: 24px;
+      align-items: end;
+    }
+    .monumental-title {
+      font-size: clamp(3.1rem, 10.6vw, 9.6rem);
+      font-weight: 500;
+      line-height: 0.9;
+      letter-spacing: -0.045em;
+      margin: 0;
+      color: var(--ink-strong);
+      transform: translate3d(0, calc(var(--scroll-p, 0) * -24px), 0) scale(calc(1 - var(--scroll-p, 0) * 0.07));
+      transform-origin: left center;
+      will-change: transform;
+    }
+    .hero-bottom-grid {
+      display: grid;
+      grid-template-columns: 1.2fr auto;
+      gap: 28px;
+      align-items: end;
+      transform: translate3d(0, calc(var(--scroll-p, 0) * -12px), 0);
+      will-change: transform;
+    }
+    .hero-sub {
+      margin: 0;
+      font-size: clamp(1rem, 1.35vw, 1.16rem);
+      color: #E2E8EE;
+      max-width: 48ch;
+      line-height: 1.55;
+    }
+    .hero-scroll-rule {
+      width: 100%;
+      height: 2px;
+      background: rgba(203, 213, 222, 0.24);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-scroll-fill {
+      position: absolute;
+      inset: 0;
+      background: var(--accent);
+      transform: scaleX(calc(0.12 + var(--scroll-p, 0) * 0.88));
+      transform-origin: left center;
+    }
+
+    /* Touchable Surface: Prep Table To Plated Dish */
+    .wipe-section {
+      padding: clamp(56px, 7vw, 108px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-split {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 28px;
+      align-items: end;
+      margin-bottom: 32px;
+    }
+    .section-split .section-title,
+    .section-split .section-lead {
+      margin: 0;
+    }
+    .wipe-note {
+      margin: 14px 0 0;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.02em;
+      color: var(--ink-muted);
+    }
+
+    /* Structured Dinner And Craft Cocktail Menu */
+    .menu-section {
+      padding: clamp(56px, 7vw, 108px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3.6vw, 3.1rem);
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      color: var(--ink-strong);
+      margin: 0 0 12px;
+      text-wrap: balance;
+    }
+    .section-lead {
+      font-size: 1rem;
+      color: var(--ink-muted);
+      margin: 0 0 40px;
+      max-width: 56ch;
+    }
+    .menu-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(32px, 5vw, 72px);
+    }
+    .menu-group h3 {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-strong);
+      margin: 0 0 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .menu-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 20px;
+    }
+    .menu-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px 18px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(203, 213, 222, 0.09);
+    }
+    .menu-item-name {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--ink-strong);
+    }
+    .menu-item-price {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+    }
+    .menu-item-desc {
+      grid-column: 1 / -1;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+    .featured-mark {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      vertical-align: middle;
+    }
+
+    /* Venue Story & Verified Reviews */
+    .story-section {
+      padding: clamp(56px, 7vw, 100px) 0;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface-alt);
+    }
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+    .story-col h3 {
+      font-size: 1.12rem;
+      font-weight: 500;
+      color: var(--ink-strong);
+      margin: 0 0 8px;
+    }
+    .story-col p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .reviews-section {
+      padding: clamp(56px, 7vw, 100px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .review-slot {
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+    .review-slot p {
+      margin: 0 0 12px;
+      color: var(--ink-strong);
+      font-size: 0.95rem;
+    }
+    .review-source {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+
+    /* Private Dining Callout */
+    .private-section {
+      padding: clamp(56px, 7vw, 100px) 0 0;
+    }
+    .private-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+      align-items: start;
+      border-top: 1px solid var(--line);
+      padding-top: 36px;
+    }
+    .private-form {
+      display: grid;
+      gap: 14px;
+    }
+    .field-row {
+      display: grid;
+      gap: 6px;
+    }
+    .field-row label {
+      font-size: 0.8125rem;
+      color: var(--ink);
+    }
+    .field-row input {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      color: var(--ink-strong);
+      font: inherit;
+    }
+    .preview-status {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--accent);
+      min-height: 1.2em;
+    }
+
+    /* Portrait Tablet & Mobile Hero Composition Fix: Never Leave A Blank Upper Void */
+    @media (max-width: 1024px) {
+      .scroll-stage {
+        height: auto;
+      }
+      .scroll-sticky {
+        position: relative;
+        height: auto;
+        min-height: clamp(540px, 74dvh, 760px);
+        padding: 32px 0 116px;
+        gap: 48px;
+      }
+      .monumental-title,
+      .hero-bottom-grid,
+      .hero-bg-media img {
+        transform: none;
+      }
+    }
+    @media (max-width: 860px) {
+      .hero-top-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .hero-bottom-grid,
+      .section-split,
+      .menu-columns,
+      .story-grid,
+      .reviews-grid,
+      .private-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-stage {
+        height: auto;
+      }
+      .scroll-sticky {
+        position: relative;
+        height: auto;
+        min-height: 620px;
+        gap: 48px;
+      }
+      .monumental-title,
+      .hero-bottom-grid,
+      .hero-bg-media img {
+        transform: none;
+      }
+    }
+
+    .menu-photo-note {
+      margin: 18px 0 0;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      letter-spacing: 0.01em;
+    }
+    .menu-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin: 22px 0 42px;
+    }
+    .menu-photo-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .menu-photo-frame {
+      overflow: hidden;
+      border-radius: 6px;
+      aspect-ratio: 4 / 3;
+      background: #141316;
+    }
+    .menu-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .menu-photo-card:hover .menu-photo-frame img {
+      transform: scale(1.035);
+    }
+    .menu-photo-cap {
+      padding: 0 4px 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .menu-photo-tag {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .menu-photo-title {
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    @media (max-width: 900px) {
+      .menu-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .menu-photo-frame img { transition: none; }
+      .menu-photo-card:hover .menu-photo-frame img { transform: none; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Kuro Table And Bar (Sample Concept)",
+    "servesCuisine": "Contemporary Wood-Fired Dining And Craft Cocktails",
+    "telephone": "+1-832-905-0570",
+    "description": "Dark Moody Editorial hospitality website sample concept built by Riva Strategies."
+  }
+  </script>
+</head>
+<body class="has-hosp-switcher">
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <main id="main-content">
+    <section class="scroll-stage" data-scroll-stage aria-label="Kuro Table And Bar Editorial Hero">
+      <div class="scroll-sticky">
+        <div class="hero-bg-media" aria-hidden="true">
+          <img src="/webdesign/assets/img/hospitality-dark-editorial-hero.webp" width="1200" height="675" alt="" fetchpriority="high" decoding="async">
+        </div>
+        <div class="hero-bg-scrim" aria-hidden="true"></div>
+
+        <div class="container hero-top-row">
+          <span>Dark Moody Editorial: Quanova Group 23 UMAVO Ramen</span>
+          <span>60% #1B1A1D | 30% #CBD5DE | 10% #F23A1E</span>
+        </div>
+
+        <div class="container hero-center">
+          <h1 class="monumental-title">Kuro Table And Bar</h1>
+          <div class="hero-bottom-grid">
+            <p class="hero-sub">Wood-fired evening dining, craft spirits, and private chef tables framed in dark editorial contrast. Sample Concept built for restaurants and hospitality groups.</p>
+            <div class="glass-dock" role="group" aria-label="Primary Actions">
+              <a class="dock-btn dock-btn--primary" href="#private-dining">Reserve A Table</a>
+              <a class="dock-btn dock-btn--ghost" href="#dish-wipe">Prep To Plated</a>
+              <a class="dock-btn dock-btn--ghost" href="#dinner-menu">Explore Menu</a>
+            </div>
+          </div>
+          <div class="hero-scroll-rule" aria-hidden="true">
+            <div class="hero-scroll-fill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wipe-section" id="dish-wipe" aria-labelledby="wipe-heading">
+      <div class="container">
+        <div class="section-split">
+          <h2 id="wipe-heading" class="section-title">Prep Table To Plated Dish</h2>
+          <p class="section-lead">Drag, tap, or use arrow keys across the dark slate counter to reveal how raw chef mise en place transforms into the finished wood-fired bowl.</p>
+        </div>
+
+        <div data-touch-surface>
+          <div class="touch-stage" data-initial="50" data-left-label="Prep Table" data-right-label="Plated Final Dish">
+            <div class="touch-layer">
+              <img src="/webdesign/assets/img/hospitality-plated.webp" width="1200" height="675" alt="Finished braised short rib ramen plated in a matte dark stoneware bowl on a slate counter with ajitama egg, scallions, chili oil, and broth" decoding="async">
+            </div>
+            <div class="touch-layer touch-layer--top">
+              <img src="/webdesign/assets/img/hospitality-prep.webp" width="1200" height="675" alt="Organized chef prep table mise en place on the same dark slate counter with separated fresh noodles, braised short rib slices, ajitama egg, scallions, chili oil, tare glaze, and broth ladle" decoding="async">
+            </div>
+            <div class="touch-divider" aria-hidden="true"></div>
+            <button type="button" class="touch-knob" role="slider" aria-label="Prep Table To Plated Final Dish Wipe Position" aria-valuemin="6" aria-valuemax="94" aria-valuenow="50">||</button>
+            <span class="touch-label touch-label--left">Prep Table</span>
+            <span class="touch-label touch-label--right">Plated Final Dish</span>
+          </div>
+
+          <div class="touch-controls">
+            <div class="touch-presets" role="group" aria-label="Quick Wipe Positions">
+              <button type="button" class="touch-preset" data-wipe-preset="80" aria-pressed="false">80% Prep</button>
+              <button type="button" class="touch-preset" data-wipe-preset="50" aria-pressed="true">50/50 Split</button>
+              <button type="button" class="touch-preset" data-wipe-preset="15" aria-pressed="false">85% Plated</button>
+            </div>
+            <span class="touch-readout" aria-live="polite">Prep Table 50% / Plated Final Dish 50%</span>
+          </div>
+
+          <p class="wipe-note">Sample Concept visual. Live restaurant builds always use real photography from your kitchen.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="menu-section" id="dinner-menu" aria-labelledby="menu-heading">
+      <div class="container">
+        <h2 id="menu-heading" class="section-title">Crawlable Dinner And Bar Menus</h2>
+        <p class="section-lead">Every menu item renders as clean semantic HTML so search engines and AI assistants read your dishes directly instead of hitting image-only PDFs.</p>
+        <p class="menu-photo-note">Sample concept dish photography shown for layout preview. Live restaurant builds swap in real photography from your own kitchen.</p>
+
+        <div class="menu-photo-grid" aria-label="Featured Dinner And Bar Dishes">
+          <figure class="menu-photo-card">
+            <div class="menu-photo-frame">
+              <img src="/webdesign/assets/img/menu/kuro-sea-bass.webp" width="640" height="480" loading="lazy" decoding="async" alt="Hearth-Roasted Sea Bass plated with crisp seared skin and charred citrus reduction">
+            </div>
+            <figcaption class="menu-photo-cap">
+              <span class="menu-photo-tag">Chef Pick</span>
+              <span class="menu-photo-title">Hearth-Roasted Sea Bass</span>
+            </figcaption>
+          </figure>
+          <figure class="menu-photo-card">
+            <div class="menu-photo-frame">
+              <img src="/webdesign/assets/img/menu/kuro-ramen.webp" width="640" height="480" loading="lazy" decoding="async" alt="Braised Short Rib Ramen served in a dark stoneware bowl with soft yolks and rich broth">
+            </div>
+            <figcaption class="menu-photo-cap">
+              <span class="menu-photo-tag">Signature Bowl</span>
+              <span class="menu-photo-title">Braised Short Rib Ramen</span>
+            </figcaption>
+          </figure>
+          <figure class="menu-photo-card">
+            <div class="menu-photo-frame">
+              <img src="/webdesign/assets/img/menu/kuro-maitake.webp" width="640" height="480" loading="lazy" decoding="async" alt="Charred Maitake And Black Garlic wood-fired mushrooms glazed on dark stoneware">
+            </div>
+            <figcaption class="menu-photo-cap">
+              <span class="menu-photo-tag">Wood-Fired</span>
+              <span class="menu-photo-title">Charred Maitake And Black Garlic</span>
+            </figcaption>
+          </figure>
+          <figure class="menu-photo-card">
+            <div class="menu-photo-frame">
+              <img src="/webdesign/assets/img/menu/kuro-cocktail.webp" width="640" height="480" loading="lazy" decoding="async" alt="Smoked Yuzu Old Fashioned poured over clear ice on a dark timber bar">
+            </div>
+            <figcaption class="menu-photo-cap">
+              <span class="menu-photo-tag">House Bar</span>
+              <span class="menu-photo-title">Smoked Yuzu Old Fashioned</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="menu-columns">
+          <div class="menu-group">
+            <h3>Sample Dinner Selections</h3>
+            <ul class="menu-list">
+              <li class="menu-item">
+                <span class="menu-item-name">Hearth-Roasted Sea Bass <span class="featured-mark">Chef Pick</span></span>
+                <span class="menu-item-price">Seasonal</span>
+                <p class="menu-item-desc">Sample dish description slot: seasonal vegetables, charred citrus reduction, and crisp herbs.</p>
+              </li>
+              <li class="menu-item">
+                <span class="menu-item-name">Braised Short Rib Ramen</span>
+                <span class="menu-item-price">Seasonal</span>
+                <p class="menu-item-desc">Sample dish description slot: slow-simmered broth, hand-cut noodles, scallion oil, and tare glaze.</p>
+              </li>
+              <li class="menu-item">
+                <span class="menu-item-name">Charred Maitake And Black Garlic</span>
+                <span class="menu-item-price">Seasonal</span>
+                <p class="menu-item-desc">Sample dish description slot: wood-fired mushrooms finished with smoked sea salt and sesame.</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="menu-group" id="cocktail-menu">
+            <h3>Sample Craft Cocktails</h3>
+            <ul class="menu-list">
+              <li class="menu-item">
+                <span class="menu-item-name">Smoked Yuzu Old Fashioned <span class="featured-mark">House Bar</span></span>
+                <span class="menu-item-price">House Bar</span>
+                <p class="menu-item-desc">Sample cocktail description slot: Japanese whisky, charred yuzu peel, and aromatic bitters over clear ice.</p>
+              </li>
+              <li class="menu-item">
+                <span class="menu-item-name">Torii Negroni</span>
+                <span class="menu-item-price">House Bar</span>
+                <p class="menu-item-desc">Sample cocktail description slot: dry gin, bitter aperitivo, sweet vermouth, and blood orange twist.</p>
+              </li>
+              <li class="menu-item">
+                <span class="menu-item-name">Zero-Proof Ginger Highball</span>
+                <span class="menu-item-price">Zero-Proof</span>
+                <p class="menu-item-desc">Sample cocktail description slot: pressed ginger root, lime cordial, and chilled sparkling water.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-section" id="venue-story" aria-labelledby="story-heading">
+      <div class="container">
+        <h2 id="story-heading" class="section-title">Binchotan Hearth And Late-Evening Craft</h2>
+        <p class="section-lead">Tailored for upscale Asian-fusion rooms, cocktail lounges, omakase counters, and moody wood-fired steakhouses that thrive on atmosphere.</p>
+        <div class="story-grid">
+          <div class="story-col">
+            <h3>Charred Cedar And Slate</h3>
+            <p>Sample story slot: Material-first dark palette lets dish photography and crimson callouts command attention without clutter.</p>
+          </div>
+          <div class="story-col">
+            <h3>Counter And Chef Tables</h3>
+            <p>Sample story slot: Direct booking links route guests straight to counter seats, tasting menus, or full room buyouts.</p>
+          </div>
+          <div class="story-col">
+            <h3>Built For Local Search</h3>
+            <p>Sample story slot: Structured Restaurant JSON-LD, crawlable menus, and fast mobile loading convert local discovery into reservations.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reviews-section" id="guest-reviews" aria-labelledby="kuro-reviews-heading">
+      <div class="container">
+        <h2 id="kuro-reviews-heading" class="section-title">Verified Guest Reviews</h2>
+        <p class="section-lead">Sample Concept layout: Production builds populate this band and the dedicated <a href="/webdesign/reviews/">/reviews/</a> route exclusively with verified guest testimonials.</p>
+        <div class="reviews-grid">
+          <article class="review-slot">
+            <p>"Verified guest review slot highlighting binchotan wood-fired dishes, intimate lighting, and counter service."</p>
+            <span class="review-source">Verified Google Review Slot</span>
+          </article>
+          <article class="review-slot">
+            <p>"Verified guest review slot highlighting Japanese whisky pairings and late-evening bar atmosphere."</p>
+            <span class="review-source">Verified OpenTable Review Slot</span>
+          </article>
+          <article class="review-slot">
+            <p>"Verified guest review slot highlighting private chef-table hosting and seamless reservation flow."</p>
+            <span class="review-source">Verified Guest Feedback Slot</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="private-section" id="private-dining" aria-labelledby="private-heading">
+      <div class="container">
+        <div class="private-grid">
+          <div>
+            <h2 id="private-heading" class="section-title">Private Dining And Events</h2>
+            <p class="section-lead">Capture buyouts, rehearsal dinners, and corporate events directly on your site with zero third-party commission friction. Sample phone line: <a href="tel:+18329050570">832-905-0570</a>.</p>
+          </div>
+          <form class="private-form" data-preview-form>
+            <div class="field-row">
+              <label for="hosp-name">Guest Name</label>
+              <input id="hosp-name" name="name" type="text" placeholder="Jordan Smith" required>
+            </div>
+            <div class="field-row">
+              <label for="hosp-date">Preferred Event Date And Guest Count</label>
+              <input id="hosp-date" name="details" type="text" placeholder="Friday Evening, 24 Guests" required>
+            </div>
+            <div>
+              <button class="dock-btn dock-btn--primary" type="submit">Request Private Dining Date</button>
+              <div class="preview-status" role="status" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Kuro Table And Bar</p>
+          <p class="footer-note">Dark Moody Editorial Sample Concept built by Riva Strategies using Quanova Group 23 UMAVO Ramen (60% #1B1A1D, 30% #CBD5DE, 10% #F23A1E).</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Explore</h2>
+          <ul class="footer-links">
+            <li><a href="#dish-wipe">Prep To Plated</a></li>
+            <li><a href="#dinner-menu">Dinner Menu</a></li>
+            <li><a href="#cocktail-menu">Craft Cocktails</a></li>
+            <li><a href="#private-dining">Private Dining</a></li>
+            <li><a href="/webdesign/hospitality/">All 4 Hospitality Styles</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Pre-Wired Pages</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/reviews/">Verified Reviews Route</a></li>
+            <li><a href="/webdesign/press/">Press Releases Route</a></li>
+            <li><a href="tel:+18329050570">832-905-0570</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+            <li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Sample Hospitality Concept: Dark Moody Editorial (Noindex Preview)</span>
+        <a class="built-by" href="https://rivastrategies.com">
+          <span class="built-by-mark" aria-hidden="true">R</span>
+          <span>Built By Riva Strategies</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="hosp-switcher-bar" aria-label="Hospitality Style Switcher">
+    <a class="hosp-switcher-link hosp-switcher-link--home" href="/webdesign/hospitality/">All 4 Styles</a>
+    <a class="hosp-switcher-link" href="/webdesign/hospitality/dark-editorial/" aria-current="page">01 Dark Editorial</a>
+    <a class="hosp-switcher-link" href="/webdesign/hospitality/warm-heritage/">02 Warm Heritage</a>
+    <a class="hosp-switcher-link" href="/webdesign/hospitality/coastal-minimal/">03 Coastal Minimal</a>
+    <a class="hosp-switcher-link" href="/webdesign/hospitality/bold-graphic/">04 Bold Graphic</a>
+    <a class="hosp-switcher-link" href="/webdesign/">Design Menu</a>
+  </nav>
+
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+    <p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+    </div>
+  </aside>
+
+  <script src="/webdesign/assets/shared.js" defer></script>
+</body>
+</html>

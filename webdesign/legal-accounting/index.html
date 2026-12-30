@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Law Firms, CPAs And Financial Advisory | Riva Design Menu</title>
+  <meta name="description" content="Compare four distinct full multi-section website directions for law firms, CPAs, and financial advisory practices: Swiss Counsel, Obsidian Advisory, Heritage Chambers, and Modern CPA.">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    :root {
+      --bg: #F6F7F9;
+      --surface: #FFFFFF;
+      --ink: #111316;
+      --ink-muted: #4A505A;
+      --accent: #2F6BFF;
+      --accent-ink: #FFFFFF;
+      --line: rgba(17, 19, 22, 0.13);
+      --glass-bg: rgba(246, 247, 249, 0.9);
+      --glass-solid: #111316;
+      --glass-solid-ink: #F6F7F9;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .pk-header {
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .pk-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .pk-brand {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+    .pk-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.875rem;
+      flex-wrap: wrap;
+    }
+    .pk-nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .pk-nav a:hover {
+      color: var(--ink);
+    }
+    .pk-hero {
+      padding: clamp(36px, 5vw, 68px) 0 clamp(28px, 4vw, 48px);
+      border-bottom: 1px solid var(--line);
+    }
+    .pk-title {
+      font-size: clamp(2.15rem, 5.2vw, 4.25rem);
+      font-weight: 500;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      margin: 0 0 20px;
+      max-width: 18ch;
+    }
+    .pk-hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .pk-lead {
+      font-size: clamp(1rem, 1.4vw, 1.125rem);
+      color: var(--ink-muted);
+      margin: 0;
+      max-width: 58ch;
+      line-height: 1.55;
+    }
+    .pk-note {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin: 0;
+      padding-left: 20px;
+      border-left: 1px solid var(--line);
+      line-height: 1.55;
+    }
+    .pk-grid-section {
+      padding: clamp(32px, 4.5vw, 56px) 0 20px;
+    }
+    .pk-photo-note {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin: 0 0 18px;
+    }
+    .pk-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .style-panel {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .style-thumb {
+      display: block;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #141518;
+    }
+    .style-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .style-panel:hover .style-thumb img {
+      transform: scale(1.02);
+    }
+    .style-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 20px;
+      flex: 1;
+    }
+    .style-lane {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+    .style-name {
+      font-size: clamp(1.2rem, 2.1vw, 1.6rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin: 0;
+    }
+    .specimen-swiss {
+      font-family: "Helvetica Neue", "Inter", Arial, sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+    .specimen-obsidian {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 500;
+    }
+    .specimen-heritage {
+      font-family: Georgia, "Palatino Linotype", serif;
+      font-weight: 600;
+    }
+    .specimen-cpa {
+      font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    .style-desc {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+    .style-spec {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink);
+      margin: 0;
+    }
+    .swatch-bar {
+      display: flex;
+      height: 22px;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .swatch-60 { width: 60%; }
+    .swatch-30 { width: 30%; }
+    .swatch-10 { width: 10%; }
+    .swatch-codes {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+    .style-cta {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background-color 0.18s ease;
+    }
+    .style-cta:hover {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    @media (max-width: 820px) {
+      .pk-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .pk-note {
+        border-left: none;
+        border-top: 1px solid var(--line);
+        padding-left: 0;
+        padding-top: 14px;
+      }
+    }
+    @media (max-width: 640px) {
+      .pk-grid {
+        gap: 12px;
+      }
+      .style-body {
+        padding: 12px;
+        gap: 8px;
+      }
+      .style-name {
+        font-size: 1.02rem;
+      }
+      .style-desc {
+        font-size: 0.8rem;
+      }
+      .style-spec, .swatch-codes {
+        font-size: 0.66rem;
+      }
+      .style-cta {
+        font-size: 0.78rem;
+        padding: 0 10px;
+        min-height: 38px;
+      }
+    }
+  </style>
+</head>
+<body class="has-hosp-switcher">
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <header class="pk-header">
+    <div class="container pk-header-inner">
+      <a class="pk-brand" href="/webdesign/">Riva Design Menu</a>
+      <nav class="pk-nav" aria-label="Law, CPA And Financial Advisory Navigation">
+        <a href="/webdesign/">Back To Design Menu</a>
+        <a href="/webdesign/legal-accounting/swiss-counsel/">Swiss Counsel</a>
+        <a href="/webdesign/legal-accounting/obsidian-advisory/">Obsidian Advisory</a>
+        <a href="/webdesign/legal-accounting/heritage-chambers/">Heritage Chambers</a>
+        <a href="/webdesign/legal-accounting/modern-cpa/">Modern CPA</a>
+        <a href="tel:+18329050570">832-905-0570</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="pk-hero">
+      <div class="container">
+        <h1 class="pk-title">Law Firms, CPAs And Financial Advisory</h1>
+        <div class="pk-hero-grid">
+          <p class="pk-lead">Compare four distinct full multi-section website directions tailored for commercial litigation firms, private wealth offices, estate and fiduciary chambers, and modern CPA advisory practices.</p>
+          <p class="pk-note">Each template uses a verified Quanova 60/30/10 color system, real editorial photography, a working client interactive tool, and the Riva WCAG 2.1 AA compliance baseline. Switch directions anytime from the bottom bar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pk-grid-section" aria-labelledby="styles-heading">
+      <div class="container">
+        <h2 id="styles-heading" class="visually-hidden">Four Distinct Legal And Accounting Styles</h2>
+        <p class="pk-photo-note">Sample Concept Photography: Editorial Architectural And Advisory Reference Images Shown For Visual Direction Only.</p>
+        <div class="pk-grid">
+          <article class="style-panel">
+            <a class="style-thumb" href="/webdesign/legal-accounting/swiss-counsel/">
+              <img src="/webdesign/assets/img/legal-accounting/swiss-hero.webp" alt="Modern glass corporate law boardroom with clean architectural lines" width="1400" height="900" fetchpriority="high">
+            </a>
+            <div class="style-body">
+              <p class="style-lane">Corporate Litigation And Commercial Law</p>
+              <h3 class="style-name specimen-swiss">Swiss Counsel</h3>
+              <p class="style-desc">International Swiss grid precision with hairline rules, crisp sans typography, and an interactive Matter Scope And Retainer Estimator.</p>
+              <p class="style-spec">Sample Firm: Alder And Vance Counsel</p>
+              <div class="swatch-bar" aria-label="Quanova Vantrel 60 30 10 palette">
+                <span class="swatch-60" style="background:#EBECEF"></span>
+                <span class="swatch-30" style="background:#23262B"></span>
+                <span class="swatch-10" style="background:#2F6BFF"></span>
+              </div>
+              <p class="swatch-codes">VANTREL: 60% #EBECEF | 30% #23262B | 10% #2F6BFF</p>
+              <a class="style-cta" href="/webdesign/legal-accounting/swiss-counsel/">Open Swiss Counsel</a>
+            </div>
+          </article>
+
+          <article class="style-panel">
+            <a class="style-thumb" href="/webdesign/legal-accounting/obsidian-advisory/">
+              <img src="/webdesign/assets/img/legal-accounting/obsidian-hero.webp" alt="Dark executive private wealth office overlooking an evening city skyline" width="1400" height="900" fetchpriority="high">
+            </a>
+            <div class="style-body">
+              <p class="style-lane">Private Wealth And Family Office</p>
+              <h3 class="style-name specimen-obsidian">Obsidian Advisory</h3>
+              <p class="style-desc">Dark institutional discretion pairing obsidian grounds, champagne gold dividers, and an interactive AUM Advisory Fee Sizer.</p>
+              <p class="style-spec">Sample Firm: Meridian Private Wealth</p>
+              <div class="swatch-bar" aria-label="Quanova Obsidian Edition 60 30 10 palette">
+                <span class="swatch-60" style="background:#111118"></span>
+                <span class="swatch-30" style="background:#CDB27A"></span>
+                <span class="swatch-10" style="background:#2E6BFF"></span>
+              </div>
+              <p class="swatch-codes">Obsidian Edition: 60% #111118 | 30% #CDB27A | 10% #2E6BFF</p>
+              <a class="style-cta" href="/webdesign/legal-accounting/obsidian-advisory/">Open Obsidian Advisory</a>
+            </div>
+          </article>
+
+          <article class="style-panel">
+            <a class="style-thumb" href="/webdesign/legal-accounting/heritage-chambers/">
+              <img src="/webdesign/assets/img/legal-accounting/heritage-hero.webp" alt="Warm wood-paneled legal chambers and classic courthouse interior" width="1400" height="900" loading="lazy">
+            </a>
+            <div class="style-body">
+              <p class="style-lane">Estate Planning, Trusts And Fiduciary Law</p>
+              <h3 class="style-name specimen-heritage">Heritage Chambers</h3>
+              <p class="style-desc">Warm cream linen paper tones, espresso serif authority, and an interactive Estate And Trust Readiness Checklist Switcher.</p>
+              <p class="style-spec">Sample Firm: Whitmore And Hale Chambers</p>
+              <div class="swatch-bar" aria-label="Quanova Linen Edition 60 30 10 palette">
+                <span class="swatch-60" style="background:#EFE7D6"></span>
+                <span class="swatch-30" style="background:#3A2A22"></span>
+                <span class="swatch-10" style="background:#E8641E"></span>
+              </div>
+              <p class="swatch-codes">Linen Edition: 60% #EFE7D6 | 30% #3A2A22 | 10% #E8641E</p>
+              <a class="style-cta" href="/webdesign/legal-accounting/heritage-chambers/">Open Heritage Chambers</a>
+            </div>
+          </article>
+
+          <article class="style-panel">
+            <a class="style-thumb" href="/webdesign/legal-accounting/modern-cpa/">
+              <img src="/webdesign/assets/img/legal-accounting/cpa-hero.webp" alt="Clean modern CPA workspace with financial statements and laptop" width="1400" height="900" loading="lazy">
+            </a>
+            <div class="style-body">
+              <p class="style-lane">Tax Strategy, Audit And Fractional CFO</p>
+              <h3 class="style-name specimen-cpa">Modern CPA</h3>
+              <p class="style-desc">Crisp Glacier Frost and Deep Fjord clarity built for tabular tax planning, featuring a Quarterly Tax Deadline Calendar Switcher.</p>
+              <p class="style-spec">Sample Firm: Clearwater CPA And Advisory</p>
+              <div class="swatch-bar" aria-label="Quanova Velora 60 30 10 palette">
+                <span class="swatch-60" style="background:#DCEEEF"></span>
+                <span class="swatch-30" style="background:#1F2E3D"></span>
+                <span class="swatch-10" style="background:#FFB020"></span>
+              </div>
+              <p class="swatch-codes">Velora: 60% #DCEEEF | 30% #1F2E3D | 10% #FFB020</p>
+              <a class="style-cta" href="/webdesign/legal-accounting/modern-cpa/">Open Modern CPA</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Riva Strategies</p>
+          <p class="footer-note">Building Brands. Building Systems. Building Momentum. Preview showcase for client design selection only.</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Legal And Advisory Styles</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/legal-accounting/swiss-counsel/">Swiss Counsel</a></li>
+            <li><a href="/webdesign/legal-accounting/obsidian-advisory/">Obsidian Advisory</a></li>
+            <li><a href="/webdesign/legal-accounting/heritage-chambers/">Heritage Chambers</a></li>
+            <li><a href="/webdesign/legal-accounting/modern-cpa/">Modern CPA</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Direct Contact</h2>
+          <ul class="footer-links">
+            <li><a href="tel:+18329050570">832-905-0570</a></li>
+            <li><a href="/webdesign/">Back To Design Menu</a></li>
+            <li><a href="https://rivastrategies.com">Riva Strategies</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+            <li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Law Firms, CPAs And Financial Advisory Design Menu (Noindex Preview)</span>
+        <a class="built-by" href="https://rivastrategies.com">
+          <img src="/webdesign/assets/img/riva-logo-light.webp" alt="Riva Strategies Logo" width="55" height="20" style="height:20px;width:auto;">
+          <span>Built By Riva Strategies</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="hosp-switcher-bar" aria-label="Law, CPA And Financial Advisory Style Switcher">
+    <a class="hosp-switcher-link hosp-switcher-link--home" href="/webdesign/">Back To Design Menu</a>
+    <a class="hosp-switcher-link" href="/webdesign/legal-accounting/" aria-current="page">All 4 Styles</a>
+    <a class="hosp-switcher-link" href="/webdesign/legal-accounting/swiss-counsel/">Swiss Counsel</a>
+    <a class="hosp-switcher-link" href="/webdesign/legal-accounting/obsidian-advisory/">Obsidian Advisory</a>
+    <a class="hosp-switcher-link" href="/webdesign/legal-accounting/heritage-chambers/">Heritage Chambers</a>
+    <a class="hosp-switcher-link" href="/webdesign/legal-accounting/modern-cpa/">Modern CPA</a>
+  </nav>
+
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+    <p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+    </div>
+  </aside>
+
+  <script src="/webdesign/assets/shared.js" defer></script>
+</body>
+</html>

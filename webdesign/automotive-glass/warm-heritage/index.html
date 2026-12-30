@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Vance Coachworks And Restoration | Warm Heritage Concours Preview</title>
+  <meta name="description" content="Sample Warm Heritage concours restoration, bespoke coachwork, and classic auto glass website preview built by Riva Strategies.">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    :root {
+      --bg: #D8C3A0;
+      --surface: #E7D8BE;
+      --olive: #5B5E3C;
+      --olive-deep: #252818;
+      --ink: #222518;
+      --ink-muted: #42462D;
+      --accent: #FFD21F;
+      --accent-ink: #1B1D12;
+      --line: rgba(34, 37, 24, 0.22);
+      --glass-bg: rgba(216, 195, 160, 0.92);
+      --glass-solid: #252818;
+      --glass-solid-ink: #F2E7D3;
+      --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .wh-header {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+    }
+    .wh-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .wh-brand {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+    }
+    .wh-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 0.875rem;
+    }
+    .wh-nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .wh-nav a:hover {
+      color: var(--ink);
+    }
+    .wh-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 22px;
+      border-radius: 999px;
+      background: var(--olive-deep);
+      color: #F4EAD8;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--olive-deep);
+      cursor: pointer;
+    }
+    .wh-btn:hover {
+      background: var(--olive);
+      border-color: var(--olive);
+    }
+    .wh-btn--signal {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--olive-deep);
+    }
+    .wh-btn--signal:hover {
+      opacity: 0.92;
+      background: var(--accent);
+    }
+    .wh-hero {
+      padding: clamp(44px, 6vw, 88px) 0 clamp(40px, 5vw, 72px);
+      border-bottom: 1px solid var(--line);
+    }
+    .wh-hero-stack {
+      display: grid;
+      gap: 28px;
+    }
+    .wh-hero-head {
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 28px;
+      align-items: end;
+    }
+    .wh-h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 5.8vw, 4.7rem);
+      line-height: 0.99;
+      letter-spacing: -0.025em;
+      font-weight: 600;
+      margin: 0;
+    }
+    .wh-lead {
+      font-size: 1.04rem;
+      color: var(--ink-muted);
+      margin: 0 0 20px;
+    }
+    .wh-hero-banner {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      aspect-ratio: 16 / 9;
+      max-height: 540px;
+      width: 100%;
+    }
+    .wh-hero-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .wh-section {
+      padding: clamp(50px, 6vw, 90px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .wh-section--olive {
+      background: var(--olive-deep);
+      color: #F2E7D3;
+    }
+    .wh-section--olive .wh-sub {
+      color: #D2C6B0;
+    }
+    .wh-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+    .wh-h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.9rem, 3.8vw, 3.1rem);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+      margin: 0;
+    }
+    .wh-sub {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.98rem;
+    }
+    /* Filterable Restoration Showcase Board */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .filter-btn {
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--olive-deep);
+      color: #F2E7D3;
+      border-color: var(--olive-deep);
+    }
+    .photo-note {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin: 0 0 16px;
+    }
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .board-item {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .board-item[hidden] {
+      display: none;
+    }
+    .board-item img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .board-body {
+      padding: 18px 20px;
+      display: grid;
+      gap: 8px;
+    }
+    .board-cat {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--olive);
+      margin: 0;
+    }
+    .board-title {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      margin: 0;
+      line-height: 1.2;
+    }
+    .board-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+    /* Editorial Craftsmanship Ledger */
+    .ledger {
+      border-top: 1px solid rgba(242, 231, 211, 0.25);
+    }
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 1.1fr 1.6fr 0.8fr;
+      gap: 24px;
+      padding: 24px 0;
+      border-bottom: 1px solid rgba(242, 231, 211, 0.25);
+      align-items: baseline;
+    }
+    .ledger-row h3 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      margin: 0;
+      color: #F2E7D3;
+    }
+    .ledger-row p {
+      margin: 0;
+      color: #D2C6B0;
+      font-size: 0.94rem;
+    }
+    .ledger-meta {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--accent);
+      text-align: right;
+    }
+    .wh-cta-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 32px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    @media (max-width: 900px) {
+      .wh-hero-head, .wh-head, .ledger-row {
+        grid-template-columns: 1fr;
+      }
+      .ledger-meta {
+        text-align: left;
+      }
+      .board-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .board-body {
+        padding: 12px;
+      }
+      .board-title {
+        font-size: 1.05rem;
+      }
+      .board-desc {
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoRepair",
+    "name": "Vance Coachworks And Restoration",
+    "description": "Sample Warm Heritage concours restoration and collector auto glass preview.",
+    "telephone": "+1-832-905-0570",
+    "areaServed": "Kemah And Houston-Gulf Coast, TX"
+  }
+  </script>
+</head>
+<body class="has-hosp-switcher">
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <header class="wh-header">
+    <div class="container wh-header-inner">
+      <a class="wh-brand" href="/webdesign/automotive-glass/warm-heritage/">Vance Coachworks</a>
+      <nav class="wh-nav" aria-label="Primary Navigation">
+        <a href="#showcase-board">Restoration Board</a>
+        <a href="#disciplines">Shop Disciplines</a>
+        <a href="#commission">Commission Intake</a>
+        <a href="tel:+18329050570" class="wh-btn">Call 832-905-0570</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="wh-hero">
+      <div class="container wh-hero-stack">
+        <div class="wh-hero-head">
+          <h1 class="wh-h1">Concours Coachwork, Single-Stage Finish And Period Glass</h1>
+          <div>
+            <p class="wh-lead">Hand-blocked paint preservation, custom-cut classic windshields, rubber seal renewal, and leather cabin conservation for vintage European and American motorcars.</p>
+            <a class="wh-btn wh-btn--signal" href="#showcase-board">Inspect Restoration Board</a>
+          </div>
+        </div>
+        <div class="wh-hero-banner">
+          <img src="/webdesign/assets/img/automotive-glass/heritage-hero.webp" alt="Classic 1970s vintage sports car photographed along a scenic drive" width="1280" height="720" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section id="showcase-board" class="wh-section" aria-labelledby="board-heading">
+      <div class="container">
+        <div class="wh-head">
+          <h2 id="board-heading" class="wh-h2">Filterable Restoration And Detailing Showcase Board</h2>
+          <p class="wh-sub">Filter recent workshop commissions by discipline to examine paint correction, vintage glass seals, leather trim, and show-field preparation.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter Restoration Projects">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All Work</button>
+          <button type="button" class="filter-btn" data-filter="paint" aria-pressed="false">Paint And Correction</button>
+          <button type="button" class="filter-btn" data-filter="glass" aria-pressed="false">Glass And Seals</button>
+          <button type="button" class="filter-btn" data-filter="interior" aria-pressed="false">Interior And Trim</button>
+          <button type="button" class="filter-btn" data-filter="concours" aria-pressed="false">Concours Prep</button>
+        </div>
+
+        <p class="photo-note">Sample Concept Photography: Editorial Automotive Reference Images Shown For Visual Direction Only.</p>
+
+        <div class="board-grid" id="restoration-grid">
+          <article class="board-item" data-cats="paint concours">
+            <img src="/webdesign/assets/img/automotive-glass/heritage-g1.webp" alt="Close-up of restored vintage sports car paintwork and classic fender curves" width="640" height="480" loading="lazy">
+            <div class="board-body">
+              <p class="board-cat">Paint And Correction</p>
+              <h3 class="board-title">Single-Stage Lacquer Depth Recovery</h3>
+              <p class="board-desc">Gentle wool and foam jeweled polishing that preserves original factory pigment thickness while restoring deep reflection across hand-formed fenders.</p>
+            </div>
+          </article>
+
+          <article class="board-item" data-cats="glass concours">
+            <img src="/webdesign/assets/img/automotive-glass/heritage-g2.webp" alt="Classic vintage sports car rear bodywork, brightwork, and period glass profile" width="640" height="480" loading="lazy">
+            <div class="board-body">
+              <p class="board-cat">Glass And Seals</p>
+              <h3 class="board-title">Period Gasket Fitment And Chrome Brightwork</h3>
+              <p class="board-desc">Fresh EPDM window channels, lock-strip installation, and stainless trim polishing to keep classic cabins dry without altering factory profiles.</p>
+            </div>
+          </article>
+
+          <article class="board-item" data-cats="interior concours">
+            <img src="/webdesign/assets/img/automotive-glass/heritage-g3.webp" alt="Classic car cockpit featuring a vintage steering wheel and analog gauges" width="640" height="480" loading="lazy">
+            <div class="board-body">
+              <p class="board-cat">Interior And Trim</p>
+              <h3 class="board-title">Analog Gauge Bezel And Steering Wheel Detail</h3>
+              <p class="board-desc">Dry-vapor cleaning around delicate dash switchgear, chrome bezel brightening, and pH-balanced conditioning for period wheel wraps.</p>
+            </div>
+          </article>
+
+          <article class="board-item" data-cats="interior paint">
+            <img src="/webdesign/assets/img/automotive-glass/heritage-g4.webp" alt="Restored vintage leather seats and door cards inside a classic motorcar" width="640" height="480" loading="lazy">
+            <div class="board-body">
+              <p class="board-cat">Interior And Trim</p>
+              <h3 class="board-title">Aniline Hide Nourishment And Stitch Preservation</h3>
+              <p class="board-desc">Matte-finish leather rehydration that removes decades of surface gloss and returns supple factory grain to original bucket seats.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="disciplines" class="wh-section wh-section--olive" aria-labelledby="disciplines-heading">
+      <div class="container">
+        <div class="wh-head">
+          <h2 id="disciplines-heading" class="wh-h2">Four In-House Preservation Disciplines</h2>
+          <p class="wh-sub">Collectors ship cars here so paint, period glass, trim, and judging preparation remain under one roof with documented logs.</p>
+        </div>
+        <div class="ledger">
+          <div class="ledger-row">
+            <h3>Dry-Ice Undercarriage Cleaning</h3>
+            <p>Non-abrasive CO2 pellet blasting strips road tar and old undercoating off suspension arms, floor pans, and factory inspection marks without water intrusion.</p>
+            <span class="ledger-meta">Zero Media Residue</span>
+          </div>
+          <div class="ledger-row">
+            <h3>Vintage Flat And Curved Glass Sourcing</h3>
+            <p>Date-coded laminated windshields and custom-templated side glass fitted with fresh butyl or rope-in gaskets for pre-1990 classics.</p>
+            <span class="ledger-meta">Period Correct Fit</span>
+          </div>
+          <div class="ledger-row">
+            <h3>Pre-Auction And Concours Judging Prep</h3>
+            <p>Engine bay hardware detailing, door-jamb degreasing, and soft carnauba waxing timed around regional lawn events and collector sales.</p>
+            <span class="ledger-meta">Photo Binder Included</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="commission" class="wh-section" aria-labelledby="commission-heading">
+      <div class="container">
+        <div class="wh-cta-box">
+          <div>
+            <h2 id="commission-heading" class="wh-h2">Arrange A Collector Walkaround</h2>
+            <p class="wh-sub" style="margin-top:10px;">Discuss paint readings, vintage glass sourcing, or concours transport directly with our lead restorer at 832-905-0570.</p>
+          </div>
+          <a class="wh-btn" href="tel:+18329050570">Call 832-905-0570</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Vance Coachworks And Restoration</p>
+          <p class="footer-note">Sample Warm Heritage concours restoration preview built by Riva Strategies, a digital marketing and web development firm.</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Automotive Styles</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/automotive-glass/">All 4 Styles</a></li>
+            <li><a href="/webdesign/automotive-glass/dark-performance/">Dark Performance</a></li>
+            <li><a href="/webdesign/automotive-glass/swiss-optics/">Swiss Optics</a></li>
+            <li><a href="/webdesign/automotive-glass/warm-heritage/">Warm Heritage</a></li>
+            <li><a href="/webdesign/automotive-glass/bold-fleet/">Bold Fleet</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Direct Contact</h2>
+          <ul class="footer-links">
+            <li><a href="tel:+18329050570">832-905-0570</a></li>
+            <li><a href="/webdesign/">Back To Design Menu</a></li>
+            <li><a href="https://rivastrategies.com">Riva Strategies</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+            <li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Warm Heritage Style Preview (Noindex)</span>
+        <a class="built-by" href="https://rivastrategies.com">
+          <img src="/webdesign/assets/img/riva-logo-light.webp" alt="Riva Strategies Logo" width="55" height="20" style="height:20px;width:auto;">
+          <span>Built By Riva Strategies</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="hosp-switcher-bar" aria-label="Automotive And Auto Glass Style Switcher">
+    <a class="hosp-switcher-link hosp-switcher-link--home" href="/webdesign/">Back To Design Menu</a>
+    <a class="hosp-switcher-link" href="/webdesign/automotive-glass/">All 4 Styles</a>
+    <a class="hosp-switcher-link" href="/webdesign/automotive-glass/dark-performance/">Dark Performance</a>
+    <a class="hosp-switcher-link" href="/webdesign/automotive-glass/swiss-optics/">Swiss Optics</a>
+    <a class="hosp-switcher-link" href="/webdesign/automotive-glass/warm-heritage/" aria-current="page">Warm Heritage</a>
+    <a class="hosp-switcher-link" href="/webdesign/automotive-glass/bold-fleet/">Bold Fleet</a>
+  </nav>
+
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+    <p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+    </div>
+  </aside>
+
+  <script src="/webdesign/assets/shared.js" defer></script>
+  <script>
+    (() => {
+      const buttons = document.querySelectorAll("[data-filter]");
+      const items = document.querySelectorAll("#restoration-grid .board-item");
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-filter");
+          buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          items.forEach((item) => {
+            const cats = (item.getAttribute("data-cats") || "").split(" ");
+            item.hidden = target !== "all" && !cats.includes(target);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
