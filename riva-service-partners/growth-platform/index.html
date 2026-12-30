@@ -61,8 +61,17 @@
         <a href="/services/">Services</a>
         <a href="/industries/">Industries</a>
         <a href="/about-us/">About Us</a>
-        <a href="/riva-pr/">RivaPR</a>
-        <a href="/aio/">RivaAIO</a>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-toggle" type="button" id="nav-divisions-btn" aria-expanded="false" aria-controls="nav-divisions-menu" aria-current="true">Divisions</button>
+          <div class="nav-dropdown-menu" id="nav-divisions-menu" hidden>
+            <a href="/riva-service-partners/" aria-current="page">Riva Service Partners</a>
+            <a href="/rivahospitality/">Riva Hospitality Partners</a>
+            <a href="/riva-reps/">Riva Represents</a>
+            <a href="/riva-pr/">RivaPR</a>
+            <a href="/aio/">RivaAIO</a>
+            <a href="/riva-revenue-audit/">Riva Audits</a>
+          </div>
+        </div>
         <a href="/reviews/">Reviews</a>
         <a href="/contact/">Contact</a>
       </nav>
@@ -78,8 +87,13 @@
         <a href="/services/">Services</a>
         <a href="/industries/">Industries</a>
         <a href="/about-us/">About Us</a>
+        <p class="mobile-nav-label">Divisions</p>
+        <a href="/riva-service-partners/" aria-current="page">Riva Service Partners</a>
+        <a href="/rivahospitality/">Riva Hospitality Partners</a>
+        <a href="/riva-reps/">Riva Represents</a>
         <a href="/riva-pr/">RivaPR</a>
         <a href="/aio/">RivaAIO</a>
+        <a href="/riva-revenue-audit/">Riva Audits</a>
         <a href="/reviews/">Reviews</a>
         <a href="/contact/">Contact</a>
         <a href="/press/">Press</a>
@@ -190,6 +204,8 @@
           <h2 id="comparison-title">Compare The Build</h2>
           <p class="section-intro">This summary shows the major infrastructure differences. Final scope follows the business, market, current assets, and access available at kickoff.</p>
         </div>
+        <div class="table-scroll-wrap">
+        <p class="table-scroll-hint">Swipe To Compare</p>
         <div class="table-scroll" tabindex="0" aria-label="Scrollable Growth Platform Comparison Table">
           <table class="compare-table">
             <thead>
@@ -217,6 +233,7 @@
               <tr><th scope="row">Ownership And Access Documentation</th><td>Foundational</td><td>Foundational</td><td>Social ownership</td><td>Full digital asset structure</td></tr>
             </tbody>
           </table>
+        </div>
         </div>
         <p class="compare-note">Public relations is not included in any tier. Ongoing content creation, posting, engagement, community management, campaign management, and optimization are recurring management services.</p>
       </div>
@@ -341,6 +358,7 @@
     </div>
   </footer>
 
+  <script src="/assets/nav-divisions.js"></script>
   <script src="/assets/redesign/flagship.js"></script>
   <script src="/assets/consent.js"></script>
 </body>
