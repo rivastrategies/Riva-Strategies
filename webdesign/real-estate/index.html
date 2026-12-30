@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Real Estate And Luxury Developments | Riva Design Menu</title>
+  <meta name="description" content="Compare four distinct real estate and luxury development website styles built by Riva Strategies: Luxury Noir, Coastal Estate, Swiss Modern Listings, and Warm Hill Country.">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    /* Quanova Group 22 Kelvane: 60% #ECEAE6 | 30% #16181D | 10% #F2A23A */
+    :root {
+      --bg: #ECEAE6;
+      --ink: #16181D;
+      --ink-muted: #4A4E57;
+      --surface-alt: #E2DFD9;
+      --accent: #F2A23A;
+      --accent-ink: #16181D;
+      --line: rgba(22, 24, 29, 0.14);
+      --glass-bg: rgba(236, 234, 230, 0.9);
+      --glass-solid: #16181D;
+      --glass-solid-ink: #ECEAE6;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .pk-header {
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .pk-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .pk-brand {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+    .pk-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.875rem;
+    }
+    .pk-nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .pk-nav a:hover {
+      color: var(--ink);
+    }
+    .pk-hero {
+      padding: clamp(44px, 6vw, 84px) 0 clamp(32px, 4vw, 56px);
+      border-bottom: 1px solid var(--line);
+    }
+    .pk-h1 {
+      font-size: clamp(2.15rem, 5.4vw, 4.4rem);
+      font-weight: 500;
+      line-height: 1.02;
+      letter-spacing: -0.038em;
+      margin: 0 0 20px;
+      max-width: 16ch;
+    }
+    .pk-hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 28px;
+      align-items: end;
+    }
+    .pk-lead {
+      font-size: clamp(1rem, 1.35vw, 1.15rem);
+      color: var(--ink-muted);
+      margin: 0;
+      max-width: 56ch;
+      line-height: 1.55;
+    }
+    .pk-note {
+      border-left: 1px solid var(--line);
+      padding-left: 22px;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      display: grid;
+      gap: 8px;
+    }
+    .pk-note strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .pk-section {
+      padding: clamp(36px, 5vw, 68px) 0 0;
+    }
+    .pk-photo-note {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      margin: 0 0 20px;
+    }
+    .pk-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .style-card {
+      background: #F6F4F0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-outer);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .style-thumb {
+      aspect-ratio: 14 / 9;
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+    .style-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .style-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .style-name {
+      font-size: 1.35rem;
+      line-height: 1.2;
+      margin: 0;
+    }
+    .specimen-noir {
+      font-family: Georgia, "Palatino Linotype", serif;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+    }
+    .specimen-coastal {
+      font-family: Georgia, "Palatino Linotype", serif;
+      font-weight: 600;
+    }
+    .specimen-swiss {
+      font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+    .specimen-hill {
+      font-family: Georgia, "Palatino Linotype", serif;
+      font-weight: 500;
+    }
+    .style-desc {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+    .style-spec {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink);
+      margin: 0;
+    }
+    .swatch-bar {
+      display: flex;
+      height: 22px;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .swatch-60 { width: 60%; }
+    .swatch-30 { width: 30%; }
+    .swatch-10 { width: 10%; }
+    .swatch-codes {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+    .style-cta {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .style-cta:hover {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    @media (max-width: 820px) {
+      .pk-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .pk-note {
+        border-left: none;
+        border-top: 1px solid var(--line);
+        padding-left: 0;
+        padding-top: 14px;
+      }
+    }
+    @media (max-width: 640px) {
+      .pk-grid {
+        gap: 12px;
+      }
+      .style-body {
+        padding: 12px;
+        gap: 8px;
+      }
+      .style-name {
+        font-size: 1.02rem;
+      }
+      .style-desc {
+        font-size: 0.8rem;
+      }
+      .style-spec, .swatch-codes {
+        font-size: 0.66rem;
+      }
+      .style-cta {
+        min-height: 40px;
+        padding: 0 10px;
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+</head>
+<body class="has-hosp-switcher">
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <header class="pk-header">
+    <div class="container pk-header-inner">
+      <a class="pk-brand" href="/webdesign/">Riva Design Menu</a>
+      <nav class="pk-nav" aria-label="Real Estate Style Picker Navigation">
+        <a href="/webdesign/">Back To Design Menu</a>
+        <a href="#styles-grid">4 Styles</a>
+        <a href="tel:+18329050570">832-905-0570</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="pk-hero">
+      <div class="container">
+        <h1 class="pk-h1">Real Estate And Luxury Developments</h1>
+        <div class="pk-hero-grid">
+          <p class="pk-lead">Four distinct starter website directions for luxury brokerages, waterfront estates, modern urban developments, and Texas Hill Country ranch groups. Every style pairs a verified Quanova 60/30/10 palette with a bespoke interactive buyer tool.</p>
+          <div class="pk-note">
+            <div><strong>4 Distinct Visual Directions:</strong> Open any template below or switch live from the bottom bar.</div>
+            <div><strong>Direct Line:</strong> <a href="tel:+18329050570">832-905-0570</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="styles-grid" class="pk-section" aria-labelledby="styles-heading">
+      <div class="container">
+        <h2 id="styles-heading" class="sr-only">Compare Four Real Estate Website Styles</h2>
+        <p class="pk-photo-note">Sample concept photography from Pexels for design direction preview only; client production builds use verified property photography.</p>
+
+        <div class="pk-grid">
+          <article class="style-card">
+            <div class="style-thumb">
+              <img src="/webdesign/assets/img/real-estate/noir-hero.webp" alt="Modern luxury residence illuminated at twilight with reflecting pool" width="1400" height="900" fetchpriority="high">
+            </div>
+            <div class="style-body">
+              <h3 class="style-name specimen-noir">Luxury Noir</h3>
+              <p class="style-desc">Sovereign Private Estates. Dark architectural luxury for penthouses, private estates, and confidential representation.</p>
+              <p class="style-spec">Interactive: Architectural Staging Wipe</p>
+              <div class="swatch-bar" aria-label="Quanova Group 22 Solvexa Shield 60 30 10 palette">
+                <span class="swatch-60" style="background:#121214"></span>
+                <span class="swatch-30" style="background:#D9DCE1"></span>
+                <span class="swatch-10" style="background:#FF5A1F"></span>
+              </div>
+              <p class="swatch-codes">Group 22 Solvexa Shield | #121214 / #D9DCE1 / #FF5A1F</p>
+              <a class="style-cta" href="/webdesign/real-estate/luxury-noir/">Open Luxury Noir</a>
+            </div>
+          </article>
+
+          <article class="style-card">
+            <div class="style-thumb">
+              <img src="/webdesign/assets/img/real-estate/coastal-hero.webp" alt="Contemporary coastal estate overlooking calm shoreline water" width="1400" height="900">
+            </div>
+            <div class="style-body">
+              <h3 class="style-name specimen-coastal">Coastal Estate</h3>
+              <p class="style-desc">Bayhaven Waterfront Realty. Crisp ivory and royal navy presentation for bayfront homes and marina communities.</p>
+              <p class="style-spec">Interactive: Waterfront Mortgage Estimator</p>
+              <div class="swatch-bar" aria-label="Quanova Group 25 Ivory Royal Navy Signal Orange 60 30 10 palette">
+                <span class="swatch-60" style="background:#F4EFE6"></span>
+                <span class="swatch-30" style="background:#1B2A4A"></span>
+                <span class="swatch-10" style="background:#FF5F1F"></span>
+              </div>
+              <p class="swatch-codes">Group 25 Ivory Royal Navy | #F4EFE6 / #1B2A4A / #FF5F1F</p>
+              <a class="style-cta" href="/webdesign/real-estate/coastal-estate/">Open Coastal Estate</a>
+            </div>
+          </article>
+
+          <article class="style-card">
+            <div class="style-thumb">
+              <img src="/webdesign/assets/img/real-estate/swiss-hero.webp" alt="Minimalist open-concept modern residence interior with architectural lines" width="1400" height="900" loading="lazy">
+            </div>
+            <div class="style-body">
+              <h3 class="style-name specimen-swiss">Swiss Modern Listings</h3>
+              <p class="style-desc">Kestrel Modern Realty. Precision Swiss grid typography built for high-velocity urban lofts and new developments.</p>
+              <p class="style-spec">Interactive: Filterable Active Listings Board</p>
+              <div class="swatch-bar" aria-label="Quanova Group 22 Kelvane 60 30 10 palette">
+                <span class="swatch-60" style="background:#ECEAE6"></span>
+                <span class="swatch-30" style="background:#16181D"></span>
+                <span class="swatch-10" style="background:#F2A23A"></span>
+              </div>
+              <p class="swatch-codes">Group 22 Kelvane | #ECEAE6 / #16181D / #F2A23A</p>
+              <a class="style-cta" href="/webdesign/real-estate/swiss-modern-listings/">Open Swiss Modern</a>
+            </div>
+          </article>
+
+          <article class="style-card">
+            <div class="style-thumb">
+              <img src="/webdesign/assets/img/real-estate/hill-hero.webp" alt="Limestone and timber Hill Country estate exterior surrounded by mature trees" width="1200" height="771" loading="lazy">
+            </div>
+            <div class="style-body">
+              <h3 class="style-name specimen-hill">Warm Hill Country</h3>
+              <p class="style-desc">Caldwell Ranch And Estate Group. Warm linen and espresso tones for limestone custom homes and ranch acreage.</p>
+              <p class="style-spec">Interactive: Neighborhood And Floorplan Switcher</p>
+              <div class="swatch-bar" aria-label="Quanova Group 2 Linen Edition 60 30 10 palette">
+                <span class="swatch-60" style="background:#EFE7D6"></span>
+                <span class="swatch-30" style="background:#3A2A22"></span>
+                <span class="swatch-10" style="background:#E8641E"></span>
+              </div>
+              <p class="swatch-codes">Group 2 Linen Edition | #EFE7D6 / #3A2A22 / #E8641E</p>
+              <a class="style-cta" href="/webdesign/real-estate/warm-hill-country/">Open Warm Hill Country</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Riva Strategies</p>
+          <p class="footer-note">Real estate and luxury development website archetypes built by Riva Strategies, a digital marketing and web development firm.</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Real Estate Styles</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/real-estate/luxury-noir/">Luxury Noir</a></li>
+            <li><a href="/webdesign/real-estate/coastal-estate/">Coastal Estate</a></li>
+            <li><a href="/webdesign/real-estate/swiss-modern-listings/">Swiss Modern Listings</a></li>
+            <li><a href="/webdesign/real-estate/warm-hill-country/">Warm Hill Country</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Direct Contact</h2>
+          <ul class="footer-links">
+            <li><a href="tel:+18329050570">832-905-0570</a></li>
+            <li><a href="/webdesign/">Back To Design Menu</a></li>
+            <li><a href="https://rivastrategies.com">Riva Strategies</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+            <li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Real Estate And Luxury Developments Design Menu (Noindex Preview)</span>
+        <a class="built-by" href="https://rivastrategies.com">
+          <img src="/webdesign/assets/img/riva-logo-light.webp" alt="Riva Strategies Logo" width="55" height="20" style="height:20px;width:auto;">
+          <span>Built By Riva Strategies</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="hosp-switcher-bar" aria-label="Real Estate Style Switcher">
+    <a class="hosp-switcher-link hosp-switcher-link--home" href="/webdesign/">Back To Design Menu</a>
+    <a class="hosp-switcher-link" href="/webdesign/real-estate/" aria-current="page">All 4 Styles</a>
+    <a class="hosp-switcher-link" href="/webdesign/real-estate/luxury-noir/">Luxury Noir</a>
+    <a class="hosp-switcher-link" href="/webdesign/real-estate/coastal-estate/">Coastal Estate</a>
+    <a class="hosp-switcher-link" href="/webdesign/real-estate/swiss-modern-listings/">Swiss Modern</a>
+    <a class="hosp-switcher-link" href="/webdesign/real-estate/warm-hill-country/">Hill Country</a>
+  </nav>
+
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+    <p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+    </div>
+  </aside>
+
+  <script src="/webdesign/assets/shared.js" defer></script>
+</body>
+</html>

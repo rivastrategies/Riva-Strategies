@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Sable And Sage Integrative Medicine | Botanical Concierge Wellness Preview</title>
+  <meta name="description" content="Botanical Concierge Wellness clinic website concept built by Riva Strategies with interactive Clinical Services And Specialty Board.">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    /* Quanova Group 4 Mint Edition: 60% Mint Sorbet #BFE6D3 | 30% Deep Ocean #173B4F | 10% Hot Coral #FF5A5F */
+    :root {
+      --bg: #BFE6D3;
+      --surface: #E7F5EE;
+      --ocean: #173B4F;
+      --ink: #173B4F;
+      --ink-muted: #295167;
+      --accent: #FF5A5F;
+      --accent-ink: #111B24;
+      --line: rgba(23, 59, 79, 0.22);
+      --glass-bg: rgba(191, 230, 211, 0.9);
+      --glass-solid: #173B4F;
+      --glass-solid-ink: #E7F5EE;
+      --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .bt-header {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 0;
+    }
+    .bt-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .bt-brand {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .bt-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 0.875rem;
+    }
+    .bt-nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .bt-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .bt-btn--ocean {
+      background: var(--ocean);
+      color: #E7F5EE;
+    }
+
+    /* Botanical Sanctuary Hero (Wide Editorial Layout) */
+    .bt-hero {
+      padding: clamp(32px, 5vw, 64px) 0 clamp(40px, 5vw, 68px);
+      border-bottom: 1px solid var(--line);
+    }
+    .bt-hero-top {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 28px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+    .bt-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.25rem, 5vw, 4.1rem);
+      line-height: 1.04;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .bt-lead {
+      font-size: 1rem;
+      color: var(--ink-muted);
+      margin: 0 0 18px;
+    }
+    .bt-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .bt-hero-media {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      aspect-ratio: 16 / 8.5;
+      background: var(--ocean);
+    }
+    .bt-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Sections */
+    .bt-section {
+      padding: clamp(46px, 6vw, 84px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .bt-section--ocean {
+      background: var(--ocean);
+      color: #E7F5EE;
+      --line: rgba(231, 245, 238, 0.2);
+    }
+    .bt-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+    .bt-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.4vw, 2.7rem);
+      font-weight: 500;
+      line-height: 1.08;
+      margin: 0;
+    }
+    .bt-sub {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+    }
+    .bt-section--ocean .bt-sub {
+      color: #C7E3D7;
+    }
+
+    /* Filterable Clinical Services & Specialty Board */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .filter-tab {
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--ocean);
+      background: transparent;
+      color: var(--ocean);
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-tab[aria-pressed="true"] {
+      background: var(--ocean);
+      color: #E7F5EE;
+    }
+    .specialty-board {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .specialty-row {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+      display: grid;
+      gap: 8px;
+    }
+    .specialty-row[hidden] {
+      display: none;
+    }
+    .specialty-cat {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+    .specialty-row h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    .specialty-row p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+    .specialty-meta {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ocean);
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+
+    /* 2x2 Gallery */
+    .gallery-note {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: #C7E3D7;
+      margin: 0 0 20px;
+    }
+    .bt-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .bt-figure {
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .bt-figure img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+    .bt-figure figcaption {
+      font-size: 0.88rem;
+      color: #D7EFE3;
+    }
+
+    /* Concierge Intake */
+    .intake-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .intake-form {
+      display: grid;
+      gap: 14px;
+      background: var(--surface);
+      padding: 24px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+    }
+    .intake-form label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .intake-form input,
+    .intake-form textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      color: var(--ink);
+      font: inherit;
+    }
+    .intake-status {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ocean);
+      margin: 0;
+    }
+
+    @media (max-width: 860px) {
+      .bt-hero-top,
+      .bt-head,
+      .intake-grid {
+        grid-template-columns: 1fr;
+      }
+      .bt-hero-media {
+        aspect-ratio: 16 / 10;
+      }
+    }
+    @media (max-width: 720px) {
+      .specialty-board,
+      .bt-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .specialty-row {
+        padding: 14px;
+      }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalClinic",
+    "name": "Sable And Sage Integrative Medicine (Sample Concept)",
+    "description": "Botanical concierge wellness and integrative medicine website preview built by Riva Strategies.",
+    "telephone": "+1-832-905-0570",
+    "url": "https://rivastrategies.com/webdesign/medical-medspa/botanical-wellness/"
+  }
+  </script>
+</head>
+<body class="has-hosp-switcher">
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <header class="bt-header">
+    <div class="container bt-header-inner">
+      <a class="bt-brand" href="/webdesign/medical-medspa/botanical-wellness/">Sable And Sage Integrative Medicine</a>
+      <nav class="bt-nav" aria-label="Primary Navigation">
+        <a href="#specialty-board">Clinical Specialties</a>
+        <a href="#sanctuary">Wellness Sanctuary</a>
+        <a href="#membership">Concierge Care</a>
+        <a href="#membership" class="bt-btn">Begin Intake</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="bt-hero">
+      <div class="container">
+        <div class="bt-hero-top">
+          <h1 class="bt-h1">Restorative Longevity Rooted In Clinical Science</h1>
+          <div>
+            <p class="bt-lead">Comprehensive biomarker panels, personalized IV micronutrient infusions, hormone optimization, and botanical skin recovery inside a sunlit medical sanctuary.</p>
+            <div class="bt-hero-actions">
+              <a class="bt-btn" href="#specialty-board">Filter Clinical Services</a>
+              <a class="bt-btn bt-btn--ocean" href="#membership">Request Membership Call</a>
+            </div>
+          </div>
+        </div>
+        <div class="bt-hero-media">
+          <img src="/webdesign/assets/img/medical-medspa/botanical-hero.webp" alt="Sunlit botanical stone wellness lounge surrounded by lush architectural plants" width="1280" height="720" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section id="specialty-board" class="bt-section" aria-labelledby="specialty-heading">
+      <div class="container">
+        <div class="bt-head">
+          <h2 id="specialty-heading" class="bt-h2">Clinical Services And Specialty Board</h2>
+          <p class="bt-sub">Filter our core integrative protocols by focus area to review appointment duration, diagnostic requirements, and clinical approach.</p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter Clinical Specialties">
+          <button type="button" class="filter-tab" data-filter="all" aria-pressed="true">All Specialties</button>
+          <button type="button" class="filter-tab" data-filter="longevity" aria-pressed="false">Longevity And IV</button>
+          <button type="button" class="filter-tab" data-filter="hormone" aria-pressed="false">Hormone And Metabolic</button>
+          <button type="button" class="filter-tab" data-filter="skin" aria-pressed="false">Regenerative Skin</button>
+          <button type="button" class="filter-tab" data-filter="diagnostics" aria-pressed="false">Preventive Diagnostics</button>
+        </div>
+
+        <div class="specialty-board" id="bt-board">
+          <article class="specialty-row" data-cat="longevity">
+            <p class="specialty-cat">Longevity And IV</p>
+            <h3>Cellular NAD+ And Micronutrient Infusion</h3>
+            <p>Slow-drip intravenous replenishment customized around recent cellular oxidative stress panels and energy metabolism goals.</p>
+            <span class="specialty-meta">Duration: 75 Minutes | Hydration Prep Recommended</span>
+          </article>
+          <article class="specialty-row" data-cat="hormone">
+            <p class="specialty-cat">Hormone And Metabolic</p>
+            <h3>Endocrine And Thyroid Mapping</h3>
+            <p>Full-spectrum hormone evaluation pairing morning bloodwork with sleep architecture and nutrition coaching.</p>
+            <span class="specialty-meta">Duration: 60 Minutes | Fasting Lab Panel Prior</span>
+          </article>
+          <article class="specialty-row" data-cat="skin">
+            <p class="specialty-cat">Regenerative Skin</p>
+            <h3>Exosome And Botanical Microneedling</h3>
+            <p>Collagen-inducing dermal channels finished with plant-derived barrier lipids and calming mineral light therapy.</p>
+            <span class="specialty-meta">Duration: 55 Minutes | 24-Hour Gentle Recovery</span>
+          </article>
+          <article class="specialty-row" data-cat="diagnostics">
+            <p class="specialty-cat">Preventive Diagnostics</p>
+            <h3>Executive Cardiometabolic Baseline</h3>
+            <p>Comprehensive vascular inflammation markers, ApoB lipid testing, and body composition screening reviewed line by line.</p>
+            <span class="specialty-meta">Duration: 90 Minutes | Written 12-Month Roadmap</span>
+          </article>
+          <article class="specialty-row" data-cat="longevity">
+            <p class="specialty-cat">Longevity And IV</p>
+            <h3>Immune And Travel Recovery Drip</h3>
+            <p>High-absorption vitamin C, zinc, magnesium, and B-complex infusion formulated for frequent travelers and athletes.</p>
+            <span class="specialty-meta">Duration: 45 Minutes | Same-Week Scheduling</span>
+          </article>
+          <article class="specialty-row" data-cat="skin">
+            <p class="specialty-cat">Regenerative Skin</p>
+            <h3>Lymphatic Sculpting And Barrier Facial</h3>
+            <p>Manual facial drainage paired with non-irritating enzyme exfoliation to reduce puffiness and restore epidermal hydration.</p>
+            <span class="specialty-meta">Duration: 60 Minutes | Zero Social Downtime</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sanctuary" class="bt-section bt-section--ocean" aria-labelledby="sanctuary-heading">
+      <div class="container">
+        <div class="bt-head">
+          <h2 id="sanctuary-heading" class="bt-h2">Inside The Wellness Sanctuary</h2>
+          <p class="bt-sub">Natural stone textures, warm herbal infusions, and unhurried private suites built to replace sterile clinical waiting rooms.</p>
+        </div>
+        <p class="gallery-note">Sample Concept Photography: Editorial photography shown below reflects the botanical concierge wellness atmosphere for a custom clinic build.</p>
+        <div class="bt-gallery">
+          <figure class="bt-figure">
+            <img src="/webdesign/assets/img/medical-medspa/botanical-g1.webp" alt="Modern luxury wellness spa lounge with loungers and natural architectural finishes" width="640" height="480" loading="lazy">
+            <figcaption>Hydrotherapy And Recovery Lounge</figcaption>
+          </figure>
+          <figure class="bt-figure">
+            <img src="/webdesign/assets/img/medical-medspa/botanical-g2.webp" alt="Daylit indoor wellness suite overlooking serene natural landscape" width="640" height="480" loading="lazy">
+            <figcaption>Daylit Infusion And Rest Suite</figcaption>
+          </figure>
+          <figure class="bt-figure">
+            <img src="/webdesign/assets/img/medical-medspa/botanical-g3.webp" alt="Herbal tea service and smooth river stones arranged inside a tranquil spa room" width="640" height="480" loading="lazy">
+            <figcaption>Botanical Tea And Apothecary Bar</figcaption>
+          </figure>
+          <figure class="bt-figure">
+            <img src="/webdesign/assets/img/medical-medspa/botanical-g4.webp" alt="Integrative physician conducting a focused personal consultation" width="640" height="480" loading="lazy">
+            <figcaption>Physician Longevity Consultation</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="membership" class="bt-section" aria-labelledby="membership-heading">
+      <div class="container intake-grid">
+        <div>
+          <h2 id="membership-heading" class="bt-h2">Concierge Membership And Single Visits</h2>
+          <p class="bt-sub" style="margin-top:14px;">Patients may schedule individual diagnostic or aesthetic protocols or enroll in an annual longevity membership with direct physician messaging and quarterly lab reviews.</p>
+          <p style="margin-top:18px;font-size:0.92rem;">Concierge Desk: <a href="tel:+18329050570">832-905-0570</a></p>
+        </div>
+        <form class="intake-form" id="bt-intake-form" novalidate>
+          <div>
+            <label for="bt-name">Your Name</label>
+            <input id="bt-name" type="text" required placeholder="Claire Dawson">
+          </div>
+          <div>
+            <label for="bt-email">Email Address</label>
+            <input id="bt-email" type="email" required placeholder="member@example.com">
+          </div>
+          <div>
+            <label for="bt-goals">Primary Health Or Wellness Focus</label>
+            <textarea id="bt-goals" rows="3" placeholder="Biomarker baseline, IV therapy, hormone mapping, or regenerative skin care."></textarea>
+          </div>
+          <button type="submit" class="bt-btn">Request Intake Call</button>
+          <p class="intake-status" id="bt-intake-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Sable And Sage Integrative Medicine</p>
+          <p class="footer-note">Sample botanical concierge wellness concept built by Riva Strategies for design selection.</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Navigation</h2>
+          <ul class="footer-links">
+            <li><a href="#specialty-board">Clinical Specialties</a></li>
+            <li><a href="#sanctuary">Wellness Sanctuary</a></li>
+            <li><a href="#membership">Concierge Care</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Design Menu</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/">Back To Design Menu</a></li>
+            <li><a href="/webdesign/medical-medspa/">All 4 Medical Styles</a></li>
+            <li><a href="tel:+18329050570">Call 832-905-0570</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+            <li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Sample Wellness Concept: Botanical Concierge (Noindex Preview)</span>
+        <a class="built-by" href="https://rivastrategies.com">
+          <span class="built-by-mark" aria-hidden="true">R</span>
+          <span>Built By Riva Strategies</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="hosp-switcher-bar" aria-label="Medical And MedSpa Style Switcher">
+    <a class="hosp-switcher-link hosp-switcher-link--home" href="/webdesign/">Back To Design Menu</a>
+    <a class="hosp-switcher-link" href="/webdesign/medical-medspa/">All 4 Styles</a>
+    <a class="hosp-switcher-link" href="/webdesign/medical-medspa/clinical-swiss/">Clinical Swiss</a>
+    <a class="hosp-switcher-link" href="/webdesign/medical-medspa/dark-sculptural/">Dark Sculptural</a>
+    <a class="hosp-switcher-link" href="/webdesign/medical-medspa/botanical-wellness/" aria-current="page">Botanical Wellness</a>
+    <a class="hosp-switcher-link" href="/webdesign/medical-medspa/editorial-dermatology/">Editorial Dermatology</a>
+  </nav>
+
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+    <p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+    </div>
+  </aside>
+
+  <script src="/webdesign/assets/shared.js" defer></script>
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll(".filter-tab");
+      var cards = document.querySelectorAll(".specialty-row");
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          var filter = tab.getAttribute("data-filter");
+          tabs.forEach(function (t) {
+            t.setAttribute("aria-pressed", String(t === tab));
+          });
+          cards.forEach(function (card) {
+            var cat = card.getAttribute("data-cat");
+            card.hidden = filter !== "all" && cat !== filter;
+          });
+        });
+      });
+
+      var form = document.getElementById("bt-intake-form");
+      if (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          document.getElementById("bt-intake-status").textContent = "Sample preview received: in a live wellness clinic build, this links to your HIPAA-ready intake portal.";
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

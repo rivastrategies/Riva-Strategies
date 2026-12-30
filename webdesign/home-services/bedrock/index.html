@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bedrock | Calder Field Foundations | Riva Design Menu</title>
+<meta name="description" content="Bedrock sample concept website for foundation inspection and repair, with an interactive guide to foundation warning signs.">
+<link rel="stylesheet" href="/webdesign/assets/shared.css">
+<link rel="preload" as="image" href="/webdesign/assets/img/home-services/bed-hero.webp">
+<link rel="preload" as="font" type="font/woff" href="/webdesign/assets/fonts/home-services/bedrock.woff" crossorigin>
+<style>
+/* Quanova Group 10 Midnight Edition: 60% Midnight Navy #18213A | 30% Brushed Gold #C8A86B | 10% Flamingo Pink #FF5C8A (quanova-color-palettes-2026-12-23.md) */
+@font-face { font-family:'Bodoni Moda'; src:url('/webdesign/assets/fonts/home-services/bedrock.woff') format('woff'); font-display:swap; font-weight:100 900; }
+:root {
+ --bg:#18213A; --ink:#C8A86B; --accent:#FF5C8A; --accent-ink:#18213A;
+ --surface:color-mix(in srgb,#18213A 88%,#C8A86B 12%);
+ --surface-alt:color-mix(in srgb,#18213A 80%,#C8A86B 20%);
+ --line:color-mix(in srgb,#C8A86B 38%,transparent);
+ --glass-bg:color-mix(in srgb,#18213A 96%,transparent);
+ --glass-solid:#18213A; --glass-solid-ink:#C8A86B;
+ --display:'Bodoni Moda', Didot, Bodoni MT, Georgia, serif; --radius:0px;
+}
+
+html,body{background:var(--bg);color:var(--ink);}
+body{font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;}
+h1,h2,h3,p{margin-top:0;}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.02;letter-spacing:-.015em;margin-bottom:20px;text-wrap:balance;}
+h2{font-size:clamp(2rem,4.2vw,3.6rem);}
+h3{font-size:1.5rem;line-height:1.12;margin-bottom:10px;}
+a{text-underline-offset:3px;}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--bg);}
+.inv :focus-visible,.inv:focus-visible{outline-color:var(--bg);box-shadow:0 0 0 3px var(--ink);}
+.site-header{position:relative;z-index:10;}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px;}
+.brand{font-family:var(--display);font-size:1.55rem;font-weight:700;text-decoration:none;line-height:1.05;}
+.nav{display:flex;align-items:center;gap:26px;font-size:.9rem;}
+.nav a{text-decoration:none;padding:8px 0;}
+.nav a:hover{text-decoration:underline;}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;background:var(--accent);color:var(--accent-ink);border:2px solid var(--accent);border-radius:var(--radius);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;text-align:center;transition:filter .15s;}
+.btn:hover{filter:brightness(.94);}
+.text-link{font-weight:600;text-underline-offset:5px;}
+.lead{font-size:clamp(1rem,1.35vw,1.18rem);line-height:1.55;max-width:48ch;margin-bottom:24px;}
+.section{padding:clamp(48px,6vw,88px) 0;}
+.inv{background:var(--ink);color:var(--bg);}
+.intro{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:end;margin-bottom:36px;}
+.intro h2,.intro p{margin-bottom:0;}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;}
+.photo-note{font-size:.8rem;opacity:.9;margin:0 0 18px;background:transparent;white-space:nowrap;}
+.gallery figure{margin:0;}
+.gallery img,.service-img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius);}
+.gallery figcaption{padding-top:10px;font-size:.88rem;}
+.service p{margin-bottom:0;}
+.service-img{margin-bottom:16px;}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start;}
+.process{list-style:none;padding:0;margin:0;counter-reset:none;}
+.process li{display:grid;grid-template-columns:minmax(120px,.7fr) 1.3fr;gap:24px;padding:22px 0;border-top:1px solid currentColor;}
+.process li:last-child{border-bottom:1px solid currentColor;}
+.process h3,.process p{margin:0;}
+details{border-top:1px solid var(--line);padding:18px 0;}
+details:last-child{border-bottom:1px solid var(--line);}
+summary{cursor:pointer;font-weight:700;font-size:1.05rem;}
+details p{margin:12px 0 0;max-width:65ch;}
+.fields{display:grid;gap:22px;}
+.field{display:grid;gap:8px;min-width:0;}
+.field label,.field-label{font-weight:700;font-size:.93rem;}
+.range-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;}
+.range-head output{font-family:var(--display);font-size:1.4rem;font-weight:700;}
+input,select,textarea{font:inherit;color:inherit;width:100%;min-width:0;}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{min-height:46px;padding:11px 12px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-radius:var(--radius);}
+input[type=range]{accent-color:var(--ink);min-height:30px;margin:0;cursor:pointer;}
+select option{background:var(--bg);color:var(--ink);}
+.result{background:var(--ink);color:var(--bg);padding:clamp(24px,3vw,40px);border-radius:var(--radius);align-self:stretch;display:flex;flex-direction:column;justify-content:center;}
+.big{font-family:var(--display);font-size:clamp(3rem,6vw,5rem);line-height:1;margin:0 0 8px;font-weight:700;}
+.dl{margin:20px 0;display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.dl dt{font-size:.85rem;}
+.dl dd{margin:3px 0 0;font-size:1.25rem;font-weight:700;}
+.fine{font-size:.82rem;line-height:1.5;margin:16px 0 0;}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.choices.check4{grid-template-columns:repeat(2,minmax(0,1fr));}
+.choice{display:flex;gap:10px;align-items:center;min-height:50px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--radius);cursor:pointer;font-size:.92rem;}
+.choice input{width:18px;height:18px;flex:0 0 18px;accent-color:var(--ink);margin:0;}
+.choice:has(:checked){border-color:var(--ink);background:var(--surface);}
+fieldset{border:0;padding:0;margin:0;min-width:0;}
+legend{font-weight:700;font-size:.93rem;margin-bottom:10px;padding:0;}
+.result ul{padding-left:20px;margin:12px 0;}
+.result li{margin:6px 0;}
+.result a{color:inherit;}
+.contact-form{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.contact-form .wide{grid-column:1/-1;}
+.contact-form .btn{justify-self:start;}
+.preview-status{margin:0;}
+.site-footer{margin-top:0;background:var(--bg);color:var(--ink);border-top:1px solid var(--line);}
+.footer-note,.footer-heading,.footer-links a,.footer-bottom{opacity:1;}
+.footer-bottom .built-by{min-height:32px;}
+.hosp-switcher-bar{background:var(--bg);color:var(--ink);border-color:var(--line);}
+.hosp-switcher-bar .hosp-switcher-link{color:var(--ink);}
+.hosp-switcher-bar .hosp-switcher-link[aria-current="page"]{background:var(--ink);color:var(--bg);}
+.hosp-switcher-link--home{opacity:1;}
+.has-hosp-switcher{padding-bottom:calc(var(--switch-h,64px) + 28px);}
+.has-hosp-switcher .cookie-banner{bottom:calc(var(--switch-h,52px) + 26px);}
+.cookie-btn{border-color:currentColor;}
+section[id]{scroll-margin-top:16px;}
+[hidden]{display:none!important;}
+body .hosp-switcher-bar{background:var(--bg);border:1px solid var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.22);}
+body .cookie-banner{background:var(--glass-solid);color:var(--glass-solid-ink);border:1px solid color-mix(in srgb,var(--glass-solid-ink) 55%,var(--glass-solid));}
+body #cookie-banner :focus-visible{outline-color:var(--glass-solid-ink);box-shadow:none;}
+@media(max-width:1000px){
+ .intro{grid-template-columns:1.4fr 1fr;gap:24px;}
+ .grid4{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .header-inner{min-height:0;padding-block:14px;flex-wrap:wrap;gap:6px 20px;}
+ .nav{gap:18px;font-size:.86rem;}
+}
+@media(max-width:900px){
+ .hosp-switcher-bar{width:calc(100% - 16px);max-width:none;bottom:8px;border-radius:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:5px;overflow:visible;}
+ .hosp-switcher-bar .hosp-switcher-link{padding:3px 2px;min-height:32px;white-space:normal;text-align:center;line-height:1.1;font-size:.74rem;}
+ .hosp-switcher-bar .hosp-switcher-link--home{grid-column:span 2;border-radius:var(--radius-pill);border-right:0;text-transform:none;letter-spacing:0;font-family:inherit;}
+ .hosp-switcher-bar .switch-all{grid-column:span 2;}
+ .has-hosp-switcher .cookie-banner{bottom:calc(var(--switch-h,82px) + 18px);left:8px;right:8px;max-width:none;padding:8px 10px;border-radius:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;}
+ .cookie-banner p{font-size:.72rem;line-height:1.3;opacity:1;}
+ .cookie-actions{gap:4px;}
+ .cookie-btn{padding:0 8px;min-height:36px;font-size:.75rem;border-radius:7px;}
+}
+@media(max-width:700px){
+ :root{--gutter:16px;}
+ .header-inner{padding-block:10px 4px;gap:0;}
+ .brand{font-size:1.25rem;}
+ .nav{width:100%;justify-content:space-between;gap:6px;font-size:.76rem;}.nav a{white-space:nowrap;}
+ .intro,.split{grid-template-columns:1fr;gap:20px;}
+ .grid4{gap:22px 12px;}
+ .service h3{font-size:1.2rem;}
+ .service p,.gallery figcaption{font-size:.84rem;line-height:1.45;}
+ .process li{grid-template-columns:1fr 1fr;gap:12px;padding:18px 0;}
+ .process h3{font-size:1.2rem;}
+ .process p{font-size:.88rem;}
+ .footer-grid{grid-template-columns:1fr 1fr;gap:24px 16px;}
+ .photo-note{white-space:nowrap;font-size:.7rem;}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important;}
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+}
+
+
+:root{--radius:2px;}
+body{font-family:"Trebuchet MS",Arial,sans-serif;}
+h1,h2,h3{font-weight:400;letter-spacing:-.025em;}
+.brand{font-weight:400;font-size:1.6rem;}
+.site-header{border-bottom:1px solid var(--line);}
+.hero{position:relative;min-height:650px;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line);}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.65);}
+.hero-content{position:relative;display:flex;justify-content:flex-end;padding-block:48px;}
+.hero-copy{background:var(--bg);width:min(100%,570px);padding:48px;border:1px solid var(--ink);}
+.hero h1{font-size:clamp(3.4rem,5.3vw,5rem);line-height:.98;margin-bottom:24px;}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--ink);}
+.tabs button{font-family:inherit;font-size:.95rem;min-height:54px;padding:12px;background:transparent;color:var(--ink);border:0;border-bottom:4px solid transparent;cursor:pointer;}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-bottom-color:var(--accent);font-weight:700;}
+.tabpanel{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,72px);padding-top:36px;align-items:center;}
+.tabpanel img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;}
+.tabpanel h3{font-size:clamp(1.8rem,3vw,2.6rem);}
+.tabpanel h4{font-size:.95rem;margin:24px 0 10px;}
+.tabpanel li{margin:8px 0;}
+.tabpanel:not([hidden]){animation:panel-in .25s ease-out;}
+@keyframes panel-in{from{opacity:.3}to{opacity:1}}
+.service{border-top:1px solid var(--bg);padding-top:22px;}
+.service-line{display:none;}
+.report{padding:clamp(48px,6vw,88px) 0;}
+.report-table{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;}
+.report-table>div{display:grid;grid-template-columns:1fr 1.3fr;gap:20px;border-top:1px solid var(--line);padding:24px 0;}
+.report-table p{margin:0;}
+.contact-dark{background:var(--surface);}
+@media(max-width:1000px){
+ .hero{min-height:0;display:block;}
+ .hero-bg{position:relative;height:390px;}
+ .hero-content{display:block;padding:0 0 0;margin-top:-70px;}
+ .hero-copy{width:100%;padding:32px;}
+ .tabs{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .report-table{grid-template-columns:1fr 1fr;gap:0 24px;}
+ .report-table>div{grid-template-columns:1fr;gap:0;}
+}
+@media(max-width:700px){
+ .brand{font-size:1.3rem;}
+ .hero-bg{height:300px;}
+ .hero{display:flex;flex-direction:column;}
+ .hero-content{order:0;margin-top:0;margin-bottom:-48px;padding:0;z-index:2;}
+ .hero-bg{order:1;}
+ .hero-copy{padding:22px 16px 24px;border-left:0;border-right:0;}
+ .hero .lead{font-size:.95rem;margin-bottom:16px;}
+ .hero h1{font-size:2.65rem;line-height:1;margin-bottom:14px;}
+ .hero-content{display:flex;flex-direction:column;}
+ .tabpanel{grid-template-columns:1fr;gap:22px;padding-top:24px;}
+ .tabs button{font-size:.82rem;padding:8px;}
+ .service h3{font-size:1.3rem;}
+ .report-table{gap:0 14px;}
+ .report-table h3{font-size:1.25rem;}
+ .report-table p{font-size:.86rem;}
+}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;transform-style:flat;}}
+</style>
+</head>
+<body class="has-hosp-switcher">
+<a class="skip-link" href="#main-content">Skip To Main Content</a>
+<header class="site-header"><div class="container header-inner">
+<a class="brand" href="#main-content">Calder Field Foundations</a>
+<nav class="nav" aria-label="Calder Field Foundations Navigation"><a href="#signs">Warning Signs</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#contact">Inspection</a></nav>
+</div></header>
+<main id="main-content">
+
+<section class="hero" aria-labelledby="hero-title">
+ <img class="hero-bg" src="/webdesign/assets/img/home-services/bed-hero.webp" alt="Construction worker on steel reinforcement for a concrete foundation" width="1440" height="900" fetchpriority="high">
+ <div class="container hero-content"><div class="hero-copy">
+  <h1 id="hero-title">Start With What Holds The House</h1>
+  <p class="lead">Foundation inspections and repair plans based on measured elevations, visible damage, and drainage around your home.</p>
+  <a class="btn" href="#contact">Request A Foundation Inspection</a>
+ </div></div>
+</section>
+
+<section id="signs" class="section" aria-labelledby="signs-title"><div class="container">
+<div class="intro"><h2 id="signs-title">Read The Signs In Your House</h2><p>Select the concern that brought you here. These notes help you prepare for an inspection and do not replace one.</p></div>
+<div class="tabs" role="tablist" aria-label="Foundation Concerns"><button type="button" role="tab" id="tab-cracks" aria-controls="panel-cracks" aria-selected="true" tabindex="0">Wall Cracks</button><button type="button" role="tab" id="tab-doors" aria-controls="panel-doors" aria-selected="false" tabindex="-1">Doors And Floors</button><button type="button" role="tab" id="tab-drainage" aria-controls="panel-drainage" aria-selected="false" tabindex="-1">Water And Drainage</button><button type="button" role="tab" id="tab-plans" aria-controls="panel-plans" aria-selected="false" tabindex="-1">Before Buying Or Building</button></div>
+<div role="tabpanel" id="panel-cracks" aria-labelledby="tab-cracks" tabindex="0" class="tabpanel" >
+<div><img src="/webdesign/assets/img/home-services/bed-g1.webp" alt="Vertical crack running through an aged brick wall" width="640" height="480" loading="lazy" decoding="async"></div><div><h3>Look For Changes In Cracks</h3><p>Diagonal cracks that start at the corners of doors or windows can occur when part of a house moves. Note the width and direction, and record whether the crack grows.</p><h4>What To Record</h4><ul><li>Photograph the crack beside a ruler.</li><li>Mark the date of each observation.</li><li>Report sudden widening or displaced masonry.</li></ul></div></div><div role="tabpanel" id="panel-doors" aria-labelledby="tab-doors" tabindex="0" class="tabpanel" hidden>
+<div><img src="/webdesign/assets/img/home-services/bed-g4.webp" alt="Damaged interior plaster exposing the brickwork behind it" width="640" height="480" loading="lazy" decoding="async"></div><div><h3>Check How Doors And Floors Behave</h3><p>A sticking door can come from humidity, worn hinges, or movement in the structure. Several doors changing at once, especially with sloping floors, deserve a closer look.</p><h4>What To Record</h4><ul><li>Note which doors and windows stick.</li><li>Look for gaps between walls and trim.</li><li>Record any uneven areas in the floor.</li></ul></div></div><div role="tabpanel" id="panel-drainage" aria-labelledby="tab-drainage" tabindex="0" class="tabpanel" hidden>
+<div><img src="/webdesign/assets/img/home-services/bed-g2.webp" alt="Concrete footings and timber forms at a foundation construction site" width="640" height="480" loading="lazy" decoding="async"></div><div><h3>Follow Water Around The House</h3><p>Soil expands and contracts as its moisture changes. Water collecting beside the foundation or a long dry spell can both affect the ground supporting a house.</p><h4>What To Record</h4><ul><li>Check where downspouts discharge.</li><li>Look for standing water after rain.</li><li>Report plumbing leaks or unusually wet soil.</li></ul></div></div><div role="tabpanel" id="panel-plans" aria-labelledby="tab-plans" tabindex="0" class="tabpanel" hidden>
+<div><img src="/webdesign/assets/img/home-services/bed-g3.webp" alt="Two engineers in hard hats reviewing building plans on a laptop" width="640" height="480" loading="lazy" decoding="async"></div><div><h3>Prepare For A Structural Review</h3><p>For a purchase, addition, or renovation, gather existing drawings and repair records. An inspection can then focus on the areas affected by the proposed work.</p><h4>What To Record</h4><ul><li>Collect previous inspection reports.</li><li>List known repairs and their dates.</li><li>Describe any planned changes to the building.</li></ul></div></div>
+</div></section>
+
+<section id="services" class="section inv" aria-labelledby="services-title"><div class="container">
+<h2 id="services-title">Foundation Assessment And Repair</h2>
+<div class="grid4">
+<article class="service"><span class="service-line"></span><h3>Elevation Surveys</h3><p>Floor measurements show where a structure is level and where it has changed.</p></article>
+<article class="service"><h3>Slab Stabilization</h3><p>Repair options for settled concrete slabs, selected after reviewing the survey findings.</p></article>
+<article class="service"><h3>Pier And Beam Repair</h3><p>Assessment of beams, joists, piers, and moisture conditions beneath raised floors.</p></article>
+<article class="service"><h3>Drainage Corrections</h3><p>Recommendations for grading, gutters, and surface water near the foundation.</p></article>
+</div></div></section>
+
+<section id="report" class="report" aria-labelledby="report-title"><div class="container">
+<div class="report-head"><h2 id="report-title">What Your Inspection Report Covers</h2></div>
+<div class="report-table">
+<div><h3>Site Observations</h3><p>Cracks, doors, floors, exterior drainage, and accessible structural areas.</p></div>
+<div><h3>Recorded Measurements</h3><p>Elevation readings and a drawing that identifies where measurements were taken.</p></div>
+<div><h3>Proposed Next Steps</h3><p>Monitoring, further investigation, or a repair scope, with reasons for each recommendation.</p></div>
+<div><h3>Limits Of The Inspection</h3><p>Areas that could not be accessed and conditions that may require another specialist.</p></div>
+</div></div></section>
+
+<section id="gallery" class="section " aria-labelledby="gallery-heading"><div class="container">
+<h2 id="gallery-heading">Foundations And Structural Details</h2>
+<p class="photo-note">Sample concept photography from Pexels, for preview only.</p>
+<div class="grid4 gallery"><figure><img src="/webdesign/assets/img/home-services/bed-g1.webp" alt="Vertical crack running through an aged brick wall" width="640" height="480" loading="lazy" decoding="async"><figcaption>Brick Wall Crack</figcaption></figure><figure><img src="/webdesign/assets/img/home-services/bed-g2.webp" alt="Concrete footings and timber forms at a foundation construction site" width="640" height="480" loading="lazy" decoding="async"><figcaption>Concrete Footings</figcaption></figure><figure><img src="/webdesign/assets/img/home-services/bed-g3.webp" alt="Two engineers in hard hats reviewing building plans on a laptop" width="640" height="480" loading="lazy" decoding="async"><figcaption>Reviewing Structural Plans</figcaption></figure><figure><img src="/webdesign/assets/img/home-services/bed-g4.webp" alt="Damaged interior plaster exposing the brickwork behind it" width="640" height="480" loading="lazy" decoding="async"><figcaption>Interior Wall Damage</figcaption></figure></div></div></section>
+
+<section id="questions" class="section " aria-labelledby="faq-heading"><div class="container split">
+<div><h2 id="faq-heading">Questions About Foundation Work</h2><p>Bring any records from earlier foundation repairs or plumbing work to your appointment.</p></div><div><details><summary>Does Every Crack Mean The Foundation Is Failing?</summary><p>No. Concrete and masonry can crack as materials cure or temperatures change. The pattern, movement over time, and other symptoms help determine the cause.</p></details><details><summary>Will Raising The House Close Every Crack?</summary><p>Stabilization may close some cracks, but cosmetic repairs are usually assessed after structural work is complete.</p></details><details><summary>Do I Need To Be Home For The Inspection?</summary><p>Someone should provide access to the interior, attic or crawl space where relevant, and the yard around the house.</p></details></div></div></section>
+
+<section id="contact" class="section contact-dark" aria-labelledby="contact-heading"><div class="container split">
+<div><h2 id="contact-heading">Request A Foundation Inspection</h2><p class="lead">Tell us about the changes you have noticed inside or outside your home.</p><p class="fine">This is a preview form. Nothing you enter is sent or stored.</p></div>
+<form class="contact-form" data-preview-form>
+<div class="field"><label for="cf-name">Your Name</label><input id="cf-name" name="name" autocomplete="name" required></div>
+<div class="field"><label for="cf-city">City Or ZIP Code</label><input id="cf-city" name="city" autocomplete="postal-code" required></div>
+<div class="field wide"><label for="cf-service">Service Needed</label><select id="cf-service" name="service"><option>Foundation Inspection</option><option>Cracks Or Uneven Floors</option><option>Pier And Beam Repair</option><option>Drainage Assessment</option></select></div>
+<div class="field wide"><label for="cf-email">Email Address</label><input id="cf-email" name="email" type="email" autocomplete="email" required></div>
+<div class="field wide"><label for="cf-notes">Notes About Your Home</label><textarea id="cf-notes" name="notes" rows="3"></textarea></div>
+<button type="submit" class="btn wide" style="justify-self:start">Request Foundation Inspection</button>
+<p class="preview-status wide" aria-live="polite"></p>
+</form></div></section>
+
+</main>
+<footer class="site-footer"><div class="container">
+<div class="footer-grid">
+<div><p class="footer-brand">Calder Field Foundations</p><p class="footer-note">Fictional sample concept built by Riva Strategies, a digital marketing and web development firm, to demonstrate the Bedrock style.</p></div>
+<div><h2 class="footer-heading">Foundation Repair Navigation</h2><ul class="footer-links"><li><a href="#signs">Warning Signs</a></li><li><a href="#services">Services</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#contact">Inspection</a></li></ul></div>
+<div><h2 class="footer-heading">Design Menu</h2><ul class="footer-links">
+<li><a href="/webdesign/home-services/">All 4 Home Services Styles</a></li>
+<li><a href="/webdesign/">Back To Design Menu</a></li>
+<li><a href="tel:+18329050570">Riva Direct: 832-905-0570</a></li>
+</ul></div>
+<div><h2 class="footer-heading">Compliance</h2><ul class="footer-links">
+<li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+<li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+<li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+</ul></div>
+</div>
+<div class="footer-bottom"><span>Bedrock Style Preview (Noindex)</span>
+<a class="built-by" href="https://rivastrategies.com"><img src="/webdesign/assets/img/riva-logo-dark.webp" alt="Riva Strategies Logo" width="55" height="20" style="height:20px;width:auto;"><span>Built By Riva Strategies</span></a>
+</div></div></footer>
+<nav class="hosp-switcher-bar" aria-label="Home Services Style Switcher"><a class="hosp-switcher-link hosp-switcher-link--home" href="/webdesign/">Back To Design Menu</a><a class="hosp-switcher-link switch-all" href="/webdesign/home-services/">All 4 Styles</a><a class="hosp-switcher-link" href="/webdesign/home-services/stormline/">Stormline</a><a class="hosp-switcher-link" href="/webdesign/home-services/sunfield/">Sunfield</a><a class="hosp-switcher-link" href="/webdesign/home-services/front-porch/">Front Porch</a><a class="hosp-switcher-link" href="/webdesign/home-services/bedrock/" aria-current="page">Bedrock</a></nav>
+<aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+<p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+<div class="cookie-actions">
+<button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+<button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+</div>
+</aside>
+<script src="/webdesign/assets/shared.js" defer></script>
+<script>
+(()=>{
+ const bar=document.querySelector(".hosp-switcher-bar");
+ if(bar){
+  const fit=()=>document.documentElement.style.setProperty("--switch-h",Math.ceil(bar.getBoundingClientRect().height)+"px");
+  fit();
+  if("ResizeObserver" in window)new ResizeObserver(fit).observe(bar);
+  window.addEventListener("resize",fit);
+ }
+})();
+</script>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const money=n=>"$"+Math.round(n).toLocaleString("en-US");
+
+const tabs=Array.from(document.querySelectorAll('[role="tab"]'));
+function activate(t,focus=false){
+ for(const x of tabs){
+  const on=x===t;
+  x.setAttribute("aria-selected",String(on));x.tabIndex=on?0:-1;
+  $(x.getAttribute("aria-controls")).hidden=!on;
+ }
+ if(focus)t.focus();
+}
+tabs.forEach((t,i)=>{
+ t.addEventListener("click",()=>activate(t));
+ t.addEventListener("keydown",e=>{
+  let n=null;
+  if(e.key==="ArrowRight")n=(i+1)%tabs.length;
+  if(e.key==="ArrowLeft")n=(i-1+tabs.length)%tabs.length;
+  if(e.key==="Home")n=0;
+  if(e.key==="End")n=tabs.length-1;
+  if(n!==null){e.preventDefault();activate(tabs[n],true);}
+ });
+});
+
+})();
+</script>
+</body>
+</html>

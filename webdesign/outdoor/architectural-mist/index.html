@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Clearwater Architectural Pools | Architectural Mist Outdoor Sample By Riva Strategies</title>
+  <meta name="description" content="Architectural Mist pool and outdoor living sample concept featuring full-bleed modern pool photography, Completed Pool To Blueprint interactive wipe, and real portfolio gallery.">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    :root {
+      --bg: #DCEEEF;
+      --ink: #1F2E3D;
+      --ink-strong: #13202B;
+      --ink-muted: #3F5568;
+      --surface-alt: #1F2E3D;
+      --accent: #FFB020;
+      --accent-ink: #13202B;
+      --line: rgba(31, 46, 61, 0.16);
+      --glass-bg: rgba(220, 238, 239, 0.88);
+      --glass-solid: #1F2E3D;
+      --glass-solid-ink: #DCEEEF;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    /* Full-Bleed Architectural Hero (Zero Portrait Void) */
+    .cw-hero {
+      position: relative;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 36px 0 112px;
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .cw-hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+    }
+    .cw-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 55%;
+      transition: transform 0.9s ease;
+    }
+    .cw-hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        to top,
+        rgba(19, 32, 43, 0.92) 0%,
+        rgba(19, 32, 43, 0.54) 48%,
+        rgba(19, 32, 43, 0.34) 100%
+      );
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(220, 238, 239, 0.88);
+    }
+    .hero-title {
+      font-size: clamp(2.85rem, 9.2vw, 8.4rem);
+      font-weight: 500;
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+      margin: 0 0 24px;
+      max-width: 12ch;
+      color: #F4FAFB;
+    }
+    .hero-bottom {
+      display: grid;
+      grid-template-columns: 1.25fr auto;
+      gap: 28px;
+      align-items: end;
+    }
+    .hero-copy {
+      margin: 0;
+      font-size: clamp(1rem, 1.35vw, 1.16rem);
+      color: rgba(236, 246, 247, 0.92);
+      max-width: 50ch;
+      line-height: 1.55;
+    }
+    .cw-hero .glass-dock {
+      background: rgba(19, 32, 43, 0.74);
+      border-color: rgba(220, 238, 239, 0.24);
+    }
+    .cw-hero .dock-btn--ghost {
+      color: #F4FAFB;
+      border-color: rgba(220, 238, 239, 0.32);
+    }
+    .cw-hero .dock-btn--ghost:hover {
+      border-color: #F4FAFB;
+    }
+
+    /* Touchable Surface Wipe Section */
+    .wipe-section {
+      padding: clamp(56px, 7vw, 104px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-split {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 28px;
+      align-items: end;
+      margin-bottom: 32px;
+    }
+    .section-title {
+      font-size: clamp(1.75rem, 3.4vw, 3rem);
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      margin: 0;
+      color: var(--ink-strong);
+      text-wrap: balance;
+    }
+    .section-lead {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    /* Real Pool And Cabana Portfolio Grid */
+    .portfolio-section {
+      padding: clamp(56px, 7vw, 104px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .photo-note {
+      margin: 14px 0 28px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .photo-card {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.56);
+    }
+    .photo-frame {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--surface-alt);
+    }
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .photo-card:hover .photo-frame img {
+      transform: scale(1.03);
+    }
+    .photo-cap {
+      padding: 14px 16px 16px;
+      display: grid;
+      gap: 4px;
+    }
+    .photo-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+    .photo-title {
+      font-size: 0.96rem;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--ink-strong);
+    }
+
+    /* Project Phase Architectural Grid */
+    .phase-section {
+      padding: clamp(56px, 7vw, 96px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .phase-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+      margin-top: 32px;
+    }
+    .phase-item {
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+    }
+    .phase-item h3 {
+      font-size: 1.05rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+      color: var(--ink-strong);
+    }
+    .phase-item p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    /* Consultation Section */
+    .consult-section {
+      padding: clamp(56px, 7vw, 96px) 0 0;
+    }
+    .consult-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 44px;
+      align-items: start;
+    }
+    .consult-form {
+      display: grid;
+      gap: 14px;
+    }
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+    .field label {
+      font-size: 0.8125rem;
+      font-weight: 500;
+    }
+    .field input {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--ink);
+      font: inherit;
+    }
+    .form-status {
+      margin: 4px 0 0;
+      font-size: 0.84rem;
+      color: var(--ink-strong);
+      min-height: 1.2em;
+    }
+
+    @media (max-width: 960px) {
+      .photo-grid,
+      .phase-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 820px) {
+      .hero-bottom,
+      .section-split,
+      .consult-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cw-hero-media img,
+      .photo-frame img {
+        transition: none;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="has-hosp-switcher">
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <main id="main-content">
+    <section class="cw-hero">
+      <div class="cw-hero-media" aria-hidden="true">
+        <img src="/webdesign/assets/img/outdoor/clearwater-hero.webp" width="1200" height="675" alt="Sunlit modern architectural gunite swimming pool beside a contemporary residence and shaded patio" fetchpriority="high" decoding="async">
+      </div>
+      <div class="cw-hero-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-meta">
+        <span>Clearwater Architectural Pools | Style 01: Architectural Mist</span>
+        <span>Glacier Frost, Deep Fjord, Amber Glow</span>
+      </div>
+
+      <div class="container">
+        <h1 class="hero-title">CLEARWATER POOLS</h1>
+        <div class="hero-bottom">
+          <p class="hero-copy">Sunlit architectural restraint that frames custom gunite pools and outdoor structures without washing out water tones. Amber Glow sits strictly on primary consultation triggers and tactile controls.</p>
+          <div class="glass-dock" role="navigation" aria-label="Primary Actions">
+            <a class="dock-btn dock-btn--primary" href="#book-consultation">Book A Design Consultation</a>
+            <a class="dock-btn dock-btn--ghost" href="#pool-wipe">Inspect Pool Blueprint</a>
+            <a class="dock-btn dock-btn--ghost" href="#portfolio-gallery">View Project Gallery</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wipe-section" id="pool-wipe" aria-labelledby="pool-wipe-heading">
+      <div class="container">
+        <div class="section-split">
+          <h2 id="pool-wipe-heading" class="section-title">Design Blueprint To Completed Pool</h2>
+          <p class="section-lead">Drag or touch across the sunlit finished pool and cantilevered cabana to reveal the 1:1 pixel-aligned architectural blueprint underneath.</p>
+        </div>
+
+        <div data-touch-surface>
+          <div class="touch-stage" data-initial="50" data-left-label="Actual Completed Pool" data-right-label="Design Blueprint">
+            <div class="touch-layer">
+              <img src="/webdesign/assets/img/pool-blueprint.webp" width="1200" height="675" alt="Architectural CAD blueprint drawing of custom rectangular gunite pool and cantilevered cabana" decoding="async">
+            </div>
+            <div class="touch-layer touch-layer--top">
+              <img src="/webdesign/assets/img/pool-actual.webp" width="1200" height="675" alt="Completed sunlit luxury gunite pool with travertine coping, tanning ledge, and cantilevered cedar and steel cabana" decoding="async">
+            </div>
+            <div class="touch-divider" aria-hidden="true"></div>
+            <button type="button" class="touch-knob" role="slider" aria-label="Actual Pool To Design Blueprint Wipe Position" aria-valuemin="6" aria-valuemax="94" aria-valuenow="50">||</button>
+            <span class="touch-label touch-label--left">Actual Completed Pool</span>
+            <span class="touch-label touch-label--right">Design Blueprint</span>
+          </div>
+
+          <div class="touch-controls">
+            <div class="touch-presets" role="group" aria-label="Quick Wipe Positions">
+              <button type="button" class="touch-preset" data-wipe-preset="20" aria-pressed="false">20% Actual</button>
+              <button type="button" class="touch-preset" data-wipe-preset="50" aria-pressed="true">50% Split</button>
+              <button type="button" class="touch-preset" data-wipe-preset="85" aria-pressed="false">85% Actual</button>
+            </div>
+            <span class="touch-readout" aria-live="polite">Actual Completed Pool 50% / Design Blueprint 50%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="portfolio-section" id="portfolio-gallery" aria-labelledby="portfolio-heading">
+      <div class="container">
+        <div class="section-split">
+          <h2 id="portfolio-heading" class="section-title">Completed Pool And Cabana Portfolio</h2>
+          <p class="section-lead">Clean four-column photography framing designed so water reflections, travertine coping, and pavilion rooflines carry the page without clutter.</p>
+        </div>
+        <p class="photo-note">Sample concept outdoor photography shown for layout preview. Live outdoor living builds swap in real photography from your own completed projects.</p>
+
+        <div class="photo-grid" aria-label="Clearwater Pool And Cabana Projects">
+          <figure class="photo-card">
+            <div class="photo-frame">
+              <img src="/webdesign/assets/img/outdoor/clearwater-1.webp" width="640" height="480" loading="lazy" decoding="async" alt="Modern elevated lap pool with sunken poolside conversation lounge and clean stone steps">
+            </div>
+            <figcaption class="photo-cap">
+              <span class="photo-tag">Geometric Gunite</span>
+              <span class="photo-title">Elevated Lap Pool And Sunken Lounge</span>
+            </figcaption>
+          </figure>
+          <figure class="photo-card">
+            <div class="photo-frame">
+              <img src="/webdesign/assets/img/outdoor/clearwater-2.webp" width="640" height="480" loading="lazy" decoding="async" alt="Rectangular architectural swimming pool framed by a timber pergola and glass pool house">
+            </div>
+            <figcaption class="photo-cap">
+              <span class="photo-tag">Pool House Pavilion</span>
+              <span class="photo-title">Timber Pergola And Glass Cabana</span>
+            </figcaption>
+          </figure>
+          <figure class="photo-card">
+            <div class="photo-frame">
+              <img src="/webdesign/assets/img/outdoor/clearwater-3.webp" width="640" height="480" loading="lazy" decoding="async" alt="Aerial view of modern white travertine pavers with grass strips, fire lounge, and poolside dining">
+            </div>
+            <figcaption class="photo-cap">
+              <span class="photo-tag">Hardscape Geometry</span>
+              <span class="photo-title">Travertine Grid And Fire Terrace</span>
+            </figcaption>
+          </figure>
+          <figure class="photo-card">
+            <div class="photo-frame">
+              <img src="/webdesign/assets/img/outdoor/clearwater-4.webp" width="640" height="480" loading="lazy" decoding="async" alt="Contemporary coastal backyard pool surrounded by lush palms and sunlit lounge deck">
+            </div>
+            <figcaption class="photo-cap">
+              <span class="photo-tag">Resort Decking</span>
+              <span class="photo-title">Sunlit Coastal Backyard Retreat</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="phase-section" aria-labelledby="phases-heading">
+      <div class="container">
+        <h2 id="phases-heading" class="section-title">Architectural Build Phases</h2>
+        <div class="phase-grid">
+          <div class="phase-item">
+            <h3>Site Survey And 3D Concept</h3>
+            <p>Laser elevation mapping, HOA setback review, and photorealistic 3D sun-path modeling before excavation begins.</p>
+          </div>
+          <div class="phase-item">
+            <h3>Structural Engineering</h3>
+            <p>Stamped soil and rebar schedules engineered for expansive coastal clay, raised bond beams, and cantilevered decks.</p>
+          </div>
+          <div class="phase-item">
+            <h3>Gunite, Tile And Stonework</h3>
+            <p>Monolithic shotcrete shells paired with honed travertine coping, glass waterline tile, and integrated tanning ledges.</p>
+          </div>
+          <div class="phase-item">
+            <h3>Automation And Handover</h3>
+            <p>Saltwater chemistry, variable-speed hydraulics, and smartphone lighting control walked through on startup day.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="consult-section" id="book-consultation" aria-labelledby="consult-heading">
+      <div class="container consult-grid">
+        <div>
+          <h2 id="consult-heading" class="section-title">Schedule An On-Site Design Walk</h2>
+          <p class="section-lead" style="margin-top: 14px;">Share your property location and target scope. A senior pool designer reviews lot drainage, sightlines, and utility access on site before quoting.</p>
+        </div>
+        <form class="consult-form" data-demo-form>
+          <div class="field">
+            <label for="cw-name">Your Name</label>
+            <input id="cw-name" name="name" type="text" autocomplete="name" required placeholder="Jordan Smith">
+          </div>
+          <div class="field">
+            <label for="cw-city">Neighborhood Or City</label>
+            <input id="cw-city" name="city" type="text" required placeholder="League City, TX">
+          </div>
+          <div class="field">
+            <label for="cw-scope">Primary Project Scope</label>
+            <input id="cw-scope" name="scope" type="text" required placeholder="Custom Gunite Pool And Cantilevered Cabana">
+          </div>
+          <button type="submit" class="dock-btn dock-btn--primary" style="justify-self: start;">Request Design Walk</button>
+          <p class="form-status" data-form-status aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Clearwater Architectural Pools</p>
+          <p class="footer-note">Sample Concept Preview (Style 01: Architectural Mist). All copy and specifications are illustrative until replaced with client-verified project details.</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Outdoor Living Styles</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/outdoor/architectural-mist/">01 Architectural Mist</a></li>
+            <li><a href="/webdesign/outdoor/resort-twilight/">02 Resort Night Twilight</a></li>
+            <li><a href="/webdesign/outdoor/mediterranean-villa/">03 Mediterranean Villa</a></li>
+            <li><a href="/webdesign/outdoor/coastal-marine/">04 Coastal Marine Modern</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Navigation</h2>
+          <ul class="footer-links">
+            <li><a href="#pool-wipe">Blueprint Wipe</a></li>
+            <li><a href="#portfolio-gallery">Project Portfolio</a></li>
+            <li><a href="#book-consultation">Book Consultation</a></li>
+            <li><a href="/webdesign/outdoor/">All 4 Outdoor Styles</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+            <li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Clearwater Architectural Pools (Sample Concept Preview)</span>
+        <a class="built-by" href="https://rivastrategies.com">
+          <span class="built-by-mark" aria-hidden="true">R</span>
+          <span>Built By Riva Strategies</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="hosp-switcher-bar" aria-label="Outdoor Living Style Switcher">
+    <a class="hosp-switcher-link hosp-switcher-link--home" href="/webdesign/outdoor/">All 4 Styles</a>
+    <a class="hosp-switcher-link" href="/webdesign/outdoor/architectural-mist/" aria-current="page">01 Architectural Mist</a>
+    <a class="hosp-switcher-link" href="/webdesign/outdoor/resort-twilight/">02 Resort Twilight</a>
+    <a class="hosp-switcher-link" href="/webdesign/outdoor/mediterranean-villa/">03 Mediterranean Villa</a>
+    <a class="hosp-switcher-link" href="/webdesign/outdoor/coastal-marine/">04 Coastal Marine</a>
+    <a class="hosp-switcher-link" href="/webdesign/">Back To Design Menu</a>
+  </nav>
+
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+    <p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+    </div>
+  </aside>
+
+  <script src="/webdesign/assets/shared.js" defer></script>
+</body>
+</html>

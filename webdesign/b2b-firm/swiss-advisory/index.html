@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Mercer &amp; Halstead Advisory | Crisp Swiss Advisory B2B Firm Sample By Riva Strategies</title>
+  <meta name="description" content="Crisp Swiss Advisory B2B firm website sample built by Riva Strategies with gallery white architectural grid, sunlit glass office hero, interactive Engagement Scope And Retainer Modeler, and executive workspace gallery.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    :root {
+      --bg: #FAFBF9;
+      --ink: #141C24;
+      --ink-strong: #0B1117;
+      --ink-muted: #52606D;
+      --surface-alt: #F0F3F5;
+      --accent: #1D4ED8;
+      --accent-ink: #FFFFFF;
+      --line: rgba(20, 28, 36, 0.14);
+      --glass-bg: rgba(250, 251, 249, 0.9);
+      --glass-solid: #FFFFFF;
+      --glass-solid-ink: #141C24;
+      --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    /* Swiss Header */
+    .sw-header {
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 400;
+    }
+    .sw-header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 16px 0;
+      flex-wrap: wrap;
+    }
+    .sw-brand {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--ink-strong);
+    }
+    .sw-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.875rem;
+    }
+    .sw-nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+    }
+    .sw-nav a:hover {
+      color: var(--accent);
+    }
+
+    /* Full-Bleed Architectural Split-Overlay Hero (Zero Portrait Void) */
+    .sw-hero {
+      position: relative;
+      min-height: calc(100dvh - 60px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(44px, 7vh, 84px) 0 44px;
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .sw-hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+    }
+    .sw-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .sw-hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(90deg, rgba(250, 251, 249, 0.94) 0%, rgba(250, 251, 249, 0.84) 48%, rgba(250, 251, 249, 0.34) 100%),
+        linear-gradient(180deg, rgba(250, 251, 249, 0.52) 0%, rgba(250, 251, 249, 0.14) 50%, rgba(250, 251, 249, 0.94) 100%);
+    }
+    .sw-hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: end;
+    }
+    .sw-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 7.2vw, 6.2rem);
+      font-weight: 500;
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      color: var(--ink-strong);
+      margin: 0 0 22px;
+      text-wrap: balance;
+    }
+    .sw-lead {
+      margin: 0 0 26px;
+      font-size: clamp(1rem, 1.35vw, 1.18rem);
+      color: var(--ink);
+      max-width: 52ch;
+      line-height: 1.58;
+    }
+    .sw-meta-card {
+      background: rgba(250, 251, 249, 0.92);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px 22px;
+      display: grid;
+      gap: 12px;
+      backdrop-filter: blur(12px);
+    }
+    .sw-meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.84rem;
+    }
+    .sw-meta-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .sw-meta-row span {
+      color: var(--ink-muted);
+    }
+    .sw-meta-row strong {
+      color: var(--ink-strong);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Sections */
+    .section-block {
+      padding: clamp(56px, 7vw, 98px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: end;
+      margin-bottom: 32px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 3.6vw, 3rem);
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+      color: var(--ink-strong);
+      margin: 0;
+      text-wrap: balance;
+    }
+    .section-lead {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+    .photo-note {
+      margin: 0 0 22px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      display: inline-block;
+    }
+
+    /* Interactive Engagement Scope & Retainer Modeler */
+    .modeler-wrap {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+    .modeler-controls {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 26px;
+      background: #FFFFFF;
+      display: grid;
+      gap: 22px;
+    }
+    .ctrl-group label,
+    .ctrl-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .choice-btn {
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .choice-btn:hover {
+      border-color: var(--accent);
+    }
+    .choice-btn[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+    .modeler-output {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 26px;
+      background: var(--ink);
+      color: #F4F7FA;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .modeler-output-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #93B4FF;
+      margin: 0 0 6px;
+    }
+    .modeler-output h3 {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 500;
+      margin: 0 0 10px;
+      color: #FFFFFF;
+    }
+    .modeler-output p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #CBD5E1;
+      line-height: 1.55;
+    }
+    .modeler-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding: 16px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .modeler-metrics span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94A3B8;
+      margin-bottom: 4px;
+    }
+    .modeler-metrics strong {
+      font-size: 0.96rem;
+      color: #FFFFFF;
+      font-weight: 500;
+    }
+    .modeler-deliverables {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+      font-size: 0.88rem;
+      color: #E2E8F0;
+    }
+
+    /* 4-Photo Executive & Workspace Gallery (2x2 on mobile/tablet, 4-col desktop) */
+    .exec-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .exec-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+    }
+    .exec-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .exec-card-body {
+      padding: 16px;
+      display: grid;
+      gap: 6px;
+    }
+    .exec-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+    .exec-card h3 {
+      font-family: var(--font-display);
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink-strong);
+    }
+    .exec-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      line-height: 1.48;
+    }
+
+    /* Practice Pillars */
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .pillar-item {
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+    }
+    .pillar-item h3 {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 500;
+      margin: 0 0 8px;
+      color: var(--ink-strong);
+    }
+    .pillar-item p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    /* Consultation Form */
+    .consult-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 36px;
+      align-items: start;
+    }
+    .consult-form {
+      display: grid;
+      gap: 16px;
+    }
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink-strong);
+    }
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      color: var(--ink-strong);
+      font: inherit;
+      font-size: 0.94rem;
+    }
+
+    @media (max-width: 1040px) {
+      .exec-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .modeler-wrap,
+      .section-head {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 820px) {
+      .sw-hero-grid,
+      .pillar-grid,
+      .consult-grid {
+        grid-template-columns: 1fr;
+      }
+      .exec-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .exec-card-body {
+        padding: 12px;
+      }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Mercer & Halstead Advisory (Sample Concept)",
+    "description": "Crisp Swiss Advisory B2B consulting firm website sample built by Riva Strategies.",
+    "telephone": "+1-832-905-0570",
+    "url": "https://rivastrategies.com/webdesign/b2b-firm/swiss-advisory/"
+  }
+  </script>
+</head>
+<body class="has-hosp-switcher">
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <header class="sw-header">
+    <div class="container sw-header-inner">
+      <a class="sw-brand" href="/webdesign/b2b-firm/swiss-advisory/">Mercer &amp; Halstead Advisory</a>
+      <nav class="sw-nav" aria-label="Primary Navigation">
+        <a href="#scope-modeler">Scope Modeler</a>
+        <a href="#workspace-gallery">Firm Environment</a>
+        <a href="#practice-areas">Practices</a>
+        <a href="#briefing-intake">Request Briefing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="sw-hero" aria-label="Hero Section">
+      <div class="sw-hero-media" aria-hidden="true">
+        <img src="/webdesign/assets/img/b2b-firm/swiss-hero.webp" alt="" width="1280" height="720" fetchpriority="high">
+      </div>
+      <div class="sw-hero-scrim" aria-hidden="true"></div>
+
+      <div class="container sw-hero-grid">
+        <div>
+          <h1 class="sw-title">Clarity For Complex Decisions</h1>
+          <p class="sw-lead">Independent commercial diligence, operating model redesign, and board advisory for mid-market industrial and enterprise leadership teams.</p>
+          <div class="glass-dock" role="navigation" aria-label="Hero Control Dock">
+            <a class="dock-btn dock-btn--primary" href="#briefing-intake">Schedule Partner Briefing</a>
+            <a class="dock-btn dock-btn--ghost" href="#scope-modeler">Model Engagement Scope</a>
+          </div>
+        </div>
+        <div class="sw-meta-card">
+          <div class="sw-meta-row">
+            <span>Creative Direction</span>
+            <strong>Crisp Swiss Advisory</strong>
+          </div>
+          <div class="sw-meta-row">
+            <span>Palette Split</span>
+            <strong>#FAFBF9 | #141C24 | #1D4ED8</strong>
+          </div>
+          <div class="sw-meta-row">
+            <span>Advisory Model</span>
+            <strong>Partner-Led Engagement Teams</strong>
+          </div>
+          <div class="sw-meta-row">
+            <span>Client Fact Standard</span>
+            <strong>[VERIFY] Verified Case Records Only</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="scope-modeler" aria-labelledby="modeler-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="modeler-heading" class="section-title">Engagement Scope And Retainer Modeler</h2>
+          <p class="section-lead">Configure an illustrative advisory mandate below to see how Mercer &amp; Halstead structures partner staffing, deliverable cadence, and executive review milestones.</p>
+        </div>
+
+        <div class="modeler-wrap">
+          <div class="modeler-controls">
+            <div class="ctrl-group">
+              <span class="ctrl-label">Practice Track</span>
+              <div class="pill-row" role="group" aria-label="Practice Track">
+                <button type="button" class="choice-btn" data-group="track" data-val="diligence" aria-pressed="true">Commercial Diligence</button>
+                <button type="button" class="choice-btn" data-group="track" data-val="operating" aria-pressed="false">Operating Model</button>
+                <button type="button" class="choice-btn" data-group="track" data-val="capital" aria-pressed="false">Capital Allocation</button>
+                <button type="button" class="choice-btn" data-group="track" data-val="board" aria-pressed="false">Board Advisory</button>
+              </div>
+            </div>
+
+            <div class="ctrl-group">
+              <span class="ctrl-label">Organization Footprint</span>
+              <div class="pill-row" role="group" aria-label="Organization Footprint">
+                <button type="button" class="choice-btn" data-group="scale" data-val="single" aria-pressed="true">Single Operating Entity</button>
+                <button type="button" class="choice-btn" data-group="scale" data-val="multi" aria-pressed="false">Multi-Site Regional Group</button>
+                <button type="button" class="choice-btn" data-group="scale" data-val="portfolio" aria-pressed="false">Private Equity Portfolio</button>
+              </div>
+            </div>
+
+            <div class="ctrl-group">
+              <span class="ctrl-label">Engagement Cadence</span>
+              <div class="pill-row" role="group" aria-label="Engagement Cadence">
+                <button type="button" class="choice-btn" data-group="cadence" data-val="sprint" aria-pressed="true">Focused Diagnostic Sprint</button>
+                <button type="button" class="choice-btn" data-group="cadence" data-val="quarter" aria-pressed="false">Quarterly Advisory Retainer</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="modeler-output" aria-live="polite">
+            <div>
+              <p class="modeler-output-kicker">Illustrative Scope Blueprint</p>
+              <h3 id="mod-title">Commercial Diligence: Focused Diagnostic Sprint</h3>
+              <p id="mod-desc">Rapid market validation, customer concentration review, and margin durability testing structured for executive investment committees.</p>
+            </div>
+            <div class="modeler-metrics">
+              <div>
+                <span>Partner Staffing</span>
+                <strong id="mod-team">1 Managing Partner, 2 Principals</strong>
+              </div>
+              <div>
+                <span>Fee Structure</span>
+                <strong id="mod-fee">[VERIFY] Custom Fixed Scope</strong>
+              </div>
+            </div>
+            <ul class="modeler-deliverables" id="mod-list">
+              <li>Executive readout deck for investment committee review</li>
+              <li>Unit economics and customer retention diagnostic workbook</li>
+              <li>100-day post-close operational risk register</li>
+            </ul>
+            <div>
+              <a class="dock-btn dock-btn--primary" href="#briefing-intake">Request Custom Proposal</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="workspace-gallery" aria-labelledby="ws-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="ws-heading" class="section-title">Executive And Workspace Gallery</h2>
+          <p class="section-lead">Architectural clarity signals discipline before the first partner call. Replace these preview frames with your own offices and leadership team.</p>
+        </div>
+        <p class="photo-note">Sample concept photography shown for layout preview. Live B2B firm builds swap in real photography from your own facilities and team.</p>
+        <div class="exec-grid">
+          <article class="exec-card">
+            <img src="/webdesign/assets/img/b2b-firm/swiss-g1.webp" alt="Sunlit modern glass conference room with minimalist board table" width="640" height="480" loading="lazy">
+            <div class="exec-card-body">
+              <span class="exec-kicker">Executive Suite</span>
+              <h3>Glass Boardroom</h3>
+              <p>Daylit working sessions built for board-level alignment and diligence reviews.</p>
+            </div>
+          </article>
+          <article class="exec-card">
+            <img src="/webdesign/assets/img/b2b-firm/swiss-g2.webp" alt="Advisory colleagues reviewing strategy documents around a bright modern table" width="640" height="480" loading="lazy">
+            <div class="exec-card-body">
+              <span class="exec-kicker">Partner Teams</span>
+              <h3>Working Readouts</h3>
+              <p>Senior practitioners directly modeling margin, staffing, and capital options.</p>
+            </div>
+          </article>
+          <article class="exec-card">
+            <img src="/webdesign/assets/img/b2b-firm/swiss-g3.webp" alt="Cobalt blue glass curtain wall of a modern corporate headquarters tower" width="640" height="480" loading="lazy">
+            <div class="exec-card-body">
+              <span class="exec-kicker">Headquarters</span>
+              <h3>Architectural Presence</h3>
+              <p>Structured regional coverage across Houston, Dallas, and Austin corridors.</p>
+            </div>
+          </article>
+          <article class="exec-card">
+            <img src="/webdesign/assets/img/b2b-firm/swiss-g4.webp" alt="Minimalist sunlit architectural lobby with stone and wood trim" width="640" height="480" loading="lazy">
+            <div class="exec-card-body">
+              <span class="exec-kicker">Client Reception</span>
+              <h3>Private Briefing Wing</h3>
+              <p>Confidential meeting spaces designed for M&amp;A principals and legal counsel.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="practice-areas" aria-labelledby="prac-heading">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="prac-heading" class="section-title">Core Advisory Practices</h2>
+          <p class="section-lead">Concise Swiss editorial columns replace bloated icon grids so decision-makers evaluate fit in seconds.</p>
+        </div>
+        <div class="pillar-grid">
+          <article class="pillar-item">
+            <h3>M&amp;A Commercial Diligence</h3>
+            <p>Independent market sizing, customer interviews, and margin stress testing prior to letter of intent or closing.</p>
+          </article>
+          <article class="pillar-item">
+            <h3>Operating Model Redesign</h3>
+            <p>Clear decision rights, KPI cadence, and commercial compensation alignment across multi-site service firms.</p>
+          </article>
+          <article class="pillar-item">
+            <h3>Capital Allocation Strategy</h3>
+            <p>Disciplined CapEx prioritization, pricing architecture, and working-capital release programs.</p>
+          </article>
+          <article class="pillar-item">
+            <h3>Executive Board Governance</h3>
+            <p>Quarterly board reporting packages, succession planning, and lender-ready financial narratives.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" id="briefing-intake" aria-labelledby="brief-heading">
+      <div class="container">
+        <div class="consult-grid">
+          <div>
+            <h2 id="brief-heading" class="section-title">Request Partner Briefing</h2>
+            <p class="section-lead">Confidential scoping inquiries route directly to a managing partner. Sample phone line: <a href="tel:+18329050570">832-905-0570</a>.</p>
+          </div>
+          <form class="consult-form" data-preview-form>
+            <div class="field">
+              <label for="sw-name">Executive Name And Organization</label>
+              <input id="sw-name" name="name" type="text" placeholder="Jordan Smith, Managing Director" required>
+            </div>
+            <div class="field">
+              <label for="sw-topic">Mandate Summary Or Timeline</label>
+              <textarea id="sw-topic" name="topic" rows="3" placeholder="Brief overview of diligence window, board review, or operating mandate" required></textarea>
+            </div>
+            <div>
+              <button type="submit" class="dock-btn dock-btn--primary">Submit Confidential Inquiry</button>
+              <div class="preview-status" role="status" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Mercer &amp; Halstead Advisory</p>
+          <p class="footer-note">Sample Concept built by Riva Strategies using Crisp Swiss Advisory palette (60% #FAFBF9, 30% #141C24, 10% #1D4ED8).</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Navigation</h2>
+          <ul class="footer-links">
+            <li><a href="#scope-modeler">Scope Modeler</a></li>
+            <li><a href="#workspace-gallery">Workspace Gallery</a></li>
+            <li><a href="#practice-areas">Core Practices</a></li>
+            <li><a href="#briefing-intake">Partner Briefing</a></li>
+            <li><a href="/webdesign/b2b-firm/">All 4 B2B Firm Styles</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Pre-Wired Pages</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/reviews/">Verified Reviews Route</a></li>
+            <li><a href="/webdesign/press/">Press Releases Route</a></li>
+            <li><a href="tel:+18329050570">832-905-0570</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+            <li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Sample B2B Firm Concept: Crisp Swiss Advisory (Noindex Preview)</span>
+        <a class="built-by" href="https://rivastrategies.com">
+          <span class="built-by-mark" aria-hidden="true">R</span>
+          <span>Built By Riva Strategies</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="hosp-switcher-bar" aria-label="B2B Firm Style Switcher">
+    <a class="hosp-switcher-link hosp-switcher-link--home" href="/webdesign/">Back To Design Menu</a>
+    <a class="hosp-switcher-link" href="/webdesign/b2b-firm/">All 4 Styles</a>
+    <a class="hosp-switcher-link" href="/webdesign/b2b-firm/dark-telemetry/">01 Dark Telemetry</a>
+    <a class="hosp-switcher-link" href="/webdesign/b2b-firm/swiss-advisory/" aria-current="page">02 Swiss Advisory</a>
+    <a class="hosp-switcher-link" href="/webdesign/b2b-firm/warm-institutional/">03 Warm Institutional</a>
+    <a class="hosp-switcher-link" href="/webdesign/b2b-firm/bold-industrial/">04 Bold Industrial</a>
+  </nav>
+
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+    <p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+    </div>
+  </aside>
+
+  <script src="/webdesign/assets/shared.js" defer></script>
+  <script>
+    (function () {
+      var TRACKS = {
+        diligence: {
+          name: "Commercial Diligence",
+          desc: "Rapid market validation, customer concentration review, and margin durability testing structured for executive investment committees.",
+          items: [
+            "Executive readout deck for investment committee review",
+            "Unit economics and customer retention diagnostic workbook",
+            "100-day post-close operational risk register"
+          ]
+        },
+        operating: {
+          name: "Operating Model Redesign",
+          desc: "End-to-end alignment of leadership decision rights, branch reporting cadence, and commercial incentive structures.",
+          items: [
+            "Current-state bottleneck map across sales and delivery",
+            "Target org chart with clear P&L ownership lines",
+            "Weekly executive KPI scorecard and governance rhythm"
+          ]
+        },
+        capital: {
+          name: "Capital Allocation",
+          desc: "Disciplined CapEx prioritization, pricing tier restructuring, and working-capital efficiency modeling.",
+          items: [
+            "Line-by-line gross margin and pricing elasticity review",
+            "Ranked CapEx payback model across operating units",
+            "Lender and investor capital deployment brief"
+          ]
+        },
+        board: {
+          name: "Board Advisory",
+          desc: "Ongoing independent counsel for founders, boards, and private equity operating partners navigating transition.",
+          items: [
+            "Quarterly board package architecture and narrative review",
+            "Executive leadership bench and succession roadmap",
+            "Direct partner availability for strategic inflection points"
+          ]
+        }
+      };
+
+      var state = { track: "diligence", scale: "single", cadence: "sprint" };
+      var btns = document.querySelectorAll(".choice-btn");
+
+      function update() {
+        var t = TRACKS[state.track];
+        var cadLabel = state.cadence === "sprint" ? "Focused Diagnostic Sprint" : "Quarterly Advisory Retainer";
+        var team = state.scale === "portfolio"
+          ? "2 Managing Partners, 3 Principals"
+          : state.scale === "multi"
+            ? "1 Managing Partner, 2 Principals, 1 Analyst"
+            : "1 Managing Partner, 1 Principal";
+        var fee = state.cadence === "sprint"
+          ? "[VERIFY] Fixed Milestone Scope"
+          : "[VERIFY] Quarterly Retainer Schedule";
+
+        document.getElementById("mod-title").textContent = t.name + ": " + cadLabel;
+        document.getElementById("mod-desc").textContent = t.desc;
+        document.getElementById("mod-team").textContent = team;
+        document.getElementById("mod-fee").textContent = fee;
+        document.getElementById("mod-list").innerHTML = t.items.map(function (i) { return "<li>" + i + "</li>"; }).join("");
+      }
+
+      btns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var g = btn.dataset.group;
+          state[g] = btn.dataset.val;
+          btns.forEach(function (b) {
+            if (b.dataset.group === g) {
+              b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+            }
+          });
+          update();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

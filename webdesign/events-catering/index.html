@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Events, Catering And Venues | Riva Design Menu</title>
+  <meta name="description" content="Compare four distinct events, catering, and venue website styles built by Riva Strategies: Candlelit Manor, Hearth And Table, Botanical Atelier, and Metro Production.">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    /* Quanova Group 25: 60% Ivory Cream #F4EFE6 | 30% Royal Navy #1B2A4A | 10% Signal Orange #FF5F1F */
+    :root {
+      --bg: #F4EFE6;
+      --ink: #1B2A4A;
+      --ink-muted: #46536E;
+      --surface-alt: #E9E2D4;
+      --accent: #FF5F1F;
+      --accent-ink: #141923;
+      --line: rgba(27, 42, 74, 0.14);
+      --glass-bg: rgba(244, 239, 230, 0.9);
+      --glass-solid: #1B2A4A;
+      --glass-solid-ink: #F4EFE6;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .pk-header {
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .pk-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .pk-brand {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+    .pk-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.875rem;
+    }
+    .pk-nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .pk-nav a:hover {
+      color: var(--ink);
+    }
+    .pk-hero {
+      padding: clamp(40px, 5.5vw, 80px) 0 clamp(28px, 4vw, 52px);
+      border-bottom: 1px solid var(--line);
+    }
+    .pk-h1 {
+      font-size: clamp(2.1rem, 5.2vw, 4.3rem);
+      font-weight: 500;
+      line-height: 1.03;
+      letter-spacing: -0.036em;
+      margin: 0 0 20px;
+      max-width: 15ch;
+    }
+    .pk-hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 28px;
+      align-items: end;
+    }
+    .pk-lead {
+      font-size: clamp(1rem, 1.35vw, 1.14rem);
+      color: var(--ink-muted);
+      margin: 0;
+      max-width: 56ch;
+      line-height: 1.56;
+    }
+    .pk-note {
+      border-left: 1px solid var(--line);
+      padding-left: 22px;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      display: grid;
+      gap: 8px;
+    }
+    .pk-note strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .pk-section {
+      padding: clamp(34px, 5vw, 64px) 0 0;
+    }
+    .pk-photo-note {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      margin: 0 0 20px;
+    }
+    .pk-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .style-card {
+      background: #FAF7F1;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-outer);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .style-thumb {
+      aspect-ratio: 14 / 9;
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+    .style-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .style-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .style-name {
+      font-size: 1.35rem;
+      line-height: 1.2;
+      margin: 0;
+    }
+    .specimen-manor {
+      font-family: Georgia, "Palatino Linotype", serif;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+    }
+    .specimen-hearth {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 600;
+    }
+    .specimen-botanical {
+      font-family: Georgia, "Palatino Linotype", serif;
+      font-style: italic;
+      font-weight: 500;
+    }
+    .specimen-metro {
+      font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    .style-desc {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+    .style-spec {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink);
+      margin: 0;
+    }
+    .swatch-bar {
+      display: flex;
+      height: 22px;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .swatch-60 { width: 60%; }
+    .swatch-30 { width: 30%; }
+    .swatch-10 { width: 10%; }
+    .swatch-codes {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+    .style-cta {
+      margin-top: auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #F4EFE6;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .style-cta:hover {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    @media (max-width: 820px) {
+      .pk-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .pk-note {
+        border-left: none;
+        border-top: 1px solid var(--line);
+        padding-left: 0;
+        padding-top: 14px;
+      }
+    }
+    @media (max-width: 640px) {
+      .pk-grid {
+        gap: 12px;
+      }
+      .style-body {
+        padding: 12px;
+        gap: 8px;
+      }
+      .style-name {
+        font-size: 1.02rem;
+      }
+      .style-desc {
+        font-size: 0.8rem;
+      }
+      .style-spec, .swatch-codes {
+        font-size: 0.66rem;
+      }
+      .style-cta {
+        min-height: 40px;
+        padding: 0 10px;
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Events, Catering And Venues | Riva Design Menu",
+    "description": "Four distinct starter website directions for event venues, full-service caterers, wedding planners, and corporate hospitality groups built by Riva Strategies.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Riva Strategies",
+      "telephone": "+1-832-905-0570",
+      "url": "https://rivastrategies.com"
+    }
+  }
+  </script>
+</head>
+<body class="has-hosp-switcher">
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <header class="pk-header">
+    <div class="container pk-header-inner">
+      <a class="pk-brand" href="/webdesign/">Riva Design Menu</a>
+      <nav class="pk-nav" aria-label="Events, Catering And Venues Picker Navigation">
+        <a href="/webdesign/">Back To Design Menu</a>
+        <a href="#styles-grid">4 Styles</a>
+        <a href="tel:+18329050570">832-905-0570</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="pk-hero">
+      <div class="container">
+        <h1 class="pk-h1">Events, Catering And Venues</h1>
+        <div class="pk-hero-grid">
+          <p class="pk-lead">Four distinct starter website directions built by Riva Strategies for private event estates, full-service Texas caterers, modern wedding studios, and corporate conference hospitality teams. Every style pairs a verified Quanova 60/30/10 palette with a working guest or planner tool.</p>
+          <div class="pk-note">
+            <div><strong>4 Distinct Visual Directions:</strong> Open any template below or switch live from the bottom bar.</div>
+            <div><strong>Direct Line:</strong> <a href="tel:+18329050570">832-905-0570</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="styles-grid" class="pk-section" aria-labelledby="styles-heading">
+      <div class="container">
+        <h2 id="styles-heading" class="sr-only">Compare Four Events, Catering And Venues Website Styles</h2>
+        <p class="pk-photo-note">Sample concept photography from Pexels for design direction preview only; client production builds use verified venue and culinary photography.</p>
+
+        <div class="pk-grid">
+          <article class="style-card">
+            <div class="style-thumb">
+              <img src="/webdesign/assets/img/events-catering/manor-hero.webp" alt="Chandelier ballroom set with long linen tables and floral centerpieces for an evening reception" width="1440" height="900" fetchpriority="high">
+            </div>
+            <div class="style-body">
+              <h3 class="style-name specimen-manor">Candlelit Manor</h3>
+              <p class="style-desc">Alder And Glass Estate. Dark editorial venue styling for historic conservatories, estate ballrooms, and evening tasting receptions.</p>
+              <p class="style-spec">Interactive: Room Setup To Candlelit Reception Wipe</p>
+              <div class="swatch-bar" aria-label="Quanova Group 2 Forest Edition 60 30 10 palette">
+                <span class="swatch-60" style="background:#1E322F"></span>
+                <span class="swatch-30" style="background:#D6BF8A"></span>
+                <span class="swatch-10" style="background:#FF6FA0"></span>
+              </div>
+              <p class="swatch-codes">Group 2 Forest | 60% #1E322F | 30% #D6BF8A | 10% #FF6FA0</p>
+              <a class="style-cta" href="/webdesign/events-catering/candlelit-manor/">Open Candlelit Manor</a>
+            </div>
+          </article>
+
+          <article class="style-card">
+            <div class="style-thumb">
+              <img src="/webdesign/assets/img/events-catering/hearth-hero.webp" alt="Wood-fired grilled steak feast with roasted sides and craft cocktails on a catering table" width="1440" height="900" loading="lazy">
+            </div>
+            <div class="style-body">
+              <h3 class="style-name specimen-hearth">Hearth And Table</h3>
+              <p class="style-desc">Brazos Provision Co. Warm Texas catering heritage for live-fire carving stations, ranch weddings, and family-style banquets.</p>
+              <p class="style-spec">Interactive: Guest-Count And Package Estimator</p>
+              <div class="swatch-bar" aria-label="Quanova Group 2 Linen Edition 60 30 10 palette">
+                <span class="swatch-60" style="background:#EFE7D6"></span>
+                <span class="swatch-30" style="background:#3A2A22"></span>
+                <span class="swatch-10" style="background:#E8641E"></span>
+              </div>
+              <p class="swatch-codes">Group 2 Linen | 60% #EFE7D6 | 30% #3A2A22 | 10% #E8641E</p>
+              <a class="style-cta" href="/webdesign/events-catering/hearth-and-table/">Open Hearth And Table</a>
+            </div>
+          </article>
+
+          <article class="style-card">
+            <div class="style-thumb">
+              <img src="/webdesign/assets/img/events-catering/botanical-hero.webp" alt="Sunlit outdoor garden wedding table dressed with seasonal floral arrangements and crystal glassware" width="1440" height="900" loading="lazy">
+            </div>
+            <div class="style-body">
+              <h3 class="style-name specimen-botanical">Botanical Atelier</h3>
+              <p class="style-desc">Sable And Stem Events. Bright modern editorial for full-service wedding planners, floral producers, and multi-day celebrations.</p>
+              <p class="style-spec">Interactive: Weekend Schedule And Tasting Menu Builder</p>
+              <div class="swatch-bar" aria-label="Quanova Group 26 TAKTO 75 60 30 10 palette">
+                <span class="swatch-60" style="background:#EEE5D4"></span>
+                <span class="swatch-30" style="background:#1D4A35"></span>
+                <span class="swatch-10" style="background:#F2462E"></span>
+              </div>
+              <p class="swatch-codes">Group 26 TAKTO | 60% #EEE5D4 | 30% #1D4A35 | 10% #F2462E</p>
+              <a class="style-cta" href="/webdesign/events-catering/botanical-atelier/">Open Botanical Atelier</a>
+            </div>
+          </article>
+
+          <article class="style-card">
+            <div class="style-thumb">
+              <img src="/webdesign/assets/img/events-catering/metro-hero.webp" alt="Grand corporate gala dinner hall configured with architectural lighting and formal banquet tables" width="1440" height="900" loading="lazy">
+            </div>
+            <div class="style-body">
+              <h3 class="style-name specimen-metro">Metro Production</h3>
+              <p class="style-desc">Gridline Hospitality. Bold graphic structure for executive summits, multi-day conference catering, and turnkey corporate buyouts.</p>
+              <p class="style-spec">Interactive: Filterable Venue And Event Format Board</p>
+              <div class="swatch-bar" aria-label="Quanova Group 30 Desk Setup 1 60 30 10 palette">
+                <span class="swatch-60" style="background:#EEEDE6"></span>
+                <span class="swatch-30" style="background:#232427"></span>
+                <span class="swatch-10" style="background:#288BFF"></span>
+              </div>
+              <p class="swatch-codes">Group 30 Desk 1 | 60% #EEEDE6 | 30% #232427 | 10% #288BFF</p>
+              <a class="style-cta" href="/webdesign/events-catering/metro-production/">Open Metro Production</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Riva Strategies</p>
+          <p class="footer-note">Building Brands. Building Systems. Building Momentum. Preview showcase for client design selection only.</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Events And Catering Styles</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/events-catering/candlelit-manor/">Candlelit Manor</a></li>
+            <li><a href="/webdesign/events-catering/hearth-and-table/">Hearth And Table</a></li>
+            <li><a href="/webdesign/events-catering/botanical-atelier/">Botanical Atelier</a></li>
+            <li><a href="/webdesign/events-catering/metro-production/">Metro Production</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Standard Routes</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/">Back To Design Menu</a></li>
+            <li><a href="https://rivastrategies.com/reviews/">Client Reviews</a></li>
+            <li><a href="tel:+18329050570">Call 832-905-0570</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+            <li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Events, Catering And Venues Picker (Noindex)</span>
+        <a class="built-by" href="https://rivastrategies.com">
+          <img src="/webdesign/assets/img/riva-logo-light.webp" alt="Riva Strategies Logo" width="55" height="20" style="height:20px;width:auto;">
+          <span>Built By Riva Strategies</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="hosp-switcher-bar" aria-label="Events, Catering And Venues Style Switcher">
+    <a class="hosp-switcher-link hosp-switcher-link--home" href="/webdesign/">Back To Design Menu</a>
+    <a class="hosp-switcher-link" href="/webdesign/events-catering/" aria-current="page">All 4 Styles</a>
+    <a class="hosp-switcher-link" href="/webdesign/events-catering/candlelit-manor/">Candlelit Manor</a>
+    <a class="hosp-switcher-link" href="/webdesign/events-catering/hearth-and-table/">Hearth And Table</a>
+    <a class="hosp-switcher-link" href="/webdesign/events-catering/botanical-atelier/">Botanical Atelier</a>
+    <a class="hosp-switcher-link" href="/webdesign/events-catering/metro-production/">Metro Production</a>
+  </nav>
+
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+    <p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+    </div>
+  </aside>
+
+  <script src="/webdesign/assets/shared.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Vespera Cosmetic Dermatology | Bold Editorial Dermatology Preview</title>
+  <meta name="description" content="Bold Editorial Cosmetic Dermatology website concept built by Riva Strategies with interactive Consultation Schedule And Visit-Type Switcher.">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    /* Quanova Group 7 Rose Edition: 60% Rose Quartz #F2E6E5 | 30% Cherry Wine #5B1E2D | 10% Butter Gold #FFC93C */
+    :root {
+      --bg: #F2E6E5;
+      --surface: #FBF5F4;
+      --wine: #5B1E2D;
+      --ink: #5B1E2D;
+      --ink-muted: #763B49;
+      --accent: #FFC93C;
+      --accent-ink: #240B11;
+      --line: rgba(91, 30, 45, 0.22);
+      --glass-bg: rgba(242, 230, 229, 0.9);
+      --glass-solid: #5B1E2D;
+      --glass-solid-ink: #FBF5F4;
+      --font-display: "Helvetica Neue", Arial, sans-serif;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .ed-header {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 2px solid var(--wine);
+      padding: 14px 0;
+    }
+    .ed-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .ed-brand {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .ed-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .ed-nav a {
+      text-decoration: none;
+    }
+    .ed-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      text-decoration: none;
+      border: 2px solid var(--wine);
+      cursor: pointer;
+    }
+    .ed-btn--wine {
+      background: var(--wine);
+      color: #FBF5F4;
+    }
+
+    /* Bold Masthead Editorial Hero */
+    .ed-hero {
+      padding: clamp(32px, 5vw, 60px) 0 clamp(40px, 6vw, 72px);
+      border-bottom: 2px solid var(--wine);
+    }
+    .ed-masthead {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6.4vw, 5.2rem);
+      line-height: 0.96;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      margin: 0 0 28px;
+      text-transform: uppercase;
+    }
+    .ed-hero-split {
+      display: grid;
+      grid-template-columns: 0.95fr 1.25fr;
+      gap: clamp(24px, 4vw, 48px);
+      align-items: stretch;
+    }
+    .ed-hero-panel {
+      background: var(--wine);
+      color: #FBF5F4;
+      padding: clamp(22px, 3vw, 34px);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .ed-hero-panel p {
+      margin: 0;
+      font-size: 1.04rem;
+      line-height: 1.5;
+      color: #F4DCDF;
+    }
+    .ed-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .ed-hero-img {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--wine);
+      aspect-ratio: 16 / 10;
+      background: var(--wine);
+    }
+    .ed-hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Sections */
+    .ed-section {
+      padding: clamp(46px, 6vw, 84px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .ed-section--wine {
+      background: var(--wine);
+      color: #FBF5F4;
+      --line: rgba(251, 245, 244, 0.22);
+    }
+    .ed-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 30px;
+    }
+    .ed-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.6vw, 2.9rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.02;
+      margin: 0;
+    }
+    .ed-sub {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+    }
+    .ed-section--wine .ed-sub {
+      color: #EBC8CE;
+    }
+
+    /* Interactive Consultation Schedule & Visit-Type Switcher */
+    .sched-wrap {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .sched-controls {
+      display: grid;
+      gap: 20px;
+      background: var(--surface);
+      padding: 24px;
+      border-radius: 12px;
+      border: 2px solid var(--wine);
+    }
+    .sched-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin: 0 0 10px;
+      display: block;
+    }
+    .sched-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .sched-btn {
+      min-height: 46px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--wine);
+      background: transparent;
+      color: var(--wine);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sched-btn[aria-pressed="true"] {
+      background: var(--wine);
+      color: #FBF5F4;
+    }
+    .slot-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .slot-chip {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--wine);
+    }
+    .sched-summary {
+      background: var(--wine);
+      color: #FBF5F4;
+      padding: 26px;
+      border-radius: 12px;
+      display: grid;
+      gap: 14px;
+    }
+    .sched-summary h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .sched-summary p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #EBC8CE;
+    }
+    .sched-prep {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: #FBF5F4;
+    }
+
+    /* Editorial Hairline Manifesto */
+    .manifesto-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 40px;
+    }
+    .manifesto-item {
+      border-top: 2px solid var(--wine);
+      padding-top: 16px;
+    }
+    .manifesto-item h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin: 0 0 8px;
+    }
+    .manifesto-item p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    /* 2x2 Gallery */
+    .gallery-note {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: #F5D2D7;
+      margin: 0 0 20px;
+    }
+    .ed-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .ed-figure {
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .ed-figure img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid rgba(251, 245, 244, 0.25);
+    }
+    .ed-figure figcaption {
+      font-size: 0.88rem;
+      color: #F5D2D7;
+    }
+
+    @media (max-width: 860px) {
+      .ed-hero-split,
+      .ed-head,
+      .sched-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 720px) {
+      .manifesto-grid {
+        grid-template-columns: 1fr;
+      }
+      .ed-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .sched-btn-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .sched-controls,
+      .sched-summary {
+        padding: 18px;
+      }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Physician",
+    "name": "Vespera Cosmetic Dermatology (Sample Concept)",
+    "description": "Bold Editorial Cosmetic Dermatology website preview built by Riva Strategies.",
+    "telephone": "+1-832-905-0570",
+    "url": "https://rivastrategies.com/webdesign/medical-medspa/editorial-dermatology/"
+  }
+  </script>
+</head>
+<body class="has-hosp-switcher">
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <header class="ed-header">
+    <div class="container ed-header-inner">
+      <a class="ed-brand" href="/webdesign/medical-medspa/editorial-dermatology/">Vespera Cosmetic Dermatology</a>
+      <nav class="ed-nav" aria-label="Primary Navigation">
+        <a href="#visit-switcher">Visit Switcher</a>
+        <a href="#standards">Clinical Standards</a>
+        <a href="#formulary">Clinic And Formulary</a>
+        <a href="#visit-switcher" class="ed-btn">Book Skin Visit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="ed-hero">
+      <div class="container">
+        <h1 class="ed-masthead">Board-Certified Cosmetic Dermatology With Editorial Clarity</h1>
+        <div class="ed-hero-split">
+          <div class="ed-hero-panel">
+            <p>Targeted pigment lasers, vascular dermatology, prescription retinoid compounding, and structural injectables directed by board-certified dermatologists. Zero guesswork, transparent recovery windows, and direct physician follow-up.</p>
+            <div class="ed-hero-actions">
+              <a class="ed-btn" href="#visit-switcher">Compare Visit Types</a>
+              <a class="ed-btn ed-btn--wine" href="tel:+18329050570">Call 832-905-0570</a>
+            </div>
+          </div>
+          <div class="ed-hero-img">
+            <img src="/webdesign/assets/img/medical-medspa/editorial-hero.webp" alt="Editorial cosmetic dermatology serum bottle photographed on rose quartz surface" width="1280" height="720" fetchpriority="high">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit-switcher" class="ed-section" aria-labelledby="sched-heading">
+      <div class="container">
+        <div class="ed-head">
+          <h2 id="sched-heading" class="ed-h2">Consultation Schedule And Visit-Type Switcher</h2>
+          <p class="ed-sub">Select your visit format and preferred time of day to inspect sample scheduling windows and pre-visit skin preparation notes.</p>
+        </div>
+
+        <div class="sched-wrap">
+          <div class="sched-controls">
+            <div>
+              <span class="sched-label" id="lbl-visit">Visit Format</span>
+              <div class="sched-btn-grid" role="group" aria-labelledby="lbl-visit">
+                <button type="button" class="sched-btn" data-sgroup="visit" data-sval="inclinic" aria-pressed="true">In-Clinic Consult</button>
+                <button type="button" class="sched-btn" data-sgroup="visit" data-sval="virtual" aria-pressed="false">Virtual Skin Triage</button>
+                <button type="button" class="sched-btn" data-sgroup="visit" data-sval="pairing" aria-pressed="false">Laser And Injectable</button>
+              </div>
+            </div>
+            <div>
+              <span class="sched-label" id="lbl-window">Preferred Time Window</span>
+              <div class="sched-btn-grid" role="group" aria-labelledby="lbl-window">
+                <button type="button" class="sched-btn" data-sgroup="window" data-sval="morning" aria-pressed="true">Morning</button>
+                <button type="button" class="sched-btn" data-sgroup="window" data-sval="midday" aria-pressed="false">Midday</button>
+                <button type="button" class="sched-btn" data-sgroup="window" data-sval="afternoon" aria-pressed="false">Late Afternoon</button>
+              </div>
+            </div>
+            <div>
+              <span class="sched-label">Sample Weekly Windows</span>
+              <div class="slot-list" id="ed-slots" aria-live="polite">
+                <div class="slot-chip">Tue 08:30 AM CT</div>
+                <div class="slot-chip">Wed 09:15 AM CT</div>
+                <div class="slot-chip">Thu 10:00 AM CT</div>
+                <div class="slot-chip">Fri 09:00 AM CT</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sched-summary" aria-live="polite">
+            <h3 id="ed-sum-title">In-Clinic Dermatology Consult</h3>
+            <p id="ed-sum-desc">Full-face dermoscopy, VISIA ultraviolet pigment mapping, and a written 90-day topical and procedural protocol reviewed with your dermatologist.</p>
+            <ul class="sched-prep" id="ed-sum-prep">
+              <li>Arrive with clean skin and no tinted mineral sunscreen</li>
+              <li>Bring a list of active prescription retinoids or exfoliants</li>
+              <li>Allow 45 minutes for imaging and physician review</li>
+            </ul>
+            <a class="ed-btn" href="tel:+18329050570">Hold Sample Window By Phone</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="standards" class="ed-section" aria-labelledby="standards-heading">
+      <div class="container">
+        <div class="ed-head">
+          <h2 id="standards-heading" class="ed-h2">Clinical Standards Without Clutter</h2>
+          <p class="ed-sub">Medical dermatology rigor paired with editorial skincare clarity so patients understand every wavelength and active ingredient.</p>
+        </div>
+        <div class="manifesto-grid">
+          <div class="manifesto-item">
+            <h3>Pigment And Vascular Laser Precision</h3>
+            <p>Broadband light and picosecond laser settings calibrated to Fitzpatrick skin type for melasma, redness, and sun-damage clearance.</p>
+          </div>
+          <div class="manifesto-item">
+            <h3>Prescription Barrier Formularies</h3>
+            <p>Custom-strength tretinoin, azelaic acid, and niacinamide regimens built to protect barrier lipids while accelerating cellular turnover.</p>
+          </div>
+          <div class="manifesto-item">
+            <h3>Conservative Facial Balancing</h3>
+            <p>Micro-aliquot dermal support and neuromodulation guided by facial anatomy rather than volume trends.</p>
+          </div>
+          <div class="manifesto-item">
+            <h3>Transparent Recovery Calendars</h3>
+            <p>Every procedural plan includes a day-by-day redness, sun-protection, and makeup timeline before treatment day.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="formulary" class="ed-section ed-section--wine" aria-labelledby="formulary-heading">
+      <div class="container">
+        <div class="ed-head">
+          <h2 id="formulary-heading" class="ed-h2">Inside The Clinic And Formulary</h2>
+          <p class="ed-sub">Editorial skincare science, clinical dispensing stations, and welcoming reception spaces designed for modern dermatology groups.</p>
+        </div>
+        <p class="gallery-note">Sample Concept Photography: Editorial photography shown below represents the bold cosmetic dermatology direction for a custom practice build.</p>
+        <div class="ed-gallery">
+          <figure class="ed-figure">
+            <img src="/webdesign/assets/img/medical-medspa/editorial-g1.webp" alt="Minimalist dermatology serum dropper bottle photographed in clean studio light" width="640" height="480" loading="lazy">
+            <figcaption>Compounded Retinoid And Peptide Serums</figcaption>
+          </figure>
+          <figure class="ed-figure">
+            <img src="/webdesign/assets/img/medical-medspa/editorial-g2.webp" alt="Concentrated antioxidant clinical skincare dropper bottle" width="640" height="480" loading="lazy">
+            <figcaption>Post-Procedure Antioxidant Concentrates</figcaption>
+          </figure>
+          <figure class="ed-figure">
+            <img src="/webdesign/assets/img/medical-medspa/editorial-g3.webp" alt="Close-up glass pipette dispensing dermatological recovery serum" width="640" height="480" loading="lazy">
+            <figcaption>Custom Topical Dispensing Bar</figcaption>
+          </figure>
+          <figure class="ed-figure">
+            <img src="/webdesign/assets/img/medical-medspa/editorial-g4.webp" alt="Dermatology clinic practitioner and coordinator welcoming patients at reception" width="640" height="480" loading="lazy">
+            <figcaption>Patient Check-In And Triage Desk</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Vespera Cosmetic Dermatology</p>
+          <p class="footer-note">Sample bold editorial cosmetic dermatology concept built by Riva Strategies for design selection.</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Navigation</h2>
+          <ul class="footer-links">
+            <li><a href="#visit-switcher">Visit Switcher</a></li>
+            <li><a href="#standards">Clinical Standards</a></li>
+            <li><a href="#formulary">Clinic And Formulary</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Design Menu</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/">Back To Design Menu</a></li>
+            <li><a href="/webdesign/medical-medspa/">All 4 Medical Styles</a></li>
+            <li><a href="tel:+18329050570">Call 832-905-0570</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+            <li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Sample Dermatology Concept: Bold Editorial (Noindex Preview)</span>
+        <a class="built-by" href="https://rivastrategies.com">
+          <span class="built-by-mark" aria-hidden="true">R</span>
+          <span>Built By Riva Strategies</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="hosp-switcher-bar" aria-label="Medical And MedSpa Style Switcher">
+    <a class="hosp-switcher-link hosp-switcher-link--home" href="/webdesign/">Back To Design Menu</a>
+    <a class="hosp-switcher-link" href="/webdesign/medical-medspa/">All 4 Styles</a>
+    <a class="hosp-switcher-link" href="/webdesign/medical-medspa/clinical-swiss/">Clinical Swiss</a>
+    <a class="hosp-switcher-link" href="/webdesign/medical-medspa/dark-sculptural/">Dark Sculptural</a>
+    <a class="hosp-switcher-link" href="/webdesign/medical-medspa/botanical-wellness/">Botanical Wellness</a>
+    <a class="hosp-switcher-link" href="/webdesign/medical-medspa/editorial-dermatology/" aria-current="page">Editorial Dermatology</a>
+  </nav>
+
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+    <p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+    </div>
+  </aside>
+
+  <script src="/webdesign/assets/shared.js" defer></script>
+  <script>
+    (function () {
+      var VISITS = {
+        inclinic: {
+          title: "In-Clinic Dermatology Consult",
+          desc: "Full-face dermoscopy, VISIA ultraviolet pigment mapping, and a written 90-day topical and procedural protocol reviewed with your dermatologist.",
+          prep: [
+            "Arrive with clean skin and no tinted mineral sunscreen",
+            "Bring a list of active prescription retinoids or exfoliants",
+            "Allow 45 minutes for imaging and physician review"
+          ]
+        },
+        virtual: {
+          title: "Virtual Skin Triage And Rx Review",
+          desc: "Encrypted video evaluation for routine regimen adjustments, rosacea or acne management, and pre-procedure candidacy screening.",
+          prep: [
+            "Upload three daylight photos 24 hours before your session",
+            "Keep current skincare bottles nearby for ingredient review",
+            "Prescriptions route directly to your preferred pharmacy"
+          ]
+        },
+        pairing: {
+          title: "Same-Day Laser And Injectable Pairing",
+          desc: "Combined energy-based pigment or vascular treatment with targeted neuromodulation sequenced safely during a single reserved visit.",
+          prep: [
+            "Pause topical retinoids and alpha-hydroxy acids 5 days prior",
+            "Avoid direct sun exposure and self-tanners for 14 days",
+            "Allow 75 minutes including topical numbing and LED finish"
+          ]
+        }
+      };
+      var SLOTS = {
+        morning: ["Tue 08:30 AM CT", "Wed 09:15 AM CT", "Thu 10:00 AM CT", "Fri 09:00 AM CT"],
+        midday: ["Mon 11:30 AM CT", "Tue 12:15 PM CT", "Thu 01:00 PM CT", "Fri 12:30 PM CT"],
+        afternoon: ["Mon 03:30 PM CT", "Wed 04:00 PM CT", "Thu 04:30 PM CT", "Fri 03:15 PM CT"]
+      };
+      var state = { visit: "inclinic", window: "morning" };
+
+      function render() {
+        var v = VISITS[state.visit];
+        document.getElementById("ed-sum-title").textContent = v.title;
+        document.getElementById("ed-sum-desc").textContent = v.desc;
+        var ul = document.getElementById("ed-sum-prep");
+        ul.innerHTML = "";
+        v.prep.forEach(function (item) {
+          var li = document.createElement("li");
+          li.textContent = item;
+          ul.appendChild(li);
+        });
+        var box = document.getElementById("ed-slots");
+        box.innerHTML = "";
+        SLOTS[state.window].forEach(function (s) {
+          var d = document.createElement("div");
+          d.className = "slot-chip";
+          d.textContent = s;
+          box.appendChild(d);
+        });
+      }
+
+      document.querySelectorAll(".sched-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var g = btn.getAttribute("data-sgroup");
+          var v = btn.getAttribute("data-sval");
+          state[g] = v;
+          document.querySelectorAll('.sched-btn[data-sgroup="' + g + '"]').forEach(function (b) {
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
+          render();
+        });
+      });
+      render();
+    })();
+  </script>
+</body>
+</html>

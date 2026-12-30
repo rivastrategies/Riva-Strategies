@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Hospitality Design Menu: 4 Creative Directions | Riva Strategies</title>
+  <meta name="description" content="Compare four distinct full multi-section Hospitality website styles built by Riva Strategies: Dark Moody Editorial, Warm Heritage Classic, Crisp Coastal Minimal, and Bold High-Contrast Graphic.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:wght@500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    :root {
+      --bg: #F7F7F5;
+      --ink: #141619;
+      --ink-strong: #0B0D10;
+      --ink-muted: #555B64;
+      --surface-alt: #EFEFED;
+      --accent: #FF5A1F;
+      --accent-ink: #111316;
+      --line: rgba(20, 22, 25, 0.14);
+      --glass-bg: rgba(247, 247, 245, 0.9);
+      --glass-solid: #EFEFED;
+      --glass-solid-ink: #141619;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .pk-header {
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+    }
+    .pk-header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .pk-brand {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--ink-strong);
+    }
+    .pk-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.875rem;
+    }
+    .pk-nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+    }
+    .pk-nav a:hover {
+      color: var(--ink-strong);
+    }
+
+    .pk-hero {
+      padding: clamp(48px, 7vw, 92px) 0 clamp(36px, 5vw, 56px);
+      border-bottom: 1px solid var(--line);
+    }
+    .pk-title {
+      font-size: clamp(2.6rem, 6.8vw, 5.6rem);
+      font-weight: 500;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      margin: 0 0 22px;
+      color: var(--ink-strong);
+      text-wrap: balance;
+    }
+    .pk-hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 32px;
+      align-items: end;
+    }
+    .pk-lead {
+      margin: 0;
+      font-size: clamp(1rem, 1.3vw, 1.15rem);
+      color: var(--ink-muted);
+      max-width: 58ch;
+      line-height: 1.6;
+    }
+    .pk-note {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      border-left: 1px solid var(--line);
+      padding-left: 18px;
+    }
+
+    /* 4-Style Grid */
+    .pk-grid-section {
+      padding: clamp(40px, 6vw, 72px) 0 0;
+    }
+    .pk-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(24px, 3vw, 36px);
+    }
+    .style-panel {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+    .style-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #1B1A1D;
+      border-bottom: 1px solid var(--line);
+    }
+    .style-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .style-panel:hover .style-thumb img {
+      transform: scale(1.03);
+    }
+    .style-body {
+      padding: 24px 26px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+    .style-lane {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin: 0 0 6px;
+    }
+    .style-specimen {
+      margin: 0;
+      line-height: 1.02;
+      color: var(--ink-strong);
+    }
+    .specimen-dark {
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 1.85rem;
+      font-weight: 500;
+      letter-spacing: -0.04em;
+    }
+    .specimen-warm {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 2.1rem;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+    }
+    .specimen-coastal {
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: 1.85rem;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+    }
+    .specimen-bold {
+      font-family: "Bebas Neue", Impact, sans-serif;
+      font-size: 2.35rem;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+    }
+    .style-summary {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+    .style-meta {
+      display: grid;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 0.84rem;
+    }
+    .swatch-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .swatch-60 { width: 60%; }
+    .swatch-30 { width: 30%; }
+    .swatch-10 { width: 10%; }
+    .swatch-caption {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+    .style-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .style-interactive {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+    .preview-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 20px;
+      border-radius: 10px;
+      background: var(--ink-strong);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .preview-btn:hover {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    @media (max-width: 920px) {
+      .pk-hero-grid,
+      .pk-grid {
+        grid-template-columns: 1fr;
+      }
+      .pk-note {
+        border-left: none;
+        border-top: 1px solid var(--line);
+        padding-left: 0;
+        padding-top: 14px;
+      }
+    }
+    @media (max-width: 720px) {
+      .pk-header-inner {
+        flex-wrap: wrap;
+      }
+      .pk-nav {
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .style-panel:hover .style-thumb img {
+        transform: none;
+      }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Hospitality Design Menu: Four Creative Directions",
+    "description": "Four distinct full multi-section Hospitality website archetypes built by Riva Strategies.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Riva Strategies",
+      "telephone": "+1-832-905-0570",
+      "url": "https://rivastrategies.com"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <header class="pk-header">
+    <div class="container pk-header-inner">
+      <a class="pk-brand" href="/webdesign/">Riva Strategies Design Menu</a>
+      <nav class="pk-nav" aria-label="Primary Navigation">
+        <a href="/webdesign/">All Verticals</a>
+        <a href="/webdesign/hospitality/dark-editorial/">Dark Editorial</a>
+        <a href="/webdesign/hospitality/warm-heritage/">Warm Heritage</a>
+        <a href="/webdesign/hospitality/coastal-minimal/">Coastal Minimal</a>
+        <a href="/webdesign/hospitality/bold-graphic/">Bold Graphic</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="pk-hero">
+      <div class="container">
+        <h1 class="pk-title">Hospitality Design Menu</h1>
+        <div class="pk-hero-grid">
+          <p class="pk-lead">Four polar-opposite creative directions built by Riva Strategies for restaurants, chophouses, coastal raw bars, and modern cantinas. Open any full multi-section site below and flip between all four lanes in one tap.</p>
+          <p class="pk-note">Sample Concept Showcase: Every live restaurant build uses real photography from your kitchen and dining room, verified guest reviews, WCAG 2.1 AA compliance, and consent-gated tracking.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pk-grid-section" aria-label="Four Hospitality Design Directions">
+      <div class="container">
+        <div class="pk-grid">
+          <article class="style-panel">
+            <a class="style-thumb" href="/webdesign/hospitality/dark-editorial/" aria-label="Preview Dark Moody Editorial Full Site">
+              <img src="/webdesign/assets/img/hospitality-dark-editorial-hero.webp" width="1200" height="675" alt="Moody dark Japanese wood-fired dining room with charred cedar walls and slate counter" fetchpriority="high" decoding="async">
+            </a>
+            <div class="style-body">
+              <div>
+                <p class="style-lane">Style 01: Dark Moody Editorial</p>
+                <h2 class="style-specimen specimen-dark">Kuro Table And Bar</h2>
+              </div>
+              <p class="style-summary">Atmospheric charcoal and glacial porcelain paired with a sharp crimson accent. Ideal for wood-fired concepts, omakase counters, cocktail lounges, and upscale evening dining.</p>
+              <div class="style-meta">
+                <div class="swatch-bar" aria-label="Dark Editorial 60 30 10 Palette">
+                  <span class="swatch-60" style="background:#1B1A1D"></span>
+                  <span class="swatch-30" style="background:#CBD5DE"></span>
+                  <span class="swatch-10" style="background:#F23A1E"></span>
+                </div>
+                <div class="swatch-caption">Type: Inter Tight Display | 60% #1B1A1D, 30% #CBD5DE, 10% #F23A1E</div>
+              </div>
+              <div class="style-footer">
+                <span class="style-interactive">Interactive: Prep To Plated Wipe</span>
+                <a class="preview-btn" href="/webdesign/hospitality/dark-editorial/">Preview Full Site</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="style-panel">
+            <a class="style-thumb" href="/webdesign/hospitality/warm-heritage/" aria-label="Preview Warm Heritage Classic Full Site">
+              <img src="/webdesign/assets/img/hospitality-warm-heritage.webp" width="1200" height="675" alt="Sunlit heritage chophouse dining room with white linen tables and glowing brick hearth" fetchpriority="high" decoding="async">
+            </a>
+            <div class="style-body">
+              <div>
+                <p class="style-lane">Style 02: Warm Heritage Classic</p>
+                <h2 class="style-specimen specimen-warm">Alder And Ember Chophouse</h2>
+              </div>
+              <p class="style-summary">Sunlit linen parchment, deep espresso ink, and burnished wine accents with high-contrast editorial serif type. Built for steakhouses, Italian trattorias, and wine cellars.</p>
+              <div class="style-meta">
+                <div class="swatch-bar" aria-label="Warm Heritage 60 30 10 Palette">
+                  <span class="swatch-60" style="background:#F6F1E9"></span>
+                  <span class="swatch-30" style="background:#241C17"></span>
+                  <span class="swatch-10" style="background:#9B3426"></span>
+                </div>
+                <div class="swatch-caption">Type: Cormorant Garamond + Plus Jakarta Sans | #F6F1E9, #241C17, #9B3426</div>
+              </div>
+              <div class="style-footer">
+                <span class="style-interactive">Interactive: Wine Pairing Explorer</span>
+                <a class="preview-btn" href="/webdesign/hospitality/warm-heritage/">Preview Full Site</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="style-panel">
+            <a class="style-thumb" href="/webdesign/hospitality/coastal-minimal/" aria-label="Preview Crisp Coastal Minimal Full Site">
+              <img src="/webdesign/assets/img/hospitality-coastal-minimal.webp" width="1200" height="675" alt="Bright minimalist coastal raw bar interior with whitewashed plaster walls and limestone oyster counter" decoding="async">
+            </a>
+            <div class="style-body">
+              <div>
+                <p class="style-lane">Style 03: Crisp Coastal Minimal</p>
+                <h2 class="style-specimen specimen-coastal">Solis Raw Bar And Oyster House</h2>
+              </div>
+              <p class="style-summary">Architectural gallery white, deep sea-slate, and sea-glass teal laid onto a razor-sharp Swiss grid. Designed for coastal seafood rooms, raw bars, and sunlit brunch bistros.</p>
+              <div class="style-meta">
+                <div class="swatch-bar" aria-label="Coastal Minimal 60 30 10 Palette">
+                  <span class="swatch-60" style="background:#F9FBFA"></span>
+                  <span class="swatch-30" style="background:#13262F"></span>
+                  <span class="swatch-10" style="background:#0A756E"></span>
+                </div>
+                <div class="swatch-caption">Type: Space Grotesk + Inter | 60% #F9FBFA, 30% #13262F, 10% #0A756E</div>
+              </div>
+              <div class="style-footer">
+                <span class="style-interactive">Interactive: Live Oyster Board Filter</span>
+                <a class="preview-btn" href="/webdesign/hospitality/coastal-minimal/">Preview Full Site</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="style-panel">
+            <a class="style-thumb" href="/webdesign/hospitality/bold-graphic/" aria-label="Preview Bold High-Contrast Graphic Full Site">
+              <img src="/webdesign/assets/img/hospitality-bold-graphic.webp" width="1200" height="675" alt="Vibrant modern Mexican cantina patio and backlit agave cocktail bar at golden hour" decoding="async">
+            </a>
+            <div class="style-body">
+              <div>
+                <p class="style-lane">Style 04: Bold High-Contrast Graphic</p>
+                <h2 class="style-specimen specimen-bold">Fuego Cantina And Social</h2>
+              </div>
+              <p class="style-summary">Warm cream paper, 2px pitch-black ink borders, condensed poster display type, and electric chili red. Made for modern Tex-Mex cantinas, smokehouses, and lively patio bars.</p>
+              <div class="style-meta">
+                <div class="swatch-bar" aria-label="Bold Graphic 60 30 10 Palette">
+                  <span class="swatch-60" style="background:#FBF5E9"></span>
+                  <span class="swatch-30" style="background:#121212"></span>
+                  <span class="swatch-10" style="background:#D6301C"></span>
+                </div>
+                <div class="swatch-caption">Type: Bebas Neue + DM Sans | 60% #FBF5E9, 30% #121212, 10% #D6301C</div>
+              </div>
+              <div class="style-footer">
+                <span class="style-interactive">Interactive: Happy Hour And Menu Tabs</span>
+                <a class="preview-btn" href="/webdesign/hospitality/bold-graphic/">Preview Full Site</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Riva Strategies</p>
+          <p class="footer-note">Hospitality 4-Style Design Menu. Select any direction to preview the full multi-section website template.</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Hospitality Directions</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/hospitality/dark-editorial/">01 Dark Moody Editorial</a></li>
+            <li><a href="/webdesign/hospitality/warm-heritage/">02 Warm Heritage Classic</a></li>
+            <li><a href="/webdesign/hospitality/coastal-minimal/">03 Crisp Coastal Minimal</a></li>
+            <li><a href="/webdesign/hospitality/bold-graphic/">04 Bold High-Contrast Graphic</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Other Verticals</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/contractor/">Contractor And Trades</a></li>
+            <li><a href="/webdesign/outdoor/">Outdoor Living</a></li>
+            <li><a href="/webdesign/b2b-firm/">B2B Industrial</a></li>
+            <li><a href="/webdesign/">Back To Design Menu</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+            <li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Riva Strategies Hospitality Design Menu (Noindex Preview)</span>
+        <a class="built-by" href="https://rivastrategies.com">
+          <span class="built-by-mark" aria-hidden="true">R</span>
+          <span>Built By Riva Strategies</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+    <p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+    </div>
+  </aside>
+
+  <script src="/webdesign/assets/shared.js" defer></script>
+</body>
+</html>

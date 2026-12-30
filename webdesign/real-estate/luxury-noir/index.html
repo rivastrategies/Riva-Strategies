@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Sovereign Private Estates | Luxury Noir Real Estate Style</title>
+  <meta name="description" content="Luxury Noir real estate and private estate brokerage template built by Riva Strategies with an interactive architectural staging wipe.">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    /* Quanova Group 22 Solvexa Shield: 60% #121214 | 30% #D9DCE1 | 10% #FF5A1F */
+    :root {
+      --bg: #121214;
+      --ink: #F2F3F5;
+      --ink-muted: #B6BCC6;
+      --surface-alt: #1C1D21;
+      --secondary: #D9DCE1;
+      --accent: #FF5A1F;
+      --accent-ink: #121214;
+      --line: rgba(217, 220, 225, 0.16);
+      --glass-bg: rgba(18, 18, 20, 0.88);
+      --glass-solid: #1C1D21;
+      --glass-solid-ink: #F2F3F5;
+      --font-display: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .ln-header {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      border-bottom: 1px solid var(--line);
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 18px 0;
+    }
+    .ln-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .ln-brand {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      letter-spacing: 0.01em;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .ln-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.875rem;
+    }
+    .ln-nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .ln-nav a:hover {
+      color: var(--ink);
+    }
+    .ln-hero {
+      padding: clamp(40px, 6vw, 84px) 0 clamp(36px, 5vw, 68px);
+      border-bottom: 1px solid var(--line);
+    }
+    .ln-hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: clamp(24px, 4vw, 52px);
+      align-items: center;
+    }
+    .ln-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.15rem, 4.6vw, 4rem);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px;
+    }
+    .ln-lead {
+      font-size: clamp(0.98rem, 1.3vw, 1.12rem);
+      color: var(--ink-muted);
+      margin: 0 0 26px;
+      max-width: 48ch;
+      line-height: 1.58;
+    }
+    .ln-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+    .ln-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+    .ln-btn:hover {
+      opacity: 0.92;
+    }
+    .ln-tel {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--secondary);
+      text-decoration: none;
+    }
+    .ln-tel:hover {
+      text-decoration: underline;
+    }
+    .ln-hero-media {
+      margin: 0;
+      border-radius: var(--radius-outer);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      aspect-ratio: 14 / 9;
+    }
+    .ln-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .ln-section {
+      padding: clamp(48px, 6vw, 84px) 0 0;
+    }
+    .ln-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
+    .ln-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.8vw, 2.35rem);
+      font-weight: 500;
+      margin: 0;
+    }
+    .ln-sub {
+      font-size: 0.9375rem;
+      color: var(--ink-muted);
+      margin: 0;
+      max-width: 50ch;
+    }
+    .ln-grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .ln-cell {
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .ln-cell h3 {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 500;
+      margin: 0 0 8px;
+      color: var(--secondary);
+    }
+    .ln-cell p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin: 0;
+      line-height: 1.52;
+    }
+    .ln-photo-note {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      margin: 0 0 18px;
+    }
+    .ln-gallery-card {
+      margin: 0;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .ln-gallery-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .ln-gallery-card figcaption {
+      padding: 14px 16px;
+      font-size: 0.875rem;
+      color: var(--secondary);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .ln-gallery-price {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+    .ln-form-wrap {
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-outer);
+      padding: clamp(22px, 3.5vw, 36px);
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .ln-form {
+      display: grid;
+      gap: 14px;
+    }
+    .ln-field {
+      display: grid;
+      gap: 6px;
+    }
+    .ln-field label {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+    .ln-field input,
+    .ln-field select,
+    .ln-field textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .preview-status {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--secondary);
+      margin: 4px 0 0;
+      min-height: 1.2em;
+    }
+    @media (max-width: 900px) {
+      .ln-hero-grid,
+      .ln-form-wrap {
+        grid-template-columns: 1fr;
+      }
+      .ln-nav {
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+    }
+    @media (max-width: 640px) {
+      .ln-header-inner {
+        flex-wrap: wrap;
+      }
+      .ln-grid-2x2 {
+        gap: 12px;
+      }
+      .ln-cell {
+        padding: 14px;
+      }
+      .ln-cell h3 {
+        font-size: 0.98rem;
+      }
+      .ln-cell p {
+        font-size: 0.8rem;
+      }
+      .ln-gallery-card figcaption {
+        padding: 10px 12px;
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+</head>
+<body class="has-hosp-switcher">
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <header class="ln-header">
+    <div class="container ln-header-inner">
+      <a class="ln-brand" href="/webdesign/real-estate/luxury-noir/">Sovereign Private Estates</a>
+      <nav class="ln-nav" aria-label="Primary Navigation">
+        <a href="#representation">Representation</a>
+        <a href="#staging-studio">Staging Studio</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#private-inquiry">Private Inquiry</a>
+        <a href="tel:+18329050570">832-905-0570</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="ln-hero">
+      <div class="container ln-hero-grid">
+        <div>
+          <h1 class="ln-h1">Private Representation For Architectural Estates</h1>
+          <p class="ln-lead">Discreet acquisition, pre-market advisory, and architectural positioning for signature residences, penthouses, and trophy compounds across Greater Houston.</p>
+          <div class="ln-actions">
+            <a class="ln-btn" href="#private-inquiry">Schedule Private Showing</a>
+            <a class="ln-tel" href="tel:+18329050570">Private Desk: 832-905-0570</a>
+          </div>
+        </div>
+        <figure class="ln-hero-media">
+          <img src="/webdesign/assets/img/real-estate/noir-hero.webp" alt="Modern luxury villa illuminated at twilight beside a dark reflecting pool" width="1400" height="900" fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+
+    <section id="representation" class="ln-section" aria-labelledby="rep-heading">
+      <div class="container">
+        <div class="ln-head">
+          <h2 id="rep-heading" class="ln-h2">Private Client Advisory</h2>
+          <p class="ln-sub">Senior partner execution on every mandate, from confidential off-market sourcing to bespoke architectural staging.</p>
+        </div>
+        <div class="ln-grid-2x2">
+          <article class="ln-cell">
+            <h3>Off-Market Acquisitions</h3>
+            <p>Direct access to private pocket inventory, developer pre-releases, and family-office estate transfers before public syndication.</p>
+          </article>
+          <article class="ln-cell">
+            <h3>Architectural Positioning</h3>
+            <p>Editorial film production, twilight architectural photography, and curated private broker previews tailored to high-net-worth buyers.</p>
+          </article>
+          <article class="ln-cell">
+            <h3>Penthouse And Tower Sales</h3>
+            <p>Full-floor residence representation with HOA reserve diligence, structural engineering review, and concierge transfer coordination.</p>
+          </article>
+          <article class="ln-cell">
+            <h3>Confidential Closing Desk</h3>
+            <p>LLC title coordination, NDA-gated tour vetting, and direct liaison with estate counsel, wealth managers, and private lenders.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="staging-studio" class="ln-section" aria-labelledby="staging-heading">
+      <div class="container">
+        <div class="ln-head">
+          <h2 id="staging-heading" class="ln-h2">Before And After Staging Wipe</h2>
+          <p class="ln-sub">Drag the divider or select a preset to compare an unstaged architectural shell against our curated luxury staging presentation.</p>
+        </div>
+        <p class="ln-photo-note">Sample concept photography from Pexels demonstrating interactive before-and-after staging comparison.</p>
+        <div class="touch-stage" data-touch-wipe>
+          <div class="touch-layer">
+            <img src="/webdesign/assets/img/real-estate/noir-after.webp" alt="Curated luxury living room staged with architectural seating and warm lighting" width="1200" height="675" loading="lazy">
+          </div>
+          <div class="touch-layer touch-layer--top">
+            <img src="/webdesign/assets/img/real-estate/noir-before.webp" alt="Unstaged architectural interior shell with hardwood floors and tall windows" width="1200" height="675" loading="lazy">
+          </div>
+          <div class="touch-divider" aria-hidden="true"></div>
+          <button type="button" class="touch-knob" role="slider" aria-label="Staging comparison divider" aria-valuemin="10" aria-valuemax="90" aria-valuenow="52">&lt;&gt;</button>
+          <span class="touch-label touch-label--left">Unstaged Shell</span>
+          <span class="touch-label touch-label--right">Curated Staging</span>
+        </div>
+        <div class="touch-controls">
+          <div class="touch-presets" role="group" aria-label="Staging Wipe Presets">
+            <button type="button" class="touch-preset" data-wipe-preset="22" aria-pressed="false">22% Shell</button>
+            <button type="button" class="touch-preset" data-wipe-preset="52" aria-pressed="true">52% Split</button>
+            <button type="button" class="touch-preset" data-wipe-preset="82" aria-pressed="false">82% Staged</button>
+          </div>
+          <span class="touch-readout" data-wipe-readout>52% Shell / 48% Staged</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio" class="ln-section" aria-labelledby="portfolio-heading">
+      <div class="container">
+        <div class="ln-head">
+          <h2 id="portfolio-heading" class="ln-h2">Featured Private Residences</h2>
+          <p class="ln-sub">Representative architectural estates across River Oaks, Memorial, and Tanglewood.</p>
+        </div>
+        <p class="ln-photo-note">Sample concept photography from Pexels for design preview only; all property names and pricing are fictional.</p>
+        <div class="ln-grid-2x2">
+          <figure class="ln-gallery-card">
+            <img src="/webdesign/assets/img/real-estate/noir-g1.webp" alt="Illuminated modern estate facade at night with warm architectural lighting" width="640" height="480" loading="lazy">
+            <figcaption>
+              <span>The Mercer Pavilion</span>
+              <span class="ln-gallery-price">$4,850,000 | 6,400 Sq Ft</span>
+            </figcaption>
+          </figure>
+          <figure class="ln-gallery-card">
+            <img src="/webdesign/assets/img/real-estate/noir-g2.webp" alt="Moody luxury salon with dark finishes and tailored velvet seating" width="640" height="480" loading="lazy">
+            <figcaption>
+              <span>Astoria Tower Penthouse 42</span>
+              <span class="ln-gallery-price">$3,920,000 | 4,750 Sq Ft</span>
+            </figcaption>
+          </figure>
+          <figure class="ln-gallery-card">
+            <img src="/webdesign/assets/img/real-estate/noir-g3.webp" alt="Glass facade luxury residence beside lap pool and landscaped courtyard" width="640" height="480" loading="lazy">
+            <figcaption>
+              <span>Briarwood Glass Compound</span>
+              <span class="ln-gallery-price">$6,150,000 | 7,900 Sq Ft</span>
+            </figcaption>
+          </figure>
+          <figure class="ln-gallery-card">
+            <img src="/webdesign/assets/img/real-estate/noir-g4.webp" alt="Private estate terrace and swimming pool lit at twilight" width="640" height="480" loading="lazy">
+            <figcaption>
+              <span>Piney Point Twilight Villa</span>
+              <span class="ln-gallery-price">$5,400,000 | 7,120 Sq Ft</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="private-inquiry" class="ln-section" aria-labelledby="inquiry-heading">
+      <div class="container">
+        <div class="ln-form-wrap">
+          <div>
+            <h2 id="inquiry-heading" class="ln-h2">Request Confidential Dossier</h2>
+            <p class="ln-sub" style="margin-top:12px;">Connect directly with a managing partner for private showing availability, off-market briefs, or a confidential valuation of your residence.</p>
+            <p style="margin-top:18px;font-family:var(--font-mono);font-size:0.85rem;">Direct Line: <a href="tel:+18329050570">832-905-0570</a></p>
+          </div>
+          <form class="ln-form" data-preview-form>
+            <div class="ln-field">
+              <label for="ln-name">Full Name</label>
+              <input id="ln-name" name="name" type="text" placeholder="Jordan Smith" required>
+            </div>
+            <div class="ln-field">
+              <label for="ln-interest">Advisory Focus</label>
+              <select id="ln-interest" name="interest">
+                <option value="buy">Private Estate Acquisition</option>
+                <option value="sell">Confidential Listing Valuation</option>
+                <option value="penthouse">Penthouse And New Development</option>
+              </select>
+            </div>
+            <div class="ln-field">
+              <label for="ln-notes">Preferred Timing Or Criteria</label>
+              <textarea id="ln-notes" name="notes" rows="3" placeholder="Neighborhoods, acreage, or target showing window"></textarea>
+            </div>
+            <button type="submit" class="ln-btn">Request Confidential Dossier</button>
+            <p class="preview-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Sovereign Private Estates</p>
+          <p class="footer-note">Sample Luxury Noir real estate preview built by Riva Strategies, a digital marketing and web development firm.</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Real Estate Styles</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/real-estate/">All 4 Styles</a></li>
+            <li><a href="/webdesign/real-estate/luxury-noir/">Luxury Noir</a></li>
+            <li><a href="/webdesign/real-estate/coastal-estate/">Coastal Estate</a></li>
+            <li><a href="/webdesign/real-estate/swiss-modern-listings/">Swiss Modern Listings</a></li>
+            <li><a href="/webdesign/real-estate/warm-hill-country/">Warm Hill Country</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Direct Contact</h2>
+          <ul class="footer-links">
+            <li><a href="tel:+18329050570">832-905-0570</a></li>
+            <li><a href="/webdesign/">Back To Design Menu</a></li>
+            <li><a href="https://rivastrategies.com">Riva Strategies</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+            <li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Luxury Noir Style Preview (Noindex)</span>
+        <a class="built-by" href="https://rivastrategies.com">
+          <img src="/webdesign/assets/img/riva-logo-dark.webp" alt="Riva Strategies Logo" width="55" height="20" style="height:20px;width:auto;">
+          <span>Built By Riva Strategies</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="hosp-switcher-bar" aria-label="Real Estate Style Switcher">
+    <a class="hosp-switcher-link hosp-switcher-link--home" href="/webdesign/">Back To Design Menu</a>
+    <a class="hosp-switcher-link" href="/webdesign/real-estate/">All 4 Styles</a>
+    <a class="hosp-switcher-link" href="/webdesign/real-estate/luxury-noir/" aria-current="page">Luxury Noir</a>
+    <a class="hosp-switcher-link" href="/webdesign/real-estate/coastal-estate/">Coastal Estate</a>
+    <a class="hosp-switcher-link" href="/webdesign/real-estate/swiss-modern-listings/">Swiss Modern</a>
+    <a class="hosp-switcher-link" href="/webdesign/real-estate/warm-hill-country/">Hill Country</a>
+  </nav>
+
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+    <p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+    </div>
+  </aside>
+
+  <script src="/webdesign/assets/shared.js" defer></script>
+</body>
+</html>

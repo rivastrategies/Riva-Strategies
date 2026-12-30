@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Harborline Custom Builders | Warm Craftsmanship | Riva Design Menu</title>
+  <meta name="description" content="Warm Craftsmanship residential builder and remodeler website archetype featuring stone linen, walnut ink, burnished terracotta, an interactive Build Phase Timeline Explorer, and real architectural millwork photography.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    :root {
+      --bg: #F7F3EC;
+      --ink: #231F1C;
+      --ink-muted: #655C54;
+      --surface-alt: #EFE9DF;
+      --accent: #A44A2B;
+      --accent-ink: #FFFFFF;
+      --line: rgba(35, 31, 28, 0.14);
+      --glass-bg: rgba(247, 243, 236, 0.88);
+      --glass-solid: #231F1C;
+      --glass-solid-ink: #F7F3EC;
+      --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+      --font-serif: "Fraunces", Georgia, serif;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+    }
+
+    /* Warm Editorial Header */
+    .wc-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(247, 243, 236, 0.9);
+      border-bottom: 1px solid var(--line);
+    }
+    .wc-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 0;
+    }
+    .wc-brand {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .wc-nav {
+      display: flex;
+      gap: 24px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+    .wc-nav a {
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+    .wc-nav a:hover {
+      color: var(--accent);
+    }
+
+    /* Editorial Full-Bleed Architectural Hero */
+    .wc-hero {
+      padding: clamp(32px, 4.5vw, 56px) 0 clamp(48px, 6.5vw, 80px);
+      border-bottom: 1px solid var(--line);
+    }
+    .wc-hero-top {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: clamp(20px, 3vw, 44px);
+      align-items: end;
+      margin-bottom: clamp(24px, 3.5vw, 40px);
+    }
+    .wc-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2.8rem, 6.4vw, 5.4rem);
+      font-weight: 400;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+    .wc-hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      align-items: flex-start;
+    }
+    .wc-lead {
+      margin: 0;
+      font-size: clamp(0.98rem, 1.3vw, 1.08rem);
+      color: var(--ink-muted);
+      line-height: 1.62;
+    }
+    .wc-hero-frame {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      aspect-ratio: 16 / 9;
+      background: #DDD5C8;
+    }
+    .wc-hero-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Sections */
+    .wc-section {
+      padding: clamp(56px, 7.5vw, 96px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .wc-section--alt {
+      background: var(--surface-alt);
+    }
+    .wc-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: clamp(26px, 3.5vw, 42px);
+    }
+    .wc-h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 3.3rem);
+      font-weight: 400;
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+    .wc-sub {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+      line-height: 1.6;
+    }
+    .photo-note {
+      margin: 0 0 22px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+    }
+
+    /* Interactive Build Phase Timeline Explorer */
+    .phase-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .phase-tab {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #FCF9F4;
+      color: var(--ink);
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .phase-tab:hover {
+      border-color: var(--accent);
+    }
+    .phase-tab[aria-selected="true"] {
+      background: var(--ink);
+      color: #F7F3EC;
+      border-color: var(--ink);
+    }
+    .phase-step {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.72;
+    }
+    .phase-tab[aria-selected="true"] .phase-step {
+      color: #E8B19A;
+      opacity: 1;
+    }
+    .phase-label {
+      font-size: 0.88rem;
+      font-weight: 500;
+      line-height: 1.25;
+    }
+    .phase-panel {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: clamp(20px, 3vw, 40px);
+      padding: clamp(24px, 3.5vw, 38px);
+      background: #FCF9F4;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      align-items: start;
+    }
+    .phase-title {
+      margin: 0 0 10px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.6vw, 2.15rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+    .phase-summary {
+      margin: 0 0 18px;
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+      line-height: 1.62;
+    }
+    .phase-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .phase-list li {
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+    .phase-meta-box {
+      padding: 20px 22px;
+      background: var(--surface-alt);
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      display: grid;
+      gap: 14px;
+    }
+    .phase-meta-item span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .phase-meta-item strong {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* 4-Photo Custom Residential Craft Gallery (2x2 Editorial Grid On Desktop AND Mobile) */
+    .wc-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(14px, 2.6vw, 28px);
+    }
+    .wc-card {
+      margin: 0;
+      background: #FCF9F4;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .wc-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+    .wc-card-body {
+      padding: clamp(14px, 2vw, 22px);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .wc-card-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+    .wc-card-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(1.05rem, 1.8vw, 1.45rem);
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .wc-card-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      line-height: 1.54;
+    }
+
+    /* Craftsmanship Pillars & Consultation Form */
+    .wc-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+    .wc-pillar {
+      padding-top: 20px;
+      border-top: 1px solid var(--ink);
+    }
+    .wc-pillar h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 500;
+    }
+    .wc-pillar p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+    .wc-consult-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: clamp(28px, 4vw, 56px);
+      align-items: start;
+    }
+    .wc-form {
+      display: grid;
+      gap: 16px;
+      padding: clamp(22px, 3vw, 34px);
+      background: #FCF9F4;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+    }
+    .wc-field {
+      display: grid;
+      gap: 6px;
+    }
+    .wc-field label {
+      font-size: 0.84rem;
+      font-weight: 500;
+    }
+    .wc-field input,
+    .wc-field select {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .preview-status {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--accent);
+    }
+
+    @media (max-width: 960px) {
+      .wc-hero-top,
+      .wc-head,
+      .phase-panel,
+      .wc-pillars,
+      .wc-consult-grid {
+        grid-template-columns: 1fr;
+      }
+      .phase-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 720px) {
+      .wc-nav {
+        display: none;
+      }
+    }
+    @media (max-width: 560px) {
+      .wc-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .wc-card-body {
+        padding: 10px 11px 12px;
+      }
+      .wc-card-desc {
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+</head>
+<body class="has-hosp-switcher">
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <header class="wc-header">
+    <div class="container wc-header-inner">
+      <a class="wc-brand" href="/webdesign/contractor/warm-craftsmanship/">Harborline Custom Builders</a>
+      <nav class="wc-nav" aria-label="Section Navigation">
+        <a href="#build-phases">Build Process</a>
+        <a href="#craft-gallery">Portfolio</a>
+        <a href="#standards">Standards</a>
+        <a href="#consultation">Consultation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="wc-hero" aria-label="Harborline Custom Builders Hero">
+      <div class="container">
+        <div class="wc-hero-top">
+          <h1 class="wc-title">Homes Built For Generations</h1>
+          <div class="wc-hero-right">
+            <p class="wc-lead">Custom residential construction, architectural kitchen remodels, and bespoke millwork managed with transparent schedules and dedicated site supervision.</p>
+            <div class="glass-dock" role="navigation" aria-label="Primary Actions">
+              <a class="dock-btn dock-btn--primary" href="#consultation">Schedule Consultation</a>
+              <a class="dock-btn dock-btn--ghost" href="#build-phases">Explore Build Phases</a>
+              <a class="dock-btn dock-btn--ghost" href="tel:+18329050570">Call 832-905-0570</a>
+            </div>
+          </div>
+        </div>
+        <div class="wc-hero-frame">
+          <img src="/webdesign/assets/img/contractor/craft-hero.webp" width="1440" height="810" alt="Sunlit custom white oak kitchen island, under-cabinet lighting, and architectural millwork" fetchpriority="high" decoding="async">
+        </div>
+      </div>
+    </section>
+
+    <section class="wc-section wc-section--alt" id="build-phases" aria-labelledby="phases-heading">
+      <div class="container">
+        <div class="wc-head">
+          <h2 id="phases-heading" class="wc-h2">Build Phase Timeline Explorer</h2>
+          <p class="wc-sub">Select any construction stage to review deliverables, homeowner decision milestones, and weekly site-walk cadence.</p>
+        </div>
+
+        <div class="phase-tabs" role="tablist" aria-label="Custom Build Phases">
+          <button type="button" class="phase-tab" role="tab" data-phase="0" aria-selected="true">
+            <span class="phase-step">Stage One</span>
+            <span class="phase-label">Discovery And Feasibility</span>
+          </button>
+          <button type="button" class="phase-tab" role="tab" data-phase="1" aria-selected="false">
+            <span class="phase-step">Stage Two</span>
+            <span class="phase-label">Architectural Pre-Construction</span>
+          </button>
+          <button type="button" class="phase-tab" role="tab" data-phase="2" aria-selected="false">
+            <span class="phase-step">Stage Three</span>
+            <span class="phase-label">Framing And Systems</span>
+          </button>
+          <button type="button" class="phase-tab" role="tab" data-phase="3" aria-selected="false">
+            <span class="phase-step">Stage Four</span>
+            <span class="phase-label">Millwork And Finishes</span>
+          </button>
+          <button type="button" class="phase-tab" role="tab" data-phase="4" aria-selected="false">
+            <span class="phase-step">Stage Five</span>
+            <span class="phase-label">Walkthrough And Warranty</span>
+          </button>
+        </div>
+
+        <div class="phase-panel" role="tabpanel" aria-live="polite">
+          <div>
+            <h3 class="phase-title" id="phase-title">Discovery And Site Feasibility</h3>
+            <p class="phase-summary" id="phase-summary">We walk the lot or existing residence together, evaluate structural constraints, establish target investment ranges, and align with your architect or designer before drawings begin.</p>
+            <ul class="phase-list" id="phase-list">
+              <li>On-site architectural walkthrough and structural condition review</li>
+              <li>Preliminary scope workbook and allowance structure</li>
+              <li>Municipal setback, HOA, and permitting pathway assessment</li>
+            </ul>
+          </div>
+          <div class="phase-meta-box">
+            <div class="phase-meta-item">
+              <span>Homeowner Milestone</span>
+              <strong id="phase-milestone">Approve Feasibility Brief And Design Retainer</strong>
+            </div>
+            <div class="phase-meta-item">
+              <span>Site-Walk Cadence</span>
+              <strong id="phase-cadence">Initial On-Site Discovery Meeting</strong>
+            </div>
+            <div class="phase-meta-item">
+              <span>Primary Point Of Contact</span>
+              <strong id="phase-lead">Principal Builder And Pre-Construction Lead</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wc-section" id="craft-gallery" aria-labelledby="craft-heading">
+      <div class="container">
+        <div class="wc-head">
+          <h2 id="craft-heading" class="wc-h2">Custom Residential Portfolio</h2>
+          <p class="wc-sub">Generous editorial framing designed to let natural stone, custom cabinetry, and architectural timberwork speak without clutter.</p>
+        </div>
+        <p class="photo-note">Sample concept project photography shown for layout preview. Live contractor builds swap in real photography from your own job sites.</p>
+
+        <div class="wc-gallery">
+          <figure class="wc-card">
+            <img src="/webdesign/assets/img/contractor/craft-proj-1.webp" width="640" height="480" alt="Custom residential kitchen remodel with painted cabinetry and warm butcher-block island" loading="lazy" decoding="async">
+            <figcaption class="wc-card-body">
+              <span class="wc-card-tag">Kitchen Architecture</span>
+              <h3 class="wc-card-title">Bespoke Cabinetry And Butcher Block</h3>
+              <p class="wc-card-desc">Full-height custom millwork, integrated appliances, and hand-finished hardwood counters.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="wc-card">
+            <img src="/webdesign/assets/img/contractor/craft-proj-2.webp" width="640" height="480" alt="Two-story custom living room with architectural timber staircase and warm terracotta plaster walls" loading="lazy" decoding="async">
+            <figcaption class="wc-card-body">
+              <span class="wc-card-tag">Whole-Home Build</span>
+              <h3 class="wc-card-title">Double-Height Living And Timber Stair</h3>
+              <p class="wc-card-desc">Custom hardwood stair treads, mineral plaster walls, and balanced natural daylighting.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="wc-card">
+            <img src="/webdesign/assets/img/contractor/craft-proj-3.webp" width="640" height="480" alt="Warm residential lounge with exposed ceiling beams, wood paneling, and sunlit windows" loading="lazy" decoding="async">
+            <figcaption class="wc-card-body">
+              <span class="wc-card-tag">Interior Millwork</span>
+              <h3 class="wc-card-title">Exposed Beam Gathering Room</h3>
+              <p class="wc-card-desc">Architectural wood wall cladding, structural ceiling beams, and acoustic framing.</p>
+            </figcaption>
+          </figure>
+
+          <figure class="wc-card">
+            <img src="/webdesign/assets/img/contractor/craft-proj-4.webp" width="640" height="480" alt="Luxury primary bathroom with custom stone vanity, matte black fixtures, and walk-in shower" loading="lazy" decoding="async">
+            <figcaption class="wc-card-body">
+              <span class="wc-card-tag">Primary Suite</span>
+              <h3 class="wc-card-title">Natural Stone Bath Sanctuary</h3>
+              <p class="wc-card-desc">Mitered stone vanity slab, frameless wet-room enclosure, and custom brass and matte hardware.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="wc-section wc-section--alt" id="standards" aria-labelledby="standards-heading">
+      <div class="container">
+        <div class="wc-head">
+          <h2 id="standards-heading" class="wc-h2">Craftsmanship Standards</h2>
+          <p class="wc-sub">Built for homeowners who value open-book estimating, clean job sites, and lasting architectural details.</p>
+        </div>
+        <div class="wc-pillars">
+          <div class="wc-pillar">
+            <h3>Open-Book Estimating</h3>
+            <p>Sample standard block detailing transparent trade bids, documented allowances, and zero surprise change orders.</p>
+          </div>
+          <div class="wc-pillar">
+            <h3>Dedicated Site Supervision</h3>
+            <p>Sample standard block highlighting daily jobsite cleanliness, trade sequencing, and weekly photo progress logs.</p>
+          </div>
+          <div class="wc-pillar">
+            <h3>Multi-Year Craft Warranty</h3>
+            <p>Sample standard block outlining post-move-in seasonal tune-ups, structural coverage, and direct homeowner support.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wc-section" id="consultation" aria-labelledby="consult-heading">
+      <div class="container">
+        <div class="wc-consult-grid">
+          <div>
+            <h2 id="consult-heading" class="wc-h2">Schedule A Private Consultation</h2>
+            <p class="wc-sub" style="margin-top:14px">Share your architectural plans, remodel goals, or lot location to arrange an on-site discovery conversation.</p>
+            <div style="margin-top:24px;padding-top:18px;border-top:1px solid var(--line)">
+              <span style="display:block;font-family:var(--font-mono);font-size:0.74rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--ink-muted)">Studio Sample Line</span>
+              <a href="tel:+18329050570" style="font-family:var(--font-serif);font-size:1.85rem;font-weight:500;color:var(--ink);text-decoration:none">832-905-0570</a>
+            </div>
+          </div>
+
+          <form class="wc-form" data-preview-form>
+            <div class="wc-field">
+              <label for="wc-name">Homeowner Name</label>
+              <input id="wc-name" name="name" type="text" placeholder="Jordan Smith" required>
+            </div>
+            <div class="wc-field">
+              <label for="wc-type">Project Scope</label>
+              <select id="wc-type" name="type">
+                <option>Custom Ground-Up Residence</option>
+                <option>Architectural Kitchen And Millwork Remodel</option>
+                <option>Whole-Home Renovation And Addition</option>
+              </select>
+            </div>
+            <div class="wc-field">
+              <label for="wc-phone">Phone Number</label>
+              <input id="wc-phone" name="phone" type="tel" placeholder="832-905-0570" required>
+            </div>
+            <div>
+              <button type="submit" class="dock-btn dock-btn--primary">Request Private Consultation</button>
+              <div class="preview-status" role="status" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Harborline Custom Builders</p>
+          <p class="footer-note">Sample Warm Craftsmanship concept built by Riva Strategies (60% #F7F3EC, 30% #231F1C, 10% #A44A2B).</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Explore</h2>
+          <ul class="footer-links">
+            <li><a href="#build-phases">Build Process</a></li>
+            <li><a href="#craft-gallery">Portfolio</a></li>
+            <li><a href="#consultation">Private Consultation</a></li>
+            <li><a href="/webdesign/contractor/">All 4 Contractor Styles</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Pre-Wired Pages</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/reviews/">Verified Reviews Route</a></li>
+            <li><a href="/webdesign/press/">Press Releases Route</a></li>
+            <li><a href="tel:+18329050570">832-905-0570</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+            <li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Sample Contractor Concept: Warm Craftsmanship (Noindex Preview)</span>
+        <a class="built-by" href="https://rivastrategies.com">
+          <span class="built-by-mark" aria-hidden="true">R</span>
+          <span>Built By Riva Strategies</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="hosp-switcher-bar" aria-label="Contractor Style Switcher">
+    <a class="hosp-switcher-link hosp-switcher-link--home" href="/webdesign/contractor/">All 4 Styles</a>
+    <a class="hosp-switcher-link" href="/webdesign/contractor/industrial-precision/">01 Industrial Precision</a>
+    <a class="hosp-switcher-link" href="/webdesign/contractor/dark-heavy-civil/">02 Dark Heavy Civil</a>
+    <a class="hosp-switcher-link" href="/webdesign/contractor/warm-craftsmanship/" aria-current="page">03 Warm Craftsmanship</a>
+    <a class="hosp-switcher-link" href="/webdesign/contractor/clean-service-fleet/">04 Clean Service Fleet</a>
+    <a class="hosp-switcher-link" href="/webdesign/">Back To Design Menu</a>
+  </nav>
+
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+    <p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+    </div>
+  </aside>
+
+  <script src="/webdesign/assets/shared.js" defer></script>
+  <script>
+    (() => {
+      const phases = [
+        {
+          title: "Discovery And Site Feasibility",
+          summary: "We walk the lot or existing residence together, evaluate structural constraints, establish target investment ranges, and align with your architect or designer before drawings begin.",
+          items: [
+            "On-site architectural walkthrough and structural condition review",
+            "Preliminary scope workbook and allowance structure",
+            "Municipal setback, HOA, and permitting pathway assessment"
+          ],
+          milestone: "Approve Feasibility Brief And Design Retainer",
+          cadence: "Initial On-Site Discovery Meeting",
+          lead: "Principal Builder And Pre-Construction Lead"
+        },
+        {
+          title: "Architectural Pre-Construction",
+          summary: "Every cabinet elevation, window package, and structural beam is priced from real trade proposals before mobilization so budgets stay predictable.",
+          items: [
+            "Line-item trade bidding and long-lead material procurement",
+            "Permit submission, engineering coordination, and master schedule",
+            "Finish sample sign-off for cabinetry, stone, and architectural hardware"
+          ],
+          milestone: "Sign Fixed Or Open-Book Construction Agreement",
+          cadence: "Bi-Weekly Design And Estimating Reviews",
+          lead: "Pre-Construction Manager And Project Architect"
+        },
+        {
+          title: "Structural Framing And Mechanical Systems",
+          summary: "Precision framing, weather-tight envelope detailing, and clean rough-in coordination for HVAC, plumbing, lighting, and home automation.",
+          items: [
+            "Foundation pour, structural steel or timber framing, and roof dry-in",
+            "Electrical, lighting, and plumbing rough-in walkthroughs before drywall",
+            "Third-party energy envelope and structural framing inspections"
+          ],
+          milestone: "Pre-Drywall Lighting And Mechanical Sign-Off",
+          cadence: "Weekly Friday Jobsite Walk And Photo Log",
+          lead: "Dedicated Site Superintendent"
+        },
+        {
+          title: "Custom Millwork And Architectural Finishes",
+          summary: "Cabinetmakers, stone fabricators, and finish carpenters bring the home's warm materiality to life with tight reveals and protected surfaces.",
+          items: [
+            "Site-measured custom cabinetry, timber beams, and stair fabrication",
+            "Natural stone slab templating, tile layout, and plaster finishes",
+            "Plumbing trim, architectural lighting, and custom hardware installation"
+          ],
+          milestone: "Finish Trim And Stone Placement Approval",
+          cadence: "Weekly On-Site Craft Walkthrough",
+          lead: "Finish Superintendent And Millwork Lead"
+        },
+        {
+          title: "Final Walkthrough And Homeowner Warranty",
+          summary: "A methodical room-by-room commissioning checklist followed by a curated home care binder and scheduled seasonal follow-ups.",
+          items: [
+            "Detailed punch-list completion and mechanical system orientation",
+            "Digital home manual with paint formulas, warranties, and maintenance schedule",
+            "Scheduled 60-day and 11-month seasonal craft check-ins"
+          ],
+          milestone: "Final Commissioning Sign-Off And Key Handover",
+          cadence: "Move-In Orientation Plus Seasonal Check-Ins",
+          lead: "Principal Builder And Client Care Coordinator"
+        }
+      ];
+
+      const titleEl = document.getElementById("phase-title");
+      const summaryEl = document.getElementById("phase-summary");
+      const listEl = document.getElementById("phase-list");
+      const mileEl = document.getElementById("phase-milestone");
+      const cadEl = document.getElementById("phase-cadence");
+      const leadEl = document.getElementById("phase-lead");
+
+      document.querySelectorAll("[data-phase]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-phase"));
+          const p = phases[idx];
+          if (!p) return;
+          document.querySelectorAll("[data-phase]").forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+          titleEl.textContent = p.title;
+          summaryEl.textContent = p.summary;
+          listEl.innerHTML = p.items.map((item) => "<li>" + item + "</li>").join("");
+          mileEl.textContent = p.milestone;
+          cadEl.textContent = p.cadence;
+          leadEl.textContent = p.lead;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

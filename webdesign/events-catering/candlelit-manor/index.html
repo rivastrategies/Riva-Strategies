@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Candlelit Manor | Alder And Glass Estate | Riva Design Menu</title>
+  <meta name="description" content="Dark editorial event venue starter website built by Riva Strategies featuring a touch-driven room transformation wipe and verified Quanova Group 2 Forest Edition palette.">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    /* Quanova Group 2 Forest Edition: 60% Forest Night #1E322F | 30% Champagne Gold #D6BF8A | 10% Flamingo Pink #FF6FA0 */
+    :root {
+      --bg: #1E322F;
+      --surface: #253C38;
+      --surface-alt: #162624;
+      --ink: #F5EFE2;
+      --ink-muted: #C9D3CE;
+      --secondary: #D6BF8A;
+      --accent: #FF6FA0;
+      --accent-ink: #131E1C;
+      --line: rgba(214, 191, 138, 0.24);
+      --glass-bg: rgba(22, 38, 36, 0.88);
+      --glass-solid: #142220;
+      --glass-solid-ink: #F5EFE2;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .cm-header {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .cm-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .cm-brand {
+      font-family: Georgia, "Palatino Linotype", serif;
+      font-size: 1.18rem;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      color: var(--secondary);
+    }
+    .cm-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.875rem;
+    }
+    .cm-nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+    }
+    .cm-nav a:hover {
+      color: var(--secondary);
+    }
+    .cm-hero {
+      padding: clamp(32px, 5vw, 68px) 0 clamp(36px, 5vw, 68px);
+      border-bottom: 1px solid var(--line);
+    }
+    .cm-hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: clamp(24px, 4vw, 48px);
+      align-items: center;
+    }
+    .cm-h1 {
+      font-family: Georgia, "Palatino Linotype", serif;
+      font-size: clamp(2.25rem, 4.8vw, 4.1rem);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 0 0 18px;
+      color: var(--ink);
+    }
+    .cm-lead {
+      font-size: clamp(1rem, 1.3vw, 1.12rem);
+      color: var(--ink-muted);
+      margin: 0 0 26px;
+      max-width: 48ch;
+      line-height: 1.6;
+    }
+    .cm-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .cm-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .cm-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 20px;
+      border-radius: 10px;
+      border: 1px solid var(--secondary);
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+    .cm-hero-frame {
+      border-radius: var(--radius-outer);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      aspect-ratio: 16 / 10;
+    }
+    .cm-hero-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .cm-hero-facts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    .cm-fact-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .cm-fact-val {
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+    .cm-section {
+      padding: clamp(44px, 6vw, 80px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .cm-section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .cm-h2 {
+      font-family: Georgia, "Palatino Linotype", serif;
+      font-size: clamp(1.65rem, 3.2vw, 2.55rem);
+      font-weight: 500;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--secondary);
+    }
+    .cm-sub {
+      color: var(--ink-muted);
+      margin: 0;
+      max-width: 52ch;
+      font-size: 0.95rem;
+    }
+    .cm-rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .cm-room-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-outer);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .cm-room-img {
+      aspect-ratio: 4 / 3;
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+    .cm-room-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .cm-room-body {
+      padding: 18px;
+      display: grid;
+      gap: 8px;
+    }
+    .cm-room-body h3 {
+      font-family: Georgia, "Palatino Linotype", serif;
+      font-size: 1.2rem;
+      font-weight: 500;
+      margin: 0;
+      color: var(--secondary);
+    }
+    .cm-room-body p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+    }
+    .cm-room-meta {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink);
+    }
+    .cm-photo-note {
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+      margin: 0 0 18px;
+    }
+    .cm-season-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .cm-season-btn {
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .cm-season-btn[aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--accent-ink);
+      border-color: var(--secondary);
+    }
+    .cm-season-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-outer);
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .cm-season-panel h3 {
+      font-family: Georgia, "Palatino Linotype", serif;
+      margin: 0 0 8px;
+      color: var(--secondary);
+      font-size: 1.3rem;
+    }
+    .cm-season-panel p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 0.94rem;
+    }
+    .cm-season-specs {
+      display: grid;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      border-left: 1px solid var(--line);
+      padding-left: 18px;
+    }
+    .cm-form-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .cm-form {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-outer);
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+    }
+    .cm-field {
+      display: grid;
+      gap: 6px;
+    }
+    .cm-field label {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--secondary);
+    }
+    .cm-field input, .cm-field select, .cm-field textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .cm-submit {
+      min-height: 46px;
+      padding: 0 22px;
+      border: none;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preview-status {
+      font-size: 0.84rem;
+      color: var(--secondary);
+      margin: 4px 0 0;
+    }
+    .cm-quote-note {
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-outer);
+      padding: 20px;
+      margin-top: 20px;
+    }
+    .cm-quote-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin: 0 0 8px;
+    }
+    .cm-quote-note blockquote {
+      margin: 0 0 8px;
+      font-family: Georgia, "Palatino Linotype", serif;
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+    .cm-quote-note cite {
+      font-style: normal;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+    @media (max-width: 900px) {
+      .cm-hero-grid, .cm-season-panel, .cm-form-wrap {
+        grid-template-columns: 1fr;
+      }
+      .cm-season-specs {
+        border-left: none;
+        border-top: 1px solid var(--line);
+        padding-left: 0;
+        padding-top: 14px;
+      }
+    }
+    @media (max-width: 640px) {
+      .cm-nav a:not(:last-child) {
+        display: none;
+      }
+      .cm-rooms-grid {
+        gap: 12px;
+      }
+      .cm-room-body {
+        padding: 12px;
+      }
+      .cm-room-body h3 {
+        font-size: 0.98rem;
+      }
+      .cm-room-body p {
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+</head>
+<body class="has-hosp-switcher">
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <header class="cm-header">
+    <div class="container cm-header-inner">
+      <a class="cm-brand" href="#main-content">Alder And Glass Estate</a>
+      <nav class="cm-nav" aria-label="Alder And Glass Estate Navigation">
+        <a href="#transformation">Room Transformation</a>
+        <a href="#spaces">Estate Spaces</a>
+        <a href="#seasons">Seasonal Availability</a>
+        <a href="#tour">Private Tour</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="cm-hero">
+      <div class="container cm-hero-grid">
+        <div>
+          <h1 class="cm-h1">Candlelit Receptions In A Private Glass Conservatory</h1>
+          <p class="cm-lead">Host up to 240 seated guests beneath arched ironwork, warm chandeliers, and live oaks overlooking Clear Lake. Every estate booking includes exclusive grounds access from noon until midnight.</p>
+          <div class="cm-actions">
+            <a class="cm-btn-primary" href="#tour">Schedule A Private Tour</a>
+            <a class="cm-btn-secondary" href="#transformation">Compare Room Setup</a>
+          </div>
+          <div class="cm-hero-facts">
+            <div>
+              <span class="cm-fact-label">Seated Dinner</span>
+              <span class="cm-fact-val">Up To 240 Guests</span>
+            </div>
+            <div>
+              <span class="cm-fact-label">Estate Access</span>
+              <span class="cm-fact-val">Single Event Daily</span>
+            </div>
+            <div>
+              <span class="cm-fact-label">Location</span>
+              <span class="cm-fact-val">Clear Lake, Texas</span>
+            </div>
+          </div>
+        </div>
+        <div class="cm-hero-frame">
+          <img src="/webdesign/assets/img/events-catering/manor-hero.webp" alt="Chandelier ballroom set with long linen tables and floral arrangements for an evening reception" width="1440" height="900" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section id="transformation" class="cm-section" aria-labelledby="transform-heading">
+      <div class="container">
+        <div class="cm-section-head">
+          <h2 id="transform-heading" class="cm-h2">Daylight Architecture To Candlelit Reception</h2>
+          <p class="cm-sub">Drag the divider or tap a preset below to compare the conservatory before florals with the lit evening banquet floor.</p>
+        </div>
+
+        <div class="touch-stage" data-touch-stage style="--wipe: 52%;">
+          <div class="touch-layer">
+            <img src="/webdesign/assets/img/events-catering/manor-after.webp" alt="Ballroom illuminated with warm chandeliers and formal reception tables ready for dinner service" width="1280" height="720" loading="lazy">
+          </div>
+          <div class="touch-layer touch-layer--top">
+            <img src="/webdesign/assets/img/events-catering/manor-before.webp" alt="Architectural ballroom interior with columns and chandeliers before evening candlelight" width="1280" height="720" loading="lazy">
+          </div>
+          <div class="touch-divider" aria-hidden="true"></div>
+          <button type="button" class="touch-knob" role="slider" aria-label="Compare Daylight Ballroom And Candlelit Reception" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52">&lt;&gt;</button>
+          <span class="touch-label touch-label--left">Afternoon Setup</span>
+          <span class="touch-label touch-label--right">Evening Reception</span>
+        </div>
+
+        <div class="touch-controls">
+          <div class="touch-presets" role="group" aria-label="Room Wipe Presets">
+            <button type="button" class="touch-preset" data-wipe-preset="18">Evening View</button>
+            <button type="button" class="touch-preset" data-wipe-preset="52">Split Floor</button>
+            <button type="button" class="touch-preset" data-wipe-preset="84">Daylight Architecture</button>
+          </div>
+          <span class="cm-room-meta">Works With Touch, Mouse Drag, Or Arrow Keys</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="spaces" class="cm-section" aria-labelledby="spaces-heading">
+      <div class="container">
+        <div class="cm-section-head">
+          <h2 id="spaces-heading" class="cm-h2">Four Private Spaces Included With Every Buyout</h2>
+          <p class="cm-sub">Move guests naturally from courtyard cocktails to seated tasting courses and late-night espresso service without leaving the estate.</p>
+        </div>
+        <p class="cm-photo-note">Sample concept photography from Pexels for design direction preview only; client production builds use verified venue photography.</p>
+
+        <div class="cm-rooms-grid">
+          <article class="cm-room-card">
+            <div class="cm-room-img">
+              <img src="/webdesign/assets/img/events-catering/manor-g1.webp" alt="Candlelit dinner table set with fine china, stemmed glassware, and taper candles" width="640" height="480" loading="lazy">
+            </div>
+            <div class="cm-room-body">
+              <h3>The Grand Conservatory</h3>
+              <p>Long banquet tables, acoustic plaster ceilings, and direct kitchen pass-through for hot plated courses.</p>
+              <span class="cm-room-meta">240 Seated | 320 Cocktail</span>
+            </div>
+          </article>
+
+          <article class="cm-room-card">
+            <div class="cm-room-img">
+              <img src="/webdesign/assets/img/events-catering/manor-g2.webp" alt="Evening reception bar stocked with glassware and custom cocktail service" width="640" height="480" loading="lazy">
+            </div>
+            <div class="cm-room-body">
+              <h3>The Brass Parlor Bar</h3>
+              <p>Dedicated cocktail lounge with two full-length service bars so guests never wait in a reception line.</p>
+              <span class="cm-room-meta">110 Cocktail | Built-In Audio</span>
+            </div>
+          </article>
+
+          <article class="cm-room-card">
+            <div class="cm-room-img">
+              <img src="/webdesign/assets/img/events-catering/manor-g3.webp" alt="Evening wineglasses illuminated beside warm candlelight on a dark wood dining table" width="640" height="480" loading="lazy">
+            </div>
+            <div class="cm-room-body">
+              <h3>The Cellar Tasting Room</h3>
+              <p>Intimate wood-paneled dining room for rehearsal dinners, anniversary toasts, and private wine pairings.</p>
+              <span class="cm-room-meta">48 Seated | Private Sommelier</span>
+            </div>
+          </article>
+
+          <article class="cm-room-card">
+            <div class="cm-room-img">
+              <img src="/webdesign/assets/img/events-catering/manor-g4.webp" alt="Crystal chandeliers hanging across an evening reception ceiling" width="640" height="480" loading="lazy">
+            </div>
+            <div class="cm-room-body">
+              <h3>The Upper Chandelier Gallery</h3>
+              <p>Overlooks the main dining floor for string quartets, photo portraits, and private family prep suites.</p>
+              <span class="cm-room-meta">2 Prep Suites | Balcony Access</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="seasons" class="cm-section" aria-labelledby="seasons-heading">
+      <div class="container">
+        <div class="cm-section-head">
+          <h2 id="seasons-heading" class="cm-h2">Seasonal Estate Formats</h2>
+          <p class="cm-sub">Select a season to preview how the courtyard, lighting cues, and culinary pacing adjust across the Gulf Coast calendar.</p>
+        </div>
+
+        <div class="cm-season-bar" role="group" aria-label="Select Season">
+          <button type="button" class="cm-season-btn" data-season="spring" aria-pressed="true">Spring Courtyard</button>
+          <button type="button" class="cm-season-btn" data-season="summer" aria-pressed="false">Summer Conservatory</button>
+          <button type="button" class="cm-season-btn" data-season="autumn" aria-pressed="false">Autumn Candlelight</button>
+          <button type="button" class="cm-season-btn" data-season="winter" aria-pressed="false">Winter Gala</button>
+        </div>
+
+        <div class="cm-season-panel" aria-live="polite">
+          <div>
+            <h3 id="cm-season-title">Spring Courtyard And Conservatory Dinner</h3>
+            <p id="cm-season-desc">Late-afternoon vows under the oak colonnade, followed by chilled Gulf oysters on the terrace and a four-course seated dinner once dusk settles over the glass roof.</p>
+          </div>
+          <div class="cm-season-specs">
+            <span id="cm-season-sunset">Ideal Ceremony Cue: 5:30 PM</span>
+            <span id="cm-season-climate">Climate Plan: Open Terrace + Chilled Hall</span>
+            <span id="cm-season-rate">Sample Estate Buyout: From $9,800</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tour" class="cm-section" aria-labelledby="tour-heading">
+      <div class="container cm-form-wrap">
+        <div>
+          <h2 id="tour-heading" class="cm-h2">Reserve A Private Walkthrough</h2>
+          <p class="cm-sub">Walk the conservatory at twilight with our venue director, review floor plans for your exact guest count, and sample seasonal bar pours.</p>
+          <div class="cm-quote-note">
+            <p class="cm-quote-label">Sample Testimonial Copy (Not A Real Client Review)</p>
+            <blockquote>"Walking into the conservatory after sunset felt like stepping into another city. Every table, lighting cue, and dinner course ran on the minute."</blockquote>
+            <cite>Sample Concept Copy, Couple Reception For 180 Guests</cite>
+          </div>
+        </div>
+
+        <form class="cm-form" data-preview-form>
+          <div class="cm-field">
+            <label for="cm-name">Your Full Name</label>
+            <input id="cm-name" name="name" type="text" required placeholder="Elena Vance">
+          </div>
+          <div class="cm-field">
+            <label for="cm-date">Preferred Month And Year</label>
+            <input id="cm-date" name="date" type="text" required placeholder="October 2027">
+          </div>
+          <div class="cm-field">
+            <label for="cm-guests">Estimated Guest Count</label>
+            <select id="cm-guests" name="guests">
+              <option>Under 80 Guests</option>
+              <option selected>80 To 160 Guests</option>
+              <option>160 To 240 Guests</option>
+            </select>
+          </div>
+          <button type="submit" class="cm-submit">Request Private Tour Times</button>
+          <p class="preview-status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Alder And Glass Estate</p>
+          <p class="footer-note">Fictional sample concept venue built by Riva Strategies to demonstrate the Candlelit Manor style direction.</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Estate Navigation</h2>
+          <ul class="footer-links">
+            <li><a href="#transformation">Room Transformation</a></li>
+            <li><a href="#spaces">Estate Spaces</a></li>
+            <li><a href="#seasons">Seasonal Formats</a></li>
+            <li><a href="#tour">Private Tour</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Design Menu</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/events-catering/">All 4 Events And Catering Styles</a></li>
+            <li><a href="/webdesign/">Back To Design Menu</a></li>
+            <li><a href="tel:+18329050570">Riva Direct: 832-905-0570</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+            <li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Candlelit Manor Style Preview (Noindex)</span>
+        <a class="built-by" href="https://rivastrategies.com">
+          <img src="/webdesign/assets/img/riva-logo-dark.webp" alt="Riva Strategies Logo" width="55" height="20" style="height:20px;width:auto;">
+          <span>Built By Riva Strategies</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="hosp-switcher-bar" aria-label="Events, Catering And Venues Style Switcher">
+    <a class="hosp-switcher-link hosp-switcher-link--home" href="/webdesign/">Back To Design Menu</a>
+    <a class="hosp-switcher-link" href="/webdesign/events-catering/">All 4 Styles</a>
+    <a class="hosp-switcher-link" href="/webdesign/events-catering/candlelit-manor/" aria-current="page">Candlelit Manor</a>
+    <a class="hosp-switcher-link" href="/webdesign/events-catering/hearth-and-table/">Hearth And Table</a>
+    <a class="hosp-switcher-link" href="/webdesign/events-catering/botanical-atelier/">Botanical Atelier</a>
+    <a class="hosp-switcher-link" href="/webdesign/events-catering/metro-production/">Metro Production</a>
+  </nav>
+
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+    <p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+    </div>
+  </aside>
+
+  <script src="/webdesign/assets/shared.js" defer></script>
+  <script>
+    (() => {
+      const SEASONS = {
+        spring: {
+          title: "Spring Courtyard And Conservatory Dinner",
+          desc: "Late-afternoon vows under the oak colonnade, followed by chilled Gulf oysters on the terrace and a four-course seated dinner once dusk settles over the glass roof.",
+          sunset: "Ideal Ceremony Cue: 5:30 PM",
+          climate: "Climate Plan: Open Terrace + Chilled Hall",
+          rate: "Sample Estate Buyout: From $9,800"
+        },
+        summer: {
+          title: "Summer Climate-Controlled Conservatory Evening",
+          desc: "Guests arrive straight into chilled marble parlors with sparkling aperitifs, transitioning to a candlelit chandelier reception with zero outdoor heat exposure.",
+          sunset: "Ideal Ceremony Cue: 6:30 PM Indoors",
+          climate: "Climate Plan: Full Indoor Conservatory",
+          rate: "Sample Estate Buyout: From $8,400"
+        },
+        autumn: {
+          title: "Autumn Golden-Hour Lawn And Banquet",
+          desc: "Crisp twilight cocktails around brass fire bowls, followed by harvest-driven plated courses and live band acoustics beneath the main chandeliers.",
+          sunset: "Ideal Ceremony Cue: 4:45 PM",
+          climate: "Climate Plan: Courtyard Cocktails + Heated Patio",
+          rate: "Sample Estate Buyout: From $10,500"
+        },
+        winter: {
+          title: "Winter Black-Tie Gala And Holiday Buyout",
+          desc: "Velvet drapery, abundant taper candlelight, and slow-braised winter tasting menus designed for formal galas, corporate awards, and New Year receptions.",
+          sunset: "Ideal Ceremony Cue: 5:00 PM Candlelit",
+          climate: "Climate Plan: Heated Glass Conservatory",
+          rate: "Sample Estate Buyout: From $9,200"
+        }
+      };
+      const btns = document.querySelectorAll("[data-season]");
+      const t = document.getElementById("cm-season-title");
+      const d = document.getElementById("cm-season-desc");
+      const s = document.getElementById("cm-season-sunset");
+      const c = document.getElementById("cm-season-climate");
+      const r = document.getElementById("cm-season-rate");
+      btns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const key = btn.getAttribute("data-season");
+          const item = SEASONS[key];
+          if (!item) return;
+          btns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          t.textContent = item.title;
+          d.textContent = item.desc;
+          s.textContent = item.sunset;
+          c.textContent = item.climate;
+          r.textContent = item.rate;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Meridian Private Wealth | Obsidian Advisory Preview</title>
+  <meta name="description" content="Obsidian Advisory private wealth and multi-family office website direction by Riva Strategies. Quanova Obsidian Edition 60/30/10 palette with interactive AUM Fee Sizer.">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    :root {
+      --bg: #111118;
+      --surface: #181822;
+      --ink: #F3EFE6;
+      --ink-muted: #B6B1A6;
+      --gold: #CDB27A;
+      --accent: #2E6BFF;
+      --accent-ink: #FFFFFF;
+      --line: rgba(205, 178, 122, 0.24);
+      --glass-bg: rgba(17, 17, 24, 0.88);
+      --glass-solid: #1B1B26;
+      --glass-solid-ink: #F3EFE6;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", "Helvetica Neue", system-ui, sans-serif;
+    }
+    h1, h2, h3, .ob-brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 500;
+    }
+    .ob-header {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 0;
+    }
+    .ob-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .ob-brand {
+      font-size: 1.08rem;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+    .ob-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.875rem;
+      flex-wrap: wrap;
+    }
+    .ob-nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+    }
+    .ob-nav a:hover {
+      color: var(--gold);
+    }
+    .ob-hero {
+      padding: clamp(28px, 4.5vw, 56px) 0 clamp(36px, 5vw, 64px);
+      border-bottom: 1px solid var(--line);
+    }
+    .ob-hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: clamp(24px, 4vw, 48px);
+      align-items: center;
+    }
+    .ob-h1 {
+      font-size: clamp(2.15rem, 4.6vw, 3.8rem);
+      line-height: 1.05;
+      margin: 0 0 18px;
+      color: #FFFFFF;
+      max-width: 14ch;
+    }
+    .ob-lead {
+      font-size: clamp(1rem, 1.35vw, 1.12rem);
+      color: var(--ink-muted);
+      margin: 0 0 24px;
+      max-width: 48ch;
+      line-height: 1.6;
+    }
+    .ob-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+    .ob-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 24px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      border: 1px solid var(--accent);
+      cursor: pointer;
+    }
+    .ob-btn:hover {
+      background: var(--gold);
+      color: #111118;
+      border-color: var(--gold);
+    }
+    .ob-tel {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .ob-hero-media {
+      margin: 0;
+      border: 1px solid var(--line);
+      aspect-ratio: 14 / 9;
+      overflow: hidden;
+      background: #181822;
+    }
+    .ob-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ob-section {
+      padding: clamp(40px, 5.5vw, 72px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .ob-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .ob-h2 {
+      font-size: clamp(1.55rem, 2.8vw, 2.35rem);
+      margin: 0;
+      color: #FFFFFF;
+    }
+    .ob-sub {
+      margin: 0;
+      color: var(--ink-muted);
+      max-width: 52ch;
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+    .ob-pillars {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .ob-pillar {
+      background: var(--surface);
+      border-top: 2px solid var(--gold);
+      padding: 20px 18px;
+    }
+    .ob-pillar h3 {
+      font-size: 1.08rem;
+      color: var(--gold);
+      margin: 0 0 10px;
+    }
+    .ob-pillar p {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      margin: 0;
+      line-height: 1.55;
+    }
+    /* Interactive AUM Fee Sizer */
+    .sizer-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .sizer-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 24px;
+      display: grid;
+      gap: 20px;
+    }
+    .sizer-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+    .sizer-val {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .sizer-range {
+      width: 100%;
+      accent-color: var(--gold);
+      cursor: pointer;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .preset-btn {
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .preset-btn[aria-pressed="true"] {
+      background: var(--gold);
+      color: #111118;
+      border-color: var(--gold);
+      font-weight: 600;
+    }
+    .toggle-list {
+      display: grid;
+      gap: 10px;
+    }
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .toggle-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+    }
+    .sizer-out {
+      background: #1B1B26;
+      border: 1px solid var(--gold);
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+    }
+    .sizer-tier {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      margin: 0;
+    }
+    .sizer-rate {
+      font-family: Georgia, serif;
+      font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+      color: #FFFFFF;
+      margin: 0;
+    }
+    .sizer-rows {
+      display: grid;
+      gap: 10px;
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      font-size: 0.88rem;
+    }
+    .sizer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(205, 178, 122, 0.14);
+      padding-bottom: 8px;
+    }
+    .sizer-row span { color: var(--ink-muted); }
+    .sizer-row strong { color: #FFFFFF; text-align: right; }
+    .photo-note {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin: 0 0 18px;
+    }
+    .ob-gallery {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .ob-shot {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+    .ob-shot img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+    .ob-shot figcaption {
+      padding: 12px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+    .ob-shot figcaption strong {
+      display: block;
+      color: var(--gold);
+      font-family: Georgia, serif;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .ob-form {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 22px;
+    }
+    .ob-field {
+      display: grid;
+      gap: 6px;
+    }
+    .ob-field label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+    }
+    .ob-field input {
+      min-height: 44px;
+      padding: 0 12px;
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .ob-form-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+    .preview-status {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--gold);
+      margin: 0;
+    }
+    @media (max-width: 960px) {
+      .ob-hero-grid, .sizer-grid, .ob-form {
+        grid-template-columns: 1fr;
+      }
+      .ob-pillars, .ob-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 560px) {
+      .ob-pillars, .ob-gallery {
+        gap: 10px;
+      }
+      .ob-pillar {
+        padding: 14px 12px;
+      }
+      .ob-pillar h3 { font-size: 0.95rem; }
+      .ob-pillar p { font-size: 0.78rem; }
+      .ob-shot figcaption { padding: 9px; font-size: 0.74rem; }
+    }
+  </style>
+</head>
+<body class="has-hosp-switcher">
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <header class="ob-header">
+    <div class="container ob-header-inner">
+      <a class="ob-brand" href="/webdesign/legal-accounting/obsidian-advisory/">Meridian Private Wealth</a>
+      <nav class="ob-nav" aria-label="Primary Navigation">
+        <a href="#mandates">Advisory Mandates</a>
+        <a href="#fee-sizer">Fee Sizer</a>
+        <a href="#suites">Private Suites</a>
+        <a href="#briefing">Private Briefing</a>
+        <a href="tel:+18329050570">832-905-0570</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="ob-hero">
+      <div class="container ob-hero-grid">
+        <div>
+          <h1 class="ob-h1">Fiduciary Capital Stewardship For Operating Families</h1>
+          <p class="ob-lead">Fee-only investment oversight, liquidity event planning, and multi-entity balance sheet governance for founders and family offices across Texas.</p>
+          <div class="ob-actions">
+            <a class="ob-btn" href="#briefing">Schedule Private Briefing</a>
+            <a class="ob-tel" href="tel:+18329050570">Private Desk: 832-905-0570</a>
+          </div>
+        </div>
+        <figure class="ob-hero-media">
+          <img src="/webdesign/assets/img/legal-accounting/obsidian-hero.webp" alt="Private wealth executive office overlooking a twilight city skyline" width="1400" height="900" fetchpriority="high">
+        </figure>
+      </div>
+    </section>
+
+    <section id="mandates" class="ob-section" aria-labelledby="mandates-heading">
+      <div class="container">
+        <div class="ob-head">
+          <h2 id="mandates-heading" class="ob-h2">Fiduciary Mandates</h2>
+          <p class="ob-sub">Independent investment policy aligned with tax counsel and estate trustees, with zero proprietary product commissions.</p>
+        </div>
+        <div class="ob-pillars">
+          <article class="ob-pillar">
+            <h3>Liquidity Event Architecture</h3>
+            <p>Pre-sale tax modeling, QSBS review coordination, and phased capital deployment following business exits.</p>
+          </article>
+          <article class="ob-pillar">
+            <h3>Fixed Income And Cash Flow</h3>
+            <p>Laddered municipal bonds, Treasury portfolios, and dividend equity sleeves structured for durable passive income.</p>
+          </article>
+          <article class="ob-pillar">
+            <h3>Consolidated Reporting</h3>
+            <p>Single-ledger visibility across brokerage custodians, private real estate, and operating company distributions.</p>
+          </article>
+          <article class="ob-pillar">
+            <h3>Next-Generation Governance</h3>
+            <p>Family investment committee charters, trustee education, and annual philanthropic distribution reviews.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="fee-sizer" class="ob-section" aria-labelledby="sizer-heading">
+      <div class="container">
+        <div class="ob-head">
+          <h2 id="sizer-heading" class="ob-h2">Advisory Tier And AUM Fee Sizer</h2>
+          <p class="ob-sub">Adjust investable assets and family office coordination options to review transparent, tiered fiduciary fee schedules.</p>
+        </div>
+        <div class="sizer-grid">
+          <div class="sizer-panel">
+            <div class="sizer-label">
+              <label for="aum-range">Investable Assets Under Advisement</label>
+              <span id="aum-display" class="sizer-val">$10,000,000</span>
+            </div>
+            <input id="aum-range" class="sizer-range" type="range" min="2" max="50" step="1" value="10">
+            <div class="preset-row" role="group" aria-label="Asset Level Presets">
+              <button type="button" class="preset-btn" data-aum="2" aria-pressed="false">$2M</button>
+              <button type="button" class="preset-btn" data-aum="5" aria-pressed="false">$5M</button>
+              <button type="button" class="preset-btn" data-aum="10" aria-pressed="true">$10M</button>
+              <button type="button" class="preset-btn" data-aum="25" aria-pressed="false">$25M</button>
+              <button type="button" class="preset-btn" data-aum="50" aria-pressed="false">$50M</button>
+            </div>
+            <div class="toggle-list">
+              <label class="toggle-item">
+                <input id="opt-entities" type="checkbox" checked>
+                <span>Multi-Entity And Trust Consolidated Ledger</span>
+              </label>
+              <label class="toggle-item">
+                <input id="opt-cpa" type="checkbox">
+                <span>Quarterly CPA And Estate Counsel Coordination</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="sizer-out" aria-live="polite">
+            <p id="out-tier" class="sizer-tier">Private Client Tier</p>
+            <p id="out-bps" class="sizer-rate">0.68% Blended Annual</p>
+            <div class="sizer-rows">
+              <div class="sizer-row"><span>Indicative Annual Advisory Fee</span><strong id="out-annual">$68,000</strong></div>
+              <div class="sizer-row"><span>Governance Cadence</span><strong id="out-cadence">Quarterly Investment Committee</strong></div>
+              <div class="sizer-row"><span>Dedicated Advisory Team</span><strong id="out-team">Managing Director + Portfolio Analyst</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="suites" class="ob-section" aria-labelledby="suites-heading">
+      <div class="container">
+        <div class="ob-head">
+          <h2 id="suites-heading" class="ob-h2">Private Client Suites</h2>
+          <p class="ob-sub">Discreet meeting spaces designed for family council reviews, quarterly portfolio briefings, and post-exit planning.</p>
+        </div>
+        <p class="photo-note">Sample Concept Photography: Editorial Executive Interior Reference Images Shown For Visual Direction Only.</p>
+        <div class="ob-gallery">
+          <figure class="ob-shot">
+            <img src="/webdesign/assets/img/legal-accounting/obsidian-g1.webp" alt="Illuminated financial tower skyline at night" width="640" height="480" loading="lazy">
+            <figcaption><strong>Financial District Presence</strong>Evening advisory access for out-of-state principals.</figcaption>
+          </figure>
+          <figure class="ob-shot">
+            <img src="/webdesign/assets/img/legal-accounting/obsidian-g2.webp" alt="Dark architectural lounge overlooking city lights" width="640" height="480" loading="lazy">
+            <figcaption><strong>Principal Lounge</strong>Quiet seating for confidential family discussions.</figcaption>
+          </figure>
+          <figure class="ob-shot">
+            <img src="/webdesign/assets/img/legal-accounting/obsidian-g3.webp" alt="Executive advisory team reviewing portfolio schedules in evening boardroom" width="640" height="480" loading="lazy">
+            <figcaption><strong>Investment Committee Table</strong>Live balance sheet modeling and custodian reviews.</figcaption>
+          </figure>
+          <figure class="ob-shot">
+            <img src="/webdesign/assets/img/legal-accounting/obsidian-g4.webp" alt="Advisor seated in a calm dark-toned executive study" width="640" height="480" loading="lazy">
+            <figcaption><strong>Dedicated Relationship Lead</strong>Single point of accountability across custodians.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="briefing" class="ob-section" aria-labelledby="briefing-heading">
+      <div class="container">
+        <div class="ob-head">
+          <h2 id="briefing-heading" class="ob-h2">Schedule A Private Briefing</h2>
+          <p class="ob-sub">Speak directly with a managing partner to review current portfolio allocation, fee transparency, and fiduciary custody options.</p>
+        </div>
+        <form class="ob-form" data-preview-form>
+          <div class="ob-field">
+            <label for="ob-name">Principal Name</label>
+            <input id="ob-name" type="text" required placeholder="Vincent Jones">
+          </div>
+          <div class="ob-field">
+            <label for="ob-email">Private Email</label>
+            <input id="ob-email" type="email" required placeholder="principal@familyoffice.com">
+          </div>
+          <div class="ob-field">
+            <label for="ob-phone">Direct Telephone</label>
+            <input id="ob-phone" type="tel" placeholder="832-905-0570">
+          </div>
+          <div class="ob-form-actions">
+            <button type="submit" class="ob-btn">Schedule Private Briefing</button>
+            <p class="preview-status" role="status"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Meridian Private Wealth</p>
+          <p class="footer-note">Sample Obsidian Advisory wealth firm preview built by Riva Strategies, a digital marketing and web development firm.</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Legal And Advisory Styles</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/legal-accounting/">All 4 Styles</a></li>
+            <li><a href="/webdesign/legal-accounting/swiss-counsel/">Swiss Counsel</a></li>
+            <li><a href="/webdesign/legal-accounting/obsidian-advisory/">Obsidian Advisory</a></li>
+            <li><a href="/webdesign/legal-accounting/heritage-chambers/">Heritage Chambers</a></li>
+            <li><a href="/webdesign/legal-accounting/modern-cpa/">Modern CPA</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Direct Contact</h2>
+          <ul class="footer-links">
+            <li><a href="tel:+18329050570">832-905-0570</a></li>
+            <li><a href="/webdesign/">Back To Design Menu</a></li>
+            <li><a href="https://rivastrategies.com">Riva Strategies</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+            <li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Obsidian Advisory Style Preview (Noindex)</span>
+        <a class="built-by" href="https://rivastrategies.com">
+          <img src="/webdesign/assets/img/riva-logo-dark.webp" alt="Riva Strategies Logo" width="55" height="20" style="height:20px;width:auto;">
+          <span>Built By Riva Strategies</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="hosp-switcher-bar" aria-label="Law, CPA And Financial Advisory Style Switcher">
+    <a class="hosp-switcher-link hosp-switcher-link--home" href="/webdesign/">Back To Design Menu</a>
+    <a class="hosp-switcher-link" href="/webdesign/legal-accounting/">All 4 Styles</a>
+    <a class="hosp-switcher-link" href="/webdesign/legal-accounting/swiss-counsel/">Swiss Counsel</a>
+    <a class="hosp-switcher-link" href="/webdesign/legal-accounting/obsidian-advisory/" aria-current="page">Obsidian Advisory</a>
+    <a class="hosp-switcher-link" href="/webdesign/legal-accounting/heritage-chambers/">Heritage Chambers</a>
+    <a class="hosp-switcher-link" href="/webdesign/legal-accounting/modern-cpa/">Modern CPA</a>
+  </nav>
+
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+    <p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+    </div>
+  </aside>
+
+  <script src="/webdesign/assets/shared.js" defer></script>
+  <script>
+    (() => {
+      const range = document.getElementById("aum-range");
+      const display = document.getElementById("aum-display");
+      const presets = document.querySelectorAll(".preset-btn");
+      const optEntities = document.getElementById("opt-entities");
+      const optCpa = document.getElementById("opt-cpa");
+      const outTier = document.getElementById("out-tier");
+      const outBps = document.getElementById("out-bps");
+      const outAnnual = document.getElementById("out-annual");
+      const outCadence = document.getElementById("out-cadence");
+      const outTeam = document.getElementById("out-team");
+
+      const calcFee = (millions) => {
+        let rem = millions * 1000000;
+        let fee = 0;
+        const t1 = Math.min(rem, 5000000); fee += t1 * 0.008; rem -= t1;
+        const t2 = Math.min(rem, 10000000); fee += t2 * 0.0055; rem -= t2;
+        if (rem > 0) fee += rem * 0.0038;
+        return fee;
+      };
+
+      const render = () => {
+        const m = Number(range.value);
+        display.textContent = "$" + (m * 1000000).toLocaleString("en-US");
+        let fee = calcFee(m);
+        if (optEntities.checked) fee += 6000;
+        if (optCpa.checked) fee += 4500;
+        const pct = ((fee / (m * 1000000)) * 100).toFixed(2);
+        outBps.textContent = pct + "% Blended Annual";
+        outAnnual.textContent = "$" + Math.round(fee).toLocaleString("en-US");
+        if (m >= 25) {
+          outTier.textContent = "Multi-Family Office Mandate";
+          outCadence.textContent = "Monthly Treasury + Quarterly Board";
+          outTeam.textContent = "Senior Partner + CIO + Tax Strategist";
+        } else if (m >= 10) {
+          outTier.textContent = "Private Client Tier";
+          outCadence.textContent = "Quarterly Investment Committee";
+          outTeam.textContent = "Managing Director + Portfolio Analyst";
+        } else {
+          outTier.textContent = "Core Fiduciary Tier";
+          outCadence.textContent = "Semi-Annual Strategy + Quarterly Rebalance";
+          outTeam.textContent = "Senior Advisor + Planning Associate";
+        }
+        presets.forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.aum) === m)));
+      };
+
+      range.addEventListener("input", render);
+      optEntities.addEventListener("change", render);
+      optCpa.addEventListener("change", render);
+      presets.forEach((b) => b.addEventListener("click", () => {
+        range.value = b.dataset.aum;
+        render();
+      }));
+      render();
+    })();
+  </script>
+</body>
+</html>

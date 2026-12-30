@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Alveron Dental And Facial Studio | Clinical Swiss Medical Preview</title>
+  <meta name="description" content="Clinical Swiss Dental and Medical website concept built by Riva Strategies with interactive Treatment And Care Plan Estimator.">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    /* Quanova Group 22 VANTREL: 60% Arctic Chalk #EBECEF | 30% Graphite Slate #23262B | 10% Cobalt Flash #2F6BFF */
+    :root {
+      --bg: #EBECEF;
+      --surface: #F7F8FA;
+      --surface-dark: #23262B;
+      --ink: #23262B;
+      --ink-muted: #4E5560;
+      --accent: #2F6BFF;
+      --accent-ink: #FFFFFF;
+      --line: rgba(35, 38, 43, 0.16);
+      --glass-bg: rgba(235, 236, 239, 0.88);
+      --glass-solid: #23262B;
+      --glass-solid-ink: #F7F8FA;
+      --font-display: "Helvetica Neue", "Inter", Arial, sans-serif;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .sw-header {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 0;
+    }
+    .sw-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .sw-brand {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: -0.025em;
+      text-decoration: none;
+    }
+    .sw-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+      font-size: 0.875rem;
+    }
+    .sw-nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .sw-nav a:hover {
+      color: var(--ink);
+    }
+    .sw-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 18px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .sw-cta:hover {
+      opacity: 0.92;
+    }
+    .sw-cta--outline {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    /* Asymmetric Swiss Hero */
+    .sw-hero {
+      padding: clamp(36px, 5vw, 72px) 0 clamp(40px, 6vw, 72px);
+      border-bottom: 1px solid var(--line);
+    }
+    .sw-hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: clamp(24px, 4vw, 56px);
+      align-items: center;
+    }
+    .sw-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 4.8vw, 4rem);
+      line-height: 1.03;
+      letter-spacing: -0.04em;
+      font-weight: 700;
+      margin: 0 0 18px;
+    }
+    .sw-lead {
+      font-size: clamp(1rem, 1.35vw, 1.12rem);
+      color: var(--ink-muted);
+      margin: 0 0 26px;
+      max-width: 50ch;
+    }
+    .sw-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .sw-spec-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    .sw-spec-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin: 0 0 4px;
+    }
+    .sw-spec-val {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    .sw-hero-media {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      aspect-ratio: 16 / 10;
+      background: var(--surface-dark);
+    }
+    .sw-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Sections */
+    .sw-section {
+      padding: clamp(48px, 6vw, 88px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .sw-section--dark {
+      background: var(--surface-dark);
+      color: #F4F6F9;
+      --line: rgba(244, 246, 249, 0.16);
+    }
+    .sw-section-head {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 34px;
+    }
+    .sw-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3.2vw, 2.55rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      margin: 0;
+    }
+    .sw-sub {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--ink-muted);
+    }
+    .sw-section--dark .sw-sub {
+      color: #C7CDD6;
+    }
+
+    /* Interactive 3-Input Treatment & Care Plan Estimator */
+    .estimator-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .estimator-controls {
+      display: grid;
+      gap: 22px;
+      background: var(--surface);
+      padding: 26px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+    }
+    .est-group-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin: 0 0 10px;
+      display: block;
+    }
+    .est-btn-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .est-btn-row--3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .est-btn {
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+    }
+    .est-btn:hover {
+      border-color: var(--accent);
+    }
+    .est-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+    .estimator-output {
+      background: var(--surface-dark);
+      color: #F7F8FA;
+      padding: 28px;
+      border-radius: 14px;
+      display: grid;
+      gap: 16px;
+    }
+    .est-out-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #A8B4C6;
+      margin: 0;
+    }
+    .est-out-title {
+      font-size: 1.45rem;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin: 0;
+    }
+    .est-out-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      padding: 14px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .est-out-meta dt {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: #A8B4C6;
+    }
+    .est-out-meta dd {
+      margin: 4px 0 0;
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+    .est-steps {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: #D7DCE4;
+    }
+
+    /* Editorial Hairline Discipline List (Open Layout, Not Boxed Cards) */
+    .discipline-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 40px;
+    }
+    .discipline-row {
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+    .discipline-row h3 {
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+    }
+    .discipline-row p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    /* 2x2 Gallery Grid */
+    .gallery-note {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: #B9C2CF;
+      margin: 0 0 22px;
+    }
+    .sw-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .sw-figure {
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .sw-figure img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 12px;
+    }
+    .sw-figure figcaption {
+      font-size: 0.88rem;
+      color: #D3D9E2;
+    }
+
+    /* Consultation Form */
+    .consult-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 36px;
+      align-items: start;
+    }
+    .consult-form {
+      display: grid;
+      gap: 14px;
+    }
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #FFFFFF;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.94rem;
+    }
+    .form-status {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 0;
+    }
+
+    @media (max-width: 900px) {
+      .sw-hero-grid,
+      .sw-section-head,
+      .estimator-grid,
+      .consult-grid {
+        grid-template-columns: 1fr;
+      }
+      .sw-hero-media {
+        aspect-ratio: 16 / 9;
+      }
+    }
+    @media (max-width: 720px) {
+      .discipline-list {
+        grid-template-columns: 1fr;
+      }
+      .sw-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .est-btn-row--3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .estimator-controls,
+      .estimator-output {
+        padding: 18px;
+      }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dentist",
+    "name": "Alveron Dental And Facial Studio (Sample Concept)",
+    "description": "Clinical Swiss dental and facial aesthetics website preview built by Riva Strategies.",
+    "telephone": "+1-832-905-0570",
+    "url": "https://rivastrategies.com/webdesign/medical-medspa/clinical-swiss/"
+  }
+  </script>
+</head>
+<body class="has-hosp-switcher">
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <header class="sw-header">
+    <div class="container sw-header-inner">
+      <a class="sw-brand" href="/webdesign/medical-medspa/clinical-swiss/">Alveron Dental And Facial Studio</a>
+      <nav class="sw-nav" aria-label="Primary Navigation">
+        <a href="#care-planner">Care Plan Estimator</a>
+        <a href="#disciplines">Clinical Disciplines</a>
+        <a href="#studio-tour">Studio Suites</a>
+        <a href="#consultation" class="sw-cta">Request Consultation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="sw-hero">
+      <div class="container sw-hero-grid">
+        <div>
+          <h1 class="sw-h1">Precision Restorative Dentistry And Facial Harmony</h1>
+          <p class="sw-lead">Digital diagnostic imaging, conservative porcelain restorations, and minimally invasive implant surgery delivered inside an architectural clinical studio.</p>
+          <div class="sw-hero-actions">
+            <a class="sw-cta" href="#care-planner">Build Your Care Plan</a>
+            <a class="sw-cta sw-cta--outline" href="#consultation">Book Diagnostic Visit</a>
+          </div>
+          <div class="sw-spec-strip">
+            <div>
+              <p class="sw-spec-label">Diagnostics</p>
+              <p class="sw-spec-val">3D CBCT Scanning</p>
+            </div>
+            <div>
+              <p class="sw-spec-label">Restorations</p>
+              <p class="sw-spec-val">In-House Ceramic Lab</p>
+            </div>
+            <div>
+              <p class="sw-spec-label">Scheduling</p>
+              <p class="sw-spec-val">Reserved Private Suites</p>
+            </div>
+          </div>
+        </div>
+        <div class="sw-hero-media">
+          <img src="/webdesign/assets/img/medical-medspa/swiss-hero.webp" alt="Modern minimalist dental clinic room with clean white cabinetry and natural light" width="1280" height="720" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section id="care-planner" class="sw-section" aria-labelledby="planner-heading">
+      <div class="container">
+        <div class="sw-section-head">
+          <h2 id="planner-heading" class="sw-h2">Treatment And Care Plan Estimator</h2>
+          <p class="sw-sub">Select your treatment track, clinical scope, and scheduling cadence below to preview a structured diagnostic roadmap before your first office visit.</p>
+        </div>
+        <div class="estimator-grid">
+          <div class="estimator-controls">
+            <div>
+              <span class="est-group-label" id="lbl-track">Treatment Track</span>
+              <div class="est-btn-row" role="group" aria-labelledby="lbl-track">
+                <button type="button" class="est-btn" data-group="track" data-val="veneers" aria-pressed="true">Porcelain Veneers</button>
+                <button type="button" class="est-btn" data-group="track" data-val="implants" aria-pressed="false">Dental Implants</button>
+                <button type="button" class="est-btn" data-group="track" data-val="aligners" aria-pressed="false">Clear Aligners</button>
+                <button type="button" class="est-btn" data-group="track" data-val="preventive" aria-pressed="false">Preventive Wellness</button>
+              </div>
+            </div>
+            <div>
+              <span class="est-group-label" id="lbl-scope">Clinical Scope</span>
+              <div class="est-btn-row est-btn-row--3" role="group" aria-labelledby="lbl-scope">
+                <button type="button" class="est-btn" data-group="scope" data-val="targeted" aria-pressed="true">Targeted Zone</button>
+                <button type="button" class="est-btn" data-group="scope" data-val="single" aria-pressed="false">Single Arch</button>
+                <button type="button" class="est-btn" data-group="scope" data-val="full" aria-pressed="false">Full Mouth</button>
+              </div>
+            </div>
+            <div>
+              <span class="est-group-label" id="lbl-cadence">Payment And Visit Cadence</span>
+              <div class="est-btn-row est-btn-row--3" role="group" aria-labelledby="lbl-cadence">
+                <button type="button" class="est-btn" data-group="cadence" data-val="direct" aria-pressed="true">Single Phase</button>
+                <button type="button" class="est-btn" data-group="cadence" data-val="six" aria-pressed="false">6-Month Plan</button>
+                <button type="button" class="est-btn" data-group="cadence" data-val="twelve" aria-pressed="false">12-Month Plan</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="estimator-output" aria-live="polite">
+            <p class="est-out-kicker">Structured Care Summary</p>
+            <h3 class="est-out-title" id="est-title">Porcelain Veneers: Targeted Zone</h3>
+            <dl class="est-out-meta">
+              <div>
+                <dt>Estimated Office Visits</dt>
+                <dd id="est-visits">3 Visits</dd>
+              </div>
+              <div>
+                <dt>Projected Timeline</dt>
+                <dd id="est-timeline">3 To 4 Weeks</dd>
+              </div>
+              <div>
+                <dt>Diagnostic Requirement</dt>
+                <dd id="est-diag">Digital Smile Scan</dd>
+              </div>
+              <div>
+                <dt>Selected Cadence</dt>
+                <dd id="est-cadence">Single Phase</dd>
+              </div>
+            </dl>
+            <ul class="est-steps" id="est-steps">
+              <li>Intraoral digital impression and shade photography</li>
+              <li>Trial smile mockup for bite and proportion review</li>
+              <li>Final ceramic bonding and occlusal polish</li>
+            </ul>
+            <a class="sw-cta" href="#consultation">Confirm Clinical Assessment</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="disciplines" class="sw-section" aria-labelledby="disciplines-heading">
+      <div class="container">
+        <div class="sw-section-head">
+          <h2 id="disciplines-heading" class="sw-h2">Clinical Disciplines Under One Roof</h2>
+          <p class="sw-sub">Every case begins with three-dimensional imaging and a written treatment sequence reviewed directly with your clinician.</p>
+        </div>
+        <div class="discipline-list">
+          <div class="discipline-row">
+            <h3>Conservative Ceramic Veneers</h3>
+            <p>Hand-layered feldspathic and lithium disilicate veneers calibrated to natural tooth translucency, lip dynamics, and balanced bite function.</p>
+          </div>
+          <div class="discipline-row">
+            <h3>Guided Implant Reconstruction</h3>
+            <p>Computer-planned titanium and zirconia implants placed with custom surgical guides for predictable tissue integration and shortened recovery windows.</p>
+          </div>
+          <div class="discipline-row">
+            <h3>Digital Orthodontics And Airway Alignment</h3>
+            <p>Clear aligner therapy paired with digital tracking scans to refine arch symmetry and reduce unnecessary enamel wear.</p>
+          </div>
+          <div class="discipline-row">
+            <h3>Preventive Periodontal Maintenance</h3>
+            <p>Warm-water biofilm therapy, low-radiation diagnostics, and personalized home hygiene protocols designed to protect long-term restorations.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="studio-tour" class="sw-section sw-section--dark" aria-labelledby="tour-heading">
+      <div class="container">
+        <div class="sw-section-head">
+          <h2 id="tour-heading" class="sw-h2">Inside The Clinical Studio</h2>
+          <p class="sw-sub">Sound-insulated treatment suites, daylight architecture, and dedicated consultation rooms engineered for calm, unhurried visits.</p>
+        </div>
+        <p class="gallery-note">Sample Concept Photography: Editorial photography shown below represents the planned visual atmosphere for a custom dental or medical studio build.</p>
+        <div class="sw-gallery">
+          <figure class="sw-figure">
+            <img src="/webdesign/assets/img/medical-medspa/swiss-g1.webp" alt="Modern dental treatment suite with ergonomic chair and clinical overhead lighting" width="640" height="480" loading="lazy">
+            <figcaption>Primary Restorative Treatment Suite</figcaption>
+          </figure>
+          <figure class="sw-figure">
+            <img src="/webdesign/assets/img/medical-medspa/swiss-g2.webp" alt="Clean architectural dental operatory bay with organized instrumentation" width="640" height="480" loading="lazy">
+            <figcaption>Digital Imaging And Hygiene Bay</figcaption>
+          </figure>
+          <figure class="sw-figure">
+            <img src="/webdesign/assets/img/medical-medspa/swiss-g3.webp" alt="Clinician reviewing a treatment roadmap with a patient inside a private consultation room" width="640" height="480" loading="lazy">
+            <figcaption>Private Diagnostic Consultation Room</figcaption>
+          </figure>
+          <figure class="sw-figure">
+            <img src="/webdesign/assets/img/medical-medspa/swiss-g4.webp" alt="Minimalist medical clinic reception lounge with architectural desk and soft daylight" width="640" height="480" loading="lazy">
+            <figcaption>Patient Arrival And Concierge Desk</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="consultation" class="sw-section" aria-labelledby="consult-heading">
+      <div class="container consult-grid">
+        <div>
+          <h2 id="consult-heading" class="sw-h2">Schedule A Clinical Consultation</h2>
+          <p class="sw-sub" style="margin-top:14px;">New patient diagnostics include full digital imaging, an unhurried exam, and a written treatment timeline. No automated sales sequences.</p>
+          <p style="margin-top:18px;font-size:0.9rem;color:var(--ink-muted);">Direct Studio Line: <a href="tel:+18329050570">832-905-0570</a></p>
+        </div>
+        <form class="consult-form" id="sw-consult-form" novalidate>
+          <div class="field">
+            <label for="sw-name">Patient Name</label>
+            <input id="sw-name" name="name" type="text" autocomplete="name" required placeholder="Jordan Smith">
+          </div>
+          <div class="field">
+            <label for="sw-email">Email Address</label>
+            <input id="sw-email" name="email" type="email" autocomplete="email" required placeholder="patient@example.com">
+          </div>
+          <div class="field">
+            <label for="sw-notes">Clinical Goals Or Preferred Appointment Window</label>
+            <textarea id="sw-notes" name="notes" rows="3" placeholder="Tell us about the treatment track you selected above."></textarea>
+          </div>
+          <button type="submit" class="sw-cta">Request Diagnostic Visit</button>
+          <p class="form-status" id="sw-form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Alveron Dental And Facial Studio</p>
+          <p class="footer-note">Sample clinical Swiss medical and dental concept built by Riva Strategies for design selection.</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Navigation</h2>
+          <ul class="footer-links">
+            <li><a href="#care-planner">Care Plan Estimator</a></li>
+            <li><a href="#disciplines">Clinical Disciplines</a></li>
+            <li><a href="#studio-tour">Studio Suites</a></li>
+            <li><a href="#consultation">Request Consultation</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Design Menu</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/">Back To Design Menu</a></li>
+            <li><a href="/webdesign/medical-medspa/">All 4 Medical Styles</a></li>
+            <li><a href="tel:+18329050570">Call 832-905-0570</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+            <li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Sample Medical Concept: Clinical Swiss Dental (Noindex Preview)</span>
+        <a class="built-by" href="https://rivastrategies.com">
+          <span class="built-by-mark" aria-hidden="true">R</span>
+          <span>Built By Riva Strategies</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="hosp-switcher-bar" aria-label="Medical And MedSpa Style Switcher">
+    <a class="hosp-switcher-link hosp-switcher-link--home" href="/webdesign/">Back To Design Menu</a>
+    <a class="hosp-switcher-link" href="/webdesign/medical-medspa/">All 4 Styles</a>
+    <a class="hosp-switcher-link" href="/webdesign/medical-medspa/clinical-swiss/" aria-current="page">Clinical Swiss</a>
+    <a class="hosp-switcher-link" href="/webdesign/medical-medspa/dark-sculptural/">Dark Sculptural</a>
+    <a class="hosp-switcher-link" href="/webdesign/medical-medspa/botanical-wellness/">Botanical Wellness</a>
+    <a class="hosp-switcher-link" href="/webdesign/medical-medspa/editorial-dermatology/">Editorial Dermatology</a>
+  </nav>
+
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+    <p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+    </div>
+  </aside>
+
+  <script src="/webdesign/assets/shared.js" defer></script>
+  <script>
+    (function () {
+      var TRACKS = {
+        veneers: {
+          name: "Porcelain Veneers",
+          diag: "Digital Smile Scan",
+          visits: { targeted: "3 Visits", single: "3 To 4 Visits", full: "4 To 5 Visits" },
+          timeline: { targeted: "3 To 4 Weeks", single: "4 To 6 Weeks", full: "6 To 8 Weeks" },
+          steps: [
+            "Intraoral digital impression and shade photography",
+            "Trial smile mockup for bite and proportion review",
+            "Final ceramic bonding and occlusal polish"
+          ]
+        },
+        implants: {
+          name: "Dental Implants",
+          diag: "3D CBCT Bone Scan",
+          visits: { targeted: "3 Visits", single: "4 To 5 Visits", full: "5 To 6 Visits" },
+          timeline: { targeted: "12 To 16 Weeks", single: "16 To 20 Weeks", full: "20 To 24 Weeks" },
+          steps: [
+            "CBCT volumetric imaging and surgical guide fabrication",
+            "Guided implant placement with tissue-contouring provisional",
+            "Custom ceramic abutment and final crown delivery"
+          ]
+        },
+        aligners: {
+          name: "Clear Aligners",
+          diag: "Optical Arch Scan",
+          visits: { targeted: "4 Check-Ins", single: "6 Check-Ins", full: "8 To 10 Check-Ins" },
+          timeline: { targeted: "4 To 6 Months", single: "8 To 12 Months", full: "12 To 18 Months" },
+          steps: [
+            "Digital tooth movement simulation and attachment mapping",
+            "Bi-monthly fit verification and refinement scans",
+            "Custom retention trays for long-term arch stability"
+          ]
+        },
+        preventive: {
+          name: "Preventive Wellness",
+          diag: "Low-Dose Imaging",
+          visits: { targeted: "1 Visit", single: "2 Visits", full: "Quarterly Program" },
+          timeline: { targeted: "60 Minutes", single: "2 Weeks", full: "12-Month Cadence" },
+          steps: [
+            "Comprehensive periodontal charting and oral cancer screening",
+            "Warm-water guided biofilm removal and enamel remineralization",
+            "Written preventive roadmap and customized hygiene schedule"
+          ]
+        }
+      };
+      var SCOPES = { targeted: "Targeted Zone", single: "Single Arch", full: "Full Mouth" };
+      var CADENCES = { direct: "Single Phase", six: "6-Month Plan", twelve: "12-Month Plan" };
+      var state = { track: "veneers", scope: "targeted", cadence: "direct" };
+
+      function render() {
+        var t = TRACKS[state.track];
+        document.getElementById("est-title").textContent = t.name + ": " + SCOPES[state.scope];
+        document.getElementById("est-visits").textContent = t.visits[state.scope];
+        document.getElementById("est-timeline").textContent = t.timeline[state.scope];
+        document.getElementById("est-diag").textContent = t.diag;
+        document.getElementById("est-cadence").textContent = CADENCES[state.cadence];
+        var ul = document.getElementById("est-steps");
+        ul.innerHTML = "";
+        t.steps.forEach(function (s) {
+          var li = document.createElement("li");
+          li.textContent = s;
+          ul.appendChild(li);
+        });
+      }
+
+      document.querySelectorAll(".est-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var g = btn.getAttribute("data-group");
+          var v = btn.getAttribute("data-val");
+          state[g] = v;
+          document.querySelectorAll('.est-btn[data-group="' + g + '"]').forEach(function (b) {
+            b.setAttribute("aria-pressed", String(b === btn));
+          });
+          render();
+        });
+      });
+
+      var form = document.getElementById("sw-consult-form");
+      if (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          document.getElementById("sw-form-status").textContent = "Sample preview received: in a live clinic deployment, this routes directly to the patient intake coordinator.";
+        });
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>

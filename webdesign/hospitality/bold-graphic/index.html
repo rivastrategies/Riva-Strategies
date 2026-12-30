@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Fuego Cantina And Social | Bold Graphic Hospitality Sample By Riva Strategies</title>
+  <meta name="description" content="Bold High-Contrast Graphic hospitality website sample concept by Riva Strategies featuring warm cream paper, pitch poster black, electric chili red accent, condensed poster typography, live Happy Hour schedule switcher, and horizontal category menu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    :root {
+      --bg: #FBF5E9;
+      --ink: #121212;
+      --ink-strong: #0A0A0A;
+      --ink-muted: #454039;
+      --surface-alt: #F3E9D6;
+      --accent: #D6301C;
+      --accent-ink: #FFFDF8;
+      --marigold: #E8A117;
+      --line: #121212;
+      --line-soft: rgba(18, 18, 18, 0.22);
+      --glass-bg: rgba(251, 245, 233, 0.92);
+      --glass-solid: #121212;
+      --glass-solid-ink: #FBF5E9;
+      --font-display: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+      --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+    }
+
+    /* Bold Poster Header */
+    .bg-header {
+      border-bottom: 2px solid var(--line);
+      padding: 14px 0;
+      background: var(--bg);
+    }
+    .bg-header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .bg-brand {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      color: var(--ink-strong);
+      line-height: 1;
+    }
+    .bg-nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .bg-nav a {
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .bg-nav a:hover {
+      color: var(--accent);
+    }
+
+    /* High-Contrast Poster Hero (Tight Composition, Zero Blank Void) */
+    .bg-hero {
+      padding: clamp(40px, 6vw, 72px) 0 clamp(44px, 6vw, 76px);
+      border-bottom: 2px solid var(--line);
+    }
+    .bg-hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: clamp(24px, 4vw, 48px);
+      align-items: stretch;
+    }
+    .bg-hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      padding: clamp(24px, 3vw, 36px);
+      border: 2px solid var(--line);
+      background: var(--bg);
+    }
+    .bg-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.8rem, 8.6vw, 7.6rem);
+      font-weight: 400;
+      line-height: 0.88;
+      letter-spacing: 0.01em;
+      margin: 0;
+      color: var(--ink-strong);
+      text-wrap: balance;
+    }
+    .bg-lead {
+      font-size: clamp(1rem, 1.25vw, 1.12rem);
+      line-height: 1.55;
+      color: var(--ink-muted);
+      margin: 0;
+      max-width: 44ch;
+    }
+    .bg-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 2px solid var(--line);
+    }
+    .bg-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 22px;
+      border: 2px solid var(--line);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    }
+    .bg-btn--primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--line);
+    }
+    .bg-btn--primary:hover {
+      background: var(--ink-strong);
+      color: var(--bg);
+    }
+    .bg-btn--secondary {
+      background: var(--bg);
+      color: var(--ink-strong);
+    }
+    .bg-btn--secondary:hover {
+      background: var(--marigold);
+      color: var(--ink-strong);
+    }
+    .bg-hero-media {
+      margin: 0;
+      border: 2px solid var(--line);
+      background: var(--ink-strong);
+      display: flex;
+      flex-direction: column;
+    }
+    .bg-hero-media img {
+      width: 100%;
+      height: 100%;
+      min-height: 300px;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      flex: 1;
+    }
+    .bg-hero-caption {
+      padding: 12px 16px;
+      background: var(--ink-strong);
+      color: var(--bg);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Sections */
+    .bg-section {
+      padding: clamp(56px, 7vw, 96px) 0;
+      border-bottom: 2px solid var(--line);
+    }
+    .bg-section--alt {
+      background: var(--surface-alt);
+    }
+    .bg-section--dark {
+      background: var(--ink-strong);
+      color: var(--bg);
+    }
+    .bg-section--dark .bg-sub {
+      color: rgba(251, 245, 233, 0.76);
+    }
+    .bg-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+    .bg-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 5.5vw, 4.4rem);
+      font-weight: 400;
+      line-height: 0.92;
+      letter-spacing: 0.015em;
+      margin: 0;
+      text-wrap: balance;
+    }
+    .bg-sub {
+      margin: 0;
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+      max-width: 48ch;
+    }
+
+    /* Live Patio & Happy Hour Schedule Switcher */
+    .schedule-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 2px solid var(--line);
+      background: var(--bg);
+      margin-bottom: 24px;
+    }
+    .schedule-tab {
+      min-height: 52px;
+      padding: 10px 14px;
+      border: none;
+      border-right: 2px solid var(--line);
+      background: transparent;
+      color: var(--ink-strong);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    .schedule-tab:last-child {
+      border-right: none;
+    }
+    .schedule-tab[aria-selected="true"] {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .schedule-panel {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      border: 2px solid var(--line);
+      background: var(--bg);
+    }
+    .schedule-cell {
+      padding: 24px;
+      border-right: 2px solid var(--line);
+    }
+    .schedule-cell:last-child {
+      border-right: none;
+    }
+    .schedule-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin: 0 0 8px;
+    }
+    .schedule-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      line-height: 0.98;
+      margin: 0 0 10px;
+      color: var(--ink-strong);
+    }
+    .schedule-copy {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    /* Interactive Horizontal Menu Category Switcher */
+    .menu-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .menu-tab {
+      min-height: 44px;
+      padding: 0 20px;
+      border: 2px solid var(--line);
+      background: var(--bg);
+      color: var(--ink-strong);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    .menu-tab[aria-selected="true"] {
+      background: var(--ink-strong);
+      color: var(--bg);
+    }
+    .bg-menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 2px solid var(--line);
+      border-left: 2px solid var(--line);
+    }
+    .bg-menu-cell {
+      padding: 22px 24px;
+      border-right: 2px solid var(--line);
+      border-bottom: 2px solid var(--line);
+      background: var(--bg);
+    }
+    .bg-menu-cell[hidden] {
+      display: none;
+    }
+    .bg-menu-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .bg-dish-name {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      letter-spacing: 0.02em;
+      line-height: 1;
+      color: var(--ink-strong);
+    }
+    .bg-dish-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      border: 1px solid var(--line);
+      background: var(--marigold);
+      color: var(--ink-strong);
+      white-space: nowrap;
+    }
+    .bg-dish-desc {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    /* Story & Patio Reservations */
+    .bg-story-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 28px;
+    }
+    .bg-story-box {
+      padding: 24px;
+      border: 2px solid rgba(251, 245, 233, 0.28);
+    }
+    .bg-story-box h3 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      letter-spacing: 0.03em;
+      margin: 0 0 8px;
+      color: var(--marigold);
+    }
+    .bg-story-box p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: rgba(251, 245, 233, 0.84);
+    }
+
+    .bg-reserve-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: clamp(24px, 4vw, 56px);
+      align-items: start;
+    }
+    .bg-form {
+      display: grid;
+      gap: 14px;
+      padding: 28px;
+      border: 2px solid var(--line);
+      background: var(--bg);
+    }
+    .bg-field {
+      display: grid;
+      gap: 6px;
+    }
+    .bg-field label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 600;
+    }
+    .bg-field input {
+      min-height: 46px;
+      padding: 0 14px;
+      border: 2px solid var(--line);
+      background: var(--bg);
+      color: var(--ink-strong);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    .preview-status {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      min-height: 1.2em;
+    }
+
+    /* Reviews Grid */
+    .bg-reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .bg-review-item {
+      padding: 22px;
+      border: 2px solid var(--line);
+      background: var(--bg);
+    }
+    .bg-review-item p {
+      margin: 0 0 12px;
+      font-size: 0.95rem;
+      color: var(--ink-strong);
+    }
+    .bg-review-meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+    }
+
+    @media (max-width: 960px) {
+      .bg-hero-grid,
+      .schedule-panel,
+      .bg-menu-grid,
+      .bg-story-strip,
+      .bg-reserve-grid,
+      .bg-reviews-grid {
+        grid-template-columns: 1fr;
+      }
+      .schedule-tabs {
+        grid-template-columns: 1fr 1fr;
+      }
+      .schedule-tab {
+        border-bottom: 2px solid var(--line);
+      }
+      .schedule-cell {
+        border-right: none;
+        border-bottom: 2px solid var(--line);
+      }
+      .schedule-cell:last-child {
+        border-bottom: none;
+      }
+    }
+    @media (max-width: 720px) {
+      .bg-header-inner {
+        flex-wrap: wrap;
+      }
+      .bg-nav {
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+    }
+
+    .bg-photo-note {
+      margin: 12px 0 0;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .bg-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin: 22px 0 32px;
+    }
+    .bg-photo-card {
+      margin: 0;
+      padding: 0;
+      border: 2px solid var(--ink);
+      background: #FFFDF8;
+      box-shadow: 4px 4px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .bg-photo-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+    .bg-photo-frame {
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      border-bottom: 2px solid var(--ink);
+      background: #1B1815;
+    }
+    .bg-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .bg-photo-card:hover .bg-photo-frame img {
+      transform: scale(1.04);
+    }
+    .bg-photo-cap {
+      padding: 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .bg-photo-tag {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .bg-photo-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    @media (max-width: 900px) {
+      .bg-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bg-photo-card, .bg-photo-frame img { transition: none; }
+      .bg-photo-card:hover, .bg-photo-card:hover .bg-photo-frame img { transform: none; box-shadow: 4px 4px 0 var(--ink); }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Fuego Cantina And Social (Sample Concept)",
+    "servesCuisine": "Modern Tex-Mex, Wood-Grilled Tacos, And Craft Agave Bar",
+    "telephone": "+1-832-905-0570",
+    "description": "Bold High-Contrast Graphic hospitality website sample concept built by Riva Strategies."
+  }
+  
+    document.querySelectorAll('[data-jump-cat]').forEach(function (card) {
+      card.addEventListener('click', function () {
+        var cat = card.getAttribute('data-jump-cat');
+        var btn = document.querySelector('.menu-tab[data-menu-cat="' + cat + '"]');
+        if (btn) btn.click();
+      });
+    });
+  </script>
+</head>
+<body class="has-hosp-switcher">
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <header class="bg-header">
+    <div class="container bg-header-inner">
+      <a class="bg-brand" href="/webdesign/hospitality/bold-graphic/">Fuego Cantina And Social</a>
+      <nav class="bg-nav" aria-label="Primary Navigation">
+        <a href="#patio-schedule">Happy Hour</a>
+        <a href="#cantina-menu">Menu</a>
+        <a href="#agave-story">Agave Bar</a>
+        <a href="#patio-events">Patio Events</a>
+        <a href="/webdesign/reviews/">Reviews</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="bg-hero">
+      <div class="container">
+        <div class="bg-hero-grid">
+          <div class="bg-hero-copy">
+            <div>
+              <h1 class="bg-title">Fuego Cantina And Social</h1>
+              <p class="bg-lead" style="margin-top:18px;">Mesquite-grilled street fare, small-batch mezcal, and a string-lit patio built for loud tables. Sample Concept demonstrating Riva Strategies Bold High-Contrast Graphic direction.</p>
+            </div>
+            <div class="bg-hero-actions">
+              <a class="bg-btn bg-btn--primary" href="#patio-events">Book The Patio</a>
+              <a class="bg-btn bg-btn--secondary" href="#cantina-menu">Explore Menu</a>
+              <a class="bg-btn bg-btn--secondary" href="#patio-schedule">Happy Hour</a>
+            </div>
+          </div>
+
+          <figure class="bg-hero-media">
+            <img src="/webdesign/assets/img/hospitality-bold-graphic.webp" width="1200" height="675" alt="Modern Mexican cantina patio and craft agave cocktail bar at twilight with terracotta breeze block walls, warm overhead string lights, and backlit spirits shelving" fetchpriority="high" decoding="async">
+            <figcaption class="bg-hero-caption">
+              <span>Bold Graphic: 60% Cream #FBF5E9, 30% Ink #121212, 10% Chili Red #D6301C</span>
+              <span>Sample Concept Visual: Real Venue Photos On Live Builds</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-section bg-section--alt" id="patio-schedule" aria-labelledby="schedule-heading">
+      <div class="container">
+        <div class="bg-section-head">
+          <h2 id="schedule-heading" class="bg-heading">Patio And Happy Hour Schedule</h2>
+          <p class="bg-sub">Switch service windows in one tap so guests immediately see when Happy Hour pours, live acoustic patio sets, and weekend brunch run.</p>
+        </div>
+
+        <div class="schedule-tabs" role="tablist" aria-label="Patio Service Windows">
+          <button type="button" class="schedule-tab" role="tab" aria-selected="true" data-window="happy">Weekday Happy Hour</button>
+          <button type="button" class="schedule-tab" role="tab" aria-selected="false" data-window="music">Live Patio Music</button>
+          <button type="button" class="schedule-tab" role="tab" aria-selected="false" data-window="late">Late-Night Agave</button>
+          <button type="button" class="schedule-tab" role="tab" aria-selected="false" data-window="brunch">Weekend Brunch</button>
+        </div>
+
+        <div class="schedule-panel" role="tabpanel" aria-live="polite">
+          <div class="schedule-cell">
+            <p class="schedule-kicker" id="sched-days">Monday Through Friday</p>
+            <h3 class="schedule-title" id="sched-hours">3:00 PM To 6:30 PM</h3>
+            <p class="schedule-copy" id="sched-note">Sample schedule slot: Patio and bar counter seating with half-off house margarita pitchers and tableside guacamole.</p>
+          </div>
+          <div class="schedule-cell">
+            <p class="schedule-kicker">Featured Pour</p>
+            <h3 class="schedule-title" id="sched-pour">House Lime And Tajin Margarita</h3>
+            <p class="schedule-copy" id="sched-pour-desc">Blanco agave spirit, fresh-pressed Key lime, orange liqueur, and toasted chili-salt rim over hand-cracked ice.</p>
+          </div>
+          <div class="schedule-cell">
+            <p class="schedule-kicker">Kitchen Highlight</p>
+            <h3 class="schedule-title" id="sched-food">Smoked Queso And Fire-Charred Salsa</h3>
+            <p class="schedule-copy" id="sched-food-desc">House nixtamal chips, warm skillet queso topped with chorizo verde, and roasted tomatillo salsa.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-section" id="cantina-menu" aria-labelledby="bg-menu-heading">
+      <div class="container">
+        <div class="bg-section-head">
+          <h2 id="bg-menu-heading" class="bg-heading">Cantina Menu Switcher</h2>
+          <p class="bg-sub">High-energy horizontal category tabs keep large cantina menus punchy and scannable on phones without endless vertical scrolling.</p>
+          <p class="bg-photo-note">Sample concept dish photography shown for layout preview. Live restaurant builds swap in real photography from your own kitchen.</p>
+        </div>
+
+        <div class="bg-photo-grid" aria-label="Featured Cantina Dishes And Agave Bar">
+          <button type="button" class="bg-photo-card" data-jump-cat="tacos">
+            <span class="bg-photo-frame">
+              <img src="/webdesign/assets/img/menu/fuego-tacos.webp" width="640" height="480" loading="lazy" decoding="async" alt="Street Tacos on warm tortillas topped with fresh cilantro, onion, and lime wedges">
+            </span>
+            <span class="bg-photo-cap">
+              <span class="bg-photo-tag">Street Tacos</span>
+              <span class="bg-photo-title">Al Pastor Off The Trompo</span>
+            </span>
+          </button>
+          <button type="button" class="bg-photo-card" data-jump-cat="fajitas">
+            <span class="bg-photo-frame">
+              <img src="/webdesign/assets/img/menu/fuego-fajitas.webp" width="640" height="480" loading="lazy" decoding="async" alt="Prime Mesquite Fajitas sizzling in a cast iron skillet with charred peppers and onions">
+            </span>
+            <span class="bg-photo-cap">
+              <span class="bg-photo-tag">Sizzling Skillet</span>
+              <span class="bg-photo-title">Prime Mesquite Fajitas</span>
+            </span>
+          </button>
+          <button type="button" class="bg-photo-card" data-jump-cat="shareables">
+            <span class="bg-photo-frame">
+              <img src="/webdesign/assets/img/menu/fuego-guacamole.webp" width="640" height="480" loading="lazy" decoding="async" alt="Tableside Molcajete Guacamole served in a volcanic stone bowl with warm tortilla chips">
+            </span>
+            <span class="bg-photo-cap">
+              <span class="bg-photo-tag">Patio Shareables</span>
+              <span class="bg-photo-title">Molcajete Guacamole</span>
+            </span>
+          </button>
+          <button type="button" class="bg-photo-card" data-jump-cat="agave">
+            <span class="bg-photo-frame">
+              <img src="/webdesign/assets/img/menu/fuego-mezcalita.webp" width="640" height="480" loading="lazy" decoding="async" alt="Smoked Pineapple Mezcalita served in a salt-rimmed glass with fresh lime wheel">
+            </span>
+            <span class="bg-photo-cap">
+              <span class="bg-photo-tag">Mezcal And Agave</span>
+              <span class="bg-photo-title">Smoked Pineapple Mezcalita</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="menu-tabs" role="tablist" aria-label="Menu Categories">
+          <button type="button" class="menu-tab" role="tab" aria-selected="true" data-menu-cat="tacos">Street Tacos</button>
+          <button type="button" class="menu-tab" role="tab" aria-selected="false" data-menu-cat="fajitas">Wood-Fired Fajitas</button>
+          <button type="button" class="menu-tab" role="tab" aria-selected="false" data-menu-cat="agave">Mezcal And Agave</button>
+          <button type="button" class="menu-tab" role="tab" aria-selected="false" data-menu-cat="shareables">Patio Shareables</button>
+        </div>
+
+        <div class="bg-menu-grid">
+          <div class="bg-menu-cell" data-cat="tacos">
+            <div class="bg-menu-top">
+              <span class="bg-dish-name">Al Pastor Off The Trompo</span>
+              <span class="bg-dish-tag">House Favorite</span>
+            </div>
+            <p class="bg-dish-desc">Sample dish slot: achiote-marinated pork, charred pineapple, white onion, cilantro, and warm heirloom corn tortillas.</p>
+          </div>
+          <div class="bg-menu-cell" data-cat="tacos">
+            <div class="bg-menu-top">
+              <span class="bg-dish-name">Mesquite Carne Asada</span>
+              <span class="bg-dish-tag">Wood-Fired</span>
+            </div>
+            <p class="bg-dish-desc">Sample dish slot: citrus-seared skirt steak, roasted poblano crema, charred scallion, and salsa roja.</p>
+          </div>
+          <div class="bg-menu-cell" data-cat="tacos">
+            <div class="bg-menu-top">
+              <span class="bg-dish-name">Crispy Baja Mahi</span>
+              <span class="bg-dish-tag">Patio Classic</span>
+            </div>
+            <p class="bg-dish-desc">Sample dish slot: light cerveza batter, shaved cabbage slaw, pickled red onion, and chipotle lime drizzle.</p>
+          </div>
+          <div class="bg-menu-cell" data-cat="tacos">
+            <div class="bg-menu-top">
+              <span class="bg-dish-name">Charred Oyster Mushroom</span>
+              <span class="bg-dish-tag">Vegetarian</span>
+            </div>
+            <p class="bg-dish-desc">Sample dish slot: guajillo glaze, whipped avocado, toasted pepitas, and crisp radish.</p>
+          </div>
+
+          <div class="bg-menu-cell" data-cat="fajitas" hidden>
+            <div class="bg-menu-top">
+              <span class="bg-dish-name">Prime Mesquite Beef Fajitas</span>
+              <span class="bg-dish-tag">Sizzling Skillet</span>
+            </div>
+            <p class="bg-dish-desc">Sample dish slot: blistered bell peppers, sweet onions, house flour tortillas, guacamole, and charro beans.</p>
+          </div>
+          <div class="bg-menu-cell" data-cat="fajitas" hidden>
+            <div class="bg-menu-top">
+              <span class="bg-dish-name">Gulf Shrimp And Citrus Chicken Combo</span>
+              <span class="bg-dish-tag">Table Share</span>
+            </div>
+            <p class="bg-dish-desc">Sample dish slot: wood-grilled jumbo Gulf shrimp and achiote chicken served over hot cast iron.</p>
+          </div>
+
+          <div class="bg-menu-cell" data-cat="agave" hidden>
+            <div class="bg-menu-top">
+              <span class="bg-dish-name">Smoked Pineapple Mezcalita</span>
+              <span class="bg-dish-tag">Craft Agave</span>
+            </div>
+            <p class="bg-dish-desc">Sample cocktail slot: artisanal espadin mezcal, charred pineapple juice, agave nectar, and chili salt.</p>
+          </div>
+          <div class="bg-menu-cell" data-cat="agave" hidden>
+            <div class="bg-menu-top">
+              <span class="bg-dish-name">Zero-Proof Hibiscus Agua Fresca</span>
+              <span class="bg-dish-tag">Zero-Proof</span>
+            </div>
+            <p class="bg-dish-desc">Sample cocktail slot: steeped jamaica blossoms, fresh lime, sparkling water, and mint.</p>
+          </div>
+
+          <div class="bg-menu-cell" data-cat="shareables" hidden>
+            <div class="bg-menu-top">
+              <span class="bg-dish-name">Tableside Molcajete Guacamole</span>
+              <span class="bg-dish-tag">Made Fresh</span>
+            </div>
+            <p class="bg-dish-desc">Sample dish slot: Hass avocado, serrano, roasted garlic, cotija, and warm house corn chips.</p>
+          </div>
+          <div class="bg-menu-cell" data-cat="shareables" hidden>
+            <div class="bg-menu-top">
+              <span class="bg-dish-name">Street Corn Elote Skillet</span>
+              <span class="bg-dish-tag">Shareable</span>
+            </div>
+            <p class="bg-dish-desc">Sample dish slot: fire-charred sweet corn, lime crema, aged cotija cheese, and smoked paprika.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-section bg-section--dark" id="agave-story" aria-labelledby="agave-heading">
+      <div class="container">
+        <div class="bg-section-head">
+          <h2 id="agave-heading" class="bg-heading">Loud Tables, Honest Fire, Small-Batch Agave</h2>
+          <p class="bg-sub">Built for modern Tex-Mex cantinas, craft burger joints, barbecue smokehouses, and high-energy patio bars that want unmistakable personality on every screen.</p>
+        </div>
+
+        <div class="bg-story-strip">
+          <div class="bg-story-box">
+            <h3>Heirloom Nixtamal</h3>
+            <p>Sample story slot: Corn ground fresh for warm tortillas that hold up to wood-fired meats and bold salsas.</p>
+          </div>
+          <div class="bg-story-box">
+            <h3>Curated Agave Wall</h3>
+            <p>Sample story slot: Additive-free tequilas and Oaxacan mezcals poured neat, in flights, or over hand-cut ice.</p>
+          </div>
+          <div class="bg-story-box">
+            <h3>All-Season Patio</h3>
+            <p>Sample story slot: Covered breeze-block patio with string lights, misting fans, and dedicated group banquettes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-section" id="patio-events" aria-labelledby="bg-events-heading">
+      <div class="container">
+        <div class="bg-reserve-grid">
+          <div>
+            <h2 id="bg-events-heading" class="bg-heading">Group Tables And Fiesta Buyouts</h2>
+            <p class="bg-sub" style="margin-top:14px;">Book birthday patios, watch-party tables, corporate happy hours, or full cantina buyouts directly with our events team. Direct sample line: <a href="tel:+18329050570">832-905-0570</a>.</p>
+          </div>
+          <form class="bg-form" data-preview-form>
+            <div class="bg-field">
+              <label for="bg-name">Host Name</label>
+              <input id="bg-name" name="name" type="text" placeholder="Jordan Smith" required>
+            </div>
+            <div class="bg-field">
+              <label for="bg-date">Event Date And Estimated Headcount</label>
+              <input id="bg-date" name="details" type="text" placeholder="Friday 7:30 PM, 35 Guests On Patio" required>
+            </div>
+            <div>
+              <button class="bg-btn bg-btn--primary" type="submit">Lock In Patio Inquiry</button>
+              <div class="preview-status" role="status" aria-live="polite"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-section bg-section--alt" id="guest-reviews" aria-labelledby="bg-rev-heading">
+      <div class="container">
+        <div class="bg-section-head">
+          <h2 id="bg-rev-heading" class="bg-heading">Verified Guest Shoutouts</h2>
+          <p class="bg-sub">Sample Concept layout: Production builds feed real verified Google reviews here and on the dedicated <a href="/webdesign/reviews/">/reviews/</a> page.</p>
+        </div>
+
+        <div class="bg-reviews-grid">
+          <article class="bg-review-item">
+            <p>"Verified guest review slot highlighting patio energy, house-made margaritas, and fast friendly bar service."</p>
+            <span class="bg-review-meta">Verified Google Review Slot</span>
+          </article>
+          <article class="bg-review-item">
+            <p>"Verified guest review slot highlighting sizzling mesquite fajitas and effortless group party hosting."</p>
+            <span class="bg-review-meta">Verified Google Review Slot</span>
+          </article>
+          <article class="bg-review-item">
+            <p>"Verified guest review slot highlighting late-night mezcal flights and weekend live music on the patio."</p>
+            <span class="bg-review-meta">Verified Guest Feedback Slot</span>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Fuego Cantina And Social</p>
+          <p class="footer-note">Bold High-Contrast Graphic Sample Concept built by Riva Strategies (60% #FBF5E9, 30% #121212, 10% #D6301C).</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Explore</h2>
+          <ul class="footer-links">
+            <li><a href="#patio-schedule">Happy Hour Schedule</a></li>
+            <li><a href="#cantina-menu">Cantina Menu</a></li>
+            <li><a href="#agave-story">Agave Bar</a></li>
+            <li><a href="#patio-events">Patio Events</a></li>
+            <li><a href="/webdesign/hospitality/">All 4 Hospitality Styles</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Pre-Wired Routes</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/reviews/">Verified Reviews Route</a></li>
+            <li><a href="/webdesign/press/">Press Releases Route</a></li>
+            <li><a href="tel:+18329050570">832-905-0570</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+            <li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Sample Hospitality Concept: Bold High-Contrast Graphic (Noindex Preview)</span>
+        <a class="built-by" href="https://rivastrategies.com">
+          <span class="built-by-mark" aria-hidden="true">R</span>
+          <span>Built By Riva Strategies</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="hosp-switcher-bar" aria-label="Hospitality Style Switcher">
+    <a class="hosp-switcher-link hosp-switcher-link--home" href="/webdesign/hospitality/">All 4 Styles</a>
+    <a class="hosp-switcher-link" href="/webdesign/hospitality/dark-editorial/">01 Dark Editorial</a>
+    <a class="hosp-switcher-link" href="/webdesign/hospitality/warm-heritage/">02 Warm Heritage</a>
+    <a class="hosp-switcher-link" href="/webdesign/hospitality/coastal-minimal/">03 Coastal Minimal</a>
+    <a class="hosp-switcher-link" href="/webdesign/hospitality/bold-graphic/" aria-current="page">04 Bold Graphic</a>
+    <a class="hosp-switcher-link" href="/webdesign/">Design Menu</a>
+  </nav>
+
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+    <p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+    </div>
+  </aside>
+
+  <script src="/webdesign/assets/shared.js" defer></script>
+  <script>
+    (() => {
+      const schedules = {
+        happy: {
+          days: "Monday Through Friday",
+          hours: "3:00 PM To 6:30 PM",
+          note: "Sample schedule slot: Patio and bar counter seating with half-off house margarita pitchers and tableside guacamole.",
+          pour: "House Lime And Tajin Margarita",
+          pourDesc: "Blanco agave spirit, fresh-pressed Key lime, orange liqueur, and toasted chili-salt rim over hand-cracked ice.",
+          food: "Smoked Queso And Fire-Charred Salsa",
+          foodDesc: "House nixtamal chips, warm skillet queso topped with chorizo verde, and roasted tomatillo salsa."
+        },
+        music: {
+          days: "Thursday Through Saturday",
+          hours: "7:00 PM To 10:30 PM",
+          note: "Sample schedule slot: Local acoustic trios and vinyl DJ sets under the string-lit terracotta breeze-block patio.",
+          pour: "Smoked Pineapple Mezcalita",
+          pourDesc: "Small-batch Oaxacan espadin mezcal shaken with fire-charred pineapple, lime, and chili salt.",
+          food: "Al Pastor Trompo Platter",
+          foodDesc: "Carved to order with roasted pineapple, heirloom corn tortillas, and three house salsas."
+        },
+        late: {
+          days: "Friday And Saturday",
+          hours: "10:00 PM To Midnight",
+          note: "Sample schedule slot: Late-night agave tasting flights and street taco window for post-dinner crowds.",
+          pour: "Three-Pour Oaxacan Agave Flight",
+          pourDesc: "Curated side-by-side tasting of blanco tequila, reposado, and artisanal mezcal with orange slices and sal de gusano.",
+          food: "Late-Night Carne Asada Street Tacos",
+          foodDesc: "Three mesquite-grilled steak tacos with charred scallions and fiery arbol salsa."
+        },
+        brunch: {
+          days: "Saturday And Sunday",
+          hours: "10:30 AM To 2:30 PM",
+          note: "Sample schedule slot: Sunlit patio brunch featuring chilaquiles, espresso martinis, and citrus spritz carafes.",
+          pour: "Carajillo Espresso Martini",
+          pourDesc: "Fresh pulled espresso shaken briskly with Spanish vanilla-citrus liqueur and reposado tequila.",
+          food: "Chilaquiles Verdes And Short Rib",
+          foodDesc: "Crisp house tortilla chips tossed in roasted tomatillo salsa, braised beef, crema, and fried egg."
+        }
+      };
+
+      const schedTabs = document.querySelectorAll(".schedule-tab");
+      schedTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const key = tab.getAttribute("data-window");
+          const item = schedules[key];
+          if (!item) return;
+          document.getElementById("sched-days").textContent = item.days;
+          document.getElementById("sched-hours").textContent = item.hours;
+          document.getElementById("sched-note").textContent = item.note;
+          document.getElementById("sched-pour").textContent = item.pour;
+          document.getElementById("sched-pour-desc").textContent = item.pourDesc;
+          document.getElementById("sched-food").textContent = item.food;
+          document.getElementById("sched-food-desc").textContent = item.foodDesc;
+          schedTabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+        });
+      });
+
+      const menuTabs = document.querySelectorAll(".menu-tab");
+      const menuCells = document.querySelectorAll(".bg-menu-cell[data-cat]");
+      menuTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const cat = tab.getAttribute("data-menu-cat");
+          menuCells.forEach((cell) => {
+            cell.hidden = cell.getAttribute("data-cat") !== cat;
+          });
+          menuTabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

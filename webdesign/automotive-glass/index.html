@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Automotive, Auto Glass And Detailing Design Menu | Riva Strategies</title>
+  <meta name="description" content="Compare four polar-opposite Automotive, Auto Glass, and Detailing website directions built by Riva Strategies.">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    :root {
+      --bg: #F3F4F6;
+      --ink: #111418;
+      --ink-muted: #464E59;
+      --surface: #FFFFFF;
+      --accent: #E4002B;
+      --accent-ink: #FFFFFF;
+      --line: rgba(17, 20, 24, 0.14);
+      --glass-bg: rgba(243, 244, 246, 0.9);
+      --glass-solid: #111418;
+      --glass-solid-ink: #F3F4F6;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .pk-header {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .pk-header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .pk-brand {
+      font-size: 0.96rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+    }
+    .pk-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 0.875rem;
+    }
+    .pk-nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+    .pk-nav a:hover {
+      color: var(--ink);
+    }
+    .pk-hero {
+      padding: clamp(44px, 6vw, 84px) 0 clamp(32px, 4vw, 52px);
+      border-bottom: 1px solid var(--line);
+    }
+    .pk-title {
+      font-size: clamp(2.25rem, 5.4vw, 4.4rem);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      font-weight: 600;
+      margin: 0 0 22px;
+      max-width: 19ch;
+    }
+    .pk-hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .pk-lead {
+      font-size: clamp(1rem, 1.45vw, 1.15rem);
+      color: var(--ink-muted);
+      margin: 0;
+      max-width: 58ch;
+    }
+    .pk-note {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin: 0;
+      padding-left: 20px;
+      border-left: 1px solid var(--line);
+    }
+    .pk-grid-section {
+      padding: clamp(36px, 5vw, 64px) 0 20px;
+    }
+    .pk-photo-note {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin: 0 0 18px;
+    }
+    .pk-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+    }
+    .style-panel {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .style-thumb {
+      display: block;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #141518;
+    }
+    .style-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .style-panel:hover .style-thumb img {
+      transform: scale(1.025);
+    }
+    .style-body {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 22px;
+      flex: 1;
+    }
+    .style-lane {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+    .style-name {
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin: 0;
+    }
+    .specimen-dark {
+      font-family: "Helvetica Neue", "Inter", Arial, sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    .specimen-swiss {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+    }
+    .specimen-heritage {
+      font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+      font-weight: 600;
+    }
+    .specimen-fleet {
+      font-family: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+    .style-summary {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+    .style-meta {
+      display: grid;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+    .swatch-bar {
+      display: flex;
+      height: 10px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .swatch-60 { flex: 6; }
+    .swatch-30 { flex: 3; }
+    .swatch-10 { flex: 1; }
+    .swatch-caption {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+    .style-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .style-interactive {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .preview-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 10px;
+      background: #111418;
+      color: #FFFFFF;
+      font-size: 0.84rem;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .preview-btn:hover {
+      background: var(--accent);
+    }
+    @media (max-width: 820px) {
+      .pk-hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .pk-note {
+        border-left: none;
+        border-top: 1px solid var(--line);
+        padding-left: 0;
+        padding-top: 14px;
+      }
+      .pk-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .style-body {
+        padding: 14px;
+        gap: 8px;
+      }
+      .style-summary {
+        font-size: 0.82rem;
+      }
+      .swatch-caption {
+        font-size: 0.66rem;
+      }
+      .preview-btn {
+        width: 100%;
+        min-height: 36px;
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Automotive, Auto Glass And Detailing Design Menu",
+    "description": "Four polar-opposite Automotive, Auto Glass, and Detailing website directions built by Riva Strategies.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Riva Strategies",
+      "telephone": "+1-832-905-0570",
+      "url": "https://rivastrategies.com"
+    }
+  }
+  </script>
+</head>
+<body class="has-hosp-switcher">
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <header class="pk-header">
+    <div class="container pk-header-inner">
+      <a class="pk-brand" href="/webdesign/">Riva Strategies Design Menu</a>
+      <nav class="pk-nav" aria-label="Primary Navigation">
+        <a href="/webdesign/">All Verticals</a>
+        <a href="/webdesign/automotive-glass/dark-performance/">Dark Performance</a>
+        <a href="/webdesign/automotive-glass/swiss-optics/">Swiss Optics</a>
+        <a href="/webdesign/automotive-glass/warm-heritage/">Warm Heritage</a>
+        <a href="/webdesign/automotive-glass/bold-fleet/">Bold Fleet</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="pk-hero">
+      <div class="container">
+        <h1 class="pk-title">Automotive, Auto Glass And Detailing</h1>
+        <div class="pk-hero-grid">
+          <p class="pk-lead">Four polar-opposite starter website directions engineered by Riva Strategies for exotic detailing studios, OEM auto glass and ADAS calibration centers, concours restoration shops, and commercial fleet dispatch teams.</p>
+          <p class="pk-note">Each style uses a verified Quanova 60/30/10 palette, a distinct interactive module, zero-bloat static architecture, and full WCAG 2.1 AA plus consent-gated tracking compliance.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pk-grid-section" aria-labelledby="styles-heading">
+      <div class="container">
+        <h2 id="styles-heading" class="sr-only">Four Automotive And Auto Glass Website Directions</h2>
+        <p class="pk-photo-note">Sample Concept Photography: Editorial Automotive Reference Images Shown For Visual Direction Only.</p>
+        <div class="pk-grid">
+          <article class="style-panel">
+            <a class="style-thumb" href="/webdesign/automotive-glass/dark-performance/">
+              <img src="/webdesign/assets/img/automotive-glass/dark-hero.webp" alt="Black sports car inside a low-light exotic detailing studio" width="1280" height="720" fetchpriority="high">
+            </a>
+            <div class="style-body">
+              <p class="style-lane">Exotic Detailing And Ceramic Studio</p>
+              <h3 class="style-name specimen-dark">Dark Performance: Apex Coat Studio</h3>
+              <p class="style-summary">Deep stealth carbon ground with titanium structure and venom green highlights for multi-stage paint correction, PPF, and ceramic coating studios.</p>
+              <div class="style-meta">
+                <div class="swatch-bar" aria-label="Quanova Stealth Edition 60 30 10 palette">
+                  <span class="swatch-60" style="background:#141518"></span>
+                  <span class="swatch-30" style="background:#8A8D93"></span>
+                  <span class="swatch-10" style="background:#3DFF7A"></span>
+                </div>
+                <span class="swatch-caption">Quanova Stealth Edition: #141518 / #8A8D93 / #3DFF7A</span>
+              </div>
+              <div class="style-footer">
+                <span class="style-interactive">Interactive: Paint Correction Wipe</span>
+                <a class="preview-btn" href="/webdesign/automotive-glass/dark-performance/">Open Dark Performance</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="style-panel">
+            <a class="style-thumb" href="/webdesign/automotive-glass/swiss-optics/">
+              <img src="/webdesign/assets/img/automotive-glass/swiss-hero.webp" alt="White modern vehicle parked inside a clean optical calibration garage" width="1280" height="720" fetchpriority="high">
+            </a>
+            <div class="style-body">
+              <p class="style-lane">OEM Auto Glass And ADAS Calibration</p>
+              <h3 class="style-name specimen-swiss">Swiss Optics: Veritas Glass And ADAS</h3>
+              <p class="style-summary">Crisp polar white Swiss grid with glacier blue specification bands and racing red calibration markers for OEM windshield replacement and camera alignment.</p>
+              <div class="style-meta">
+                <div class="swatch-bar" aria-label="Quanova Polar Edition 60 30 10 palette">
+                  <span class="swatch-60" style="background:#FFFFFF"></span>
+                  <span class="swatch-30" style="background:#9CC6E0"></span>
+                  <span class="swatch-10" style="background:#E4002B"></span>
+                </div>
+                <span class="swatch-caption">Quanova Polar Edition: #FFFFFF / #9CC6E0 / #E4002B</span>
+              </div>
+              <div class="style-footer">
+                <span class="style-interactive">Interactive: ADAS Scope Estimator</span>
+                <a class="preview-btn" href="/webdesign/automotive-glass/swiss-optics/">Open Swiss Optics</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="style-panel">
+            <a class="style-thumb" href="/webdesign/automotive-glass/warm-heritage/">
+              <img src="/webdesign/assets/img/automotive-glass/heritage-hero.webp" alt="Classic vintage sports car during an editorial concours drive" width="1280" height="720" loading="lazy">
+            </a>
+            <div class="style-body">
+              <p class="style-lane">Concours Restoration And Coachwork</p>
+              <h3 class="style-name specimen-heritage">Warm Heritage: Vance Coachworks</h3>
+              <p class="style-summary">Desert sand editorial parchment paired with olive drab cloth tones and signal yellow brass accents for collector restorations, vintage glass seals, and trim craft.</p>
+              <div class="style-meta">
+                <div class="swatch-bar" aria-label="Quanova Desert Edition 60 30 10 palette">
+                  <span class="swatch-60" style="background:#D8C3A0"></span>
+                  <span class="swatch-30" style="background:#5B5E3C"></span>
+                  <span class="swatch-10" style="background:#FFD21F"></span>
+                </div>
+                <span class="swatch-caption">Quanova Desert Edition: #D8C3A0 / #5B5E3C / #FFD21F</span>
+              </div>
+              <div class="style-footer">
+                <span class="style-interactive">Interactive: Restoration Showcase Board</span>
+                <a class="preview-btn" href="/webdesign/automotive-glass/warm-heritage/">Open Warm Heritage</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="style-panel">
+            <a class="style-thumb" href="/webdesign/automotive-glass/bold-fleet/">
+              <img src="/webdesign/assets/img/automotive-glass/fleet-hero.webp" alt="Commercial white pickup truck on a Gulf Coast work route" width="1280" height="720" loading="lazy">
+            </a>
+            <div class="style-body">
+              <p class="style-lane">Commercial Fleet Glass And Mobile Dispatch</p>
+              <h3 class="style-name specimen-fleet">Bold Fleet: Gulfway Fleet Glass</h3>
+              <p class="style-summary">High-contrast storm grey and matte black industrial dispatch layout with safety orange priority controls built for rapid mobile windshield units and commercial accounts.</p>
+              <div class="style-meta">
+                <div class="swatch-bar" aria-label="Quanova Storm Edition 60 30 10 palette">
+                  <span class="swatch-60" style="background:#566068"></span>
+                  <span class="swatch-30" style="background:#1C1D20"></span>
+                  <span class="swatch-10" style="background:#FF5F00"></span>
+                </div>
+                <span class="swatch-caption">Quanova Storm Edition: #566068 / #1C1D20 / #FF5F00</span>
+              </div>
+              <div class="style-footer">
+                <span class="style-interactive">Interactive: Mobile Dispatch Switcher</span>
+                <a class="preview-btn" href="/webdesign/automotive-glass/bold-fleet/">Open Bold Fleet</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Riva Strategies</p>
+          <p class="footer-note">Digital marketing and web development firm serving automotive, auto glass, detailing, and commercial fleet operators.</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Automotive Styles</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/automotive-glass/">All 4 Styles</a></li>
+            <li><a href="/webdesign/automotive-glass/dark-performance/">Dark Performance</a></li>
+            <li><a href="/webdesign/automotive-glass/swiss-optics/">Swiss Optics</a></li>
+            <li><a href="/webdesign/automotive-glass/warm-heritage/">Warm Heritage</a></li>
+            <li><a href="/webdesign/automotive-glass/bold-fleet/">Bold Fleet</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Direct Contact</h2>
+          <ul class="footer-links">
+            <li><a href="tel:+18329050570">832-905-0570</a></li>
+            <li><a href="/webdesign/">Back To Design Menu</a></li>
+            <li><a href="https://rivastrategies.com">Riva Strategies</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+            <li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Automotive, Auto Glass And Detailing Design Menu (Noindex Preview)</span>
+        <a class="built-by" href="https://rivastrategies.com">
+          <img src="/webdesign/assets/img/riva-logo-light.webp" alt="Riva Strategies Logo" width="55" height="20" style="height:20px;width:auto;">
+          <span>Built By Riva Strategies</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="hosp-switcher-bar" aria-label="Automotive And Auto Glass Style Switcher">
+    <a class="hosp-switcher-link hosp-switcher-link--home" href="/webdesign/">Back To Design Menu</a>
+    <a class="hosp-switcher-link" href="/webdesign/automotive-glass/" aria-current="page">All 4 Styles</a>
+    <a class="hosp-switcher-link" href="/webdesign/automotive-glass/dark-performance/">Dark Performance</a>
+    <a class="hosp-switcher-link" href="/webdesign/automotive-glass/swiss-optics/">Swiss Optics</a>
+    <a class="hosp-switcher-link" href="/webdesign/automotive-glass/warm-heritage/">Warm Heritage</a>
+    <a class="hosp-switcher-link" href="/webdesign/automotive-glass/bold-fleet/">Bold Fleet</a>
+  </nav>
+
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+    <p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+    </div>
+  </aside>
+
+  <script src="/webdesign/assets/shared.js" defer></script>
+</body>
+</html>

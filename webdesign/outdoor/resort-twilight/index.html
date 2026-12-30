@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Nocturne Pool And Fire | Resort Night Twilight Outdoor Sample By Riva Strategies</title>
+  <meta name="description" content="Resort Night Twilight luxury pool and outdoor fire lounge sample concept in obsidian slate, warm limestone, and fire-amber with interactive Lighting And Water-Feature Mode Switcher.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    :root {
+      --bg: #0F141A;
+      --ink: #E2DACB;
+      --ink-strong: #F5F0E6;
+      --ink-muted: #A9A295;
+      --surface-alt: #171E26;
+      --accent: #E87A24;
+      --accent-ink: #0F141A;
+      --line: rgba(226, 218, 203, 0.18);
+      --glass-bg: rgba(15, 20, 26, 0.86);
+      --glass-solid: #171E26;
+      --glass-solid-ink: #F5F0E6;
+      --font-display: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+    }
+
+    /* Full-Bleed Twilight Hero */
+    .nt-hero {
+      position: relative;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 36px 0 112px;
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .nt-hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+    }
+    .nt-hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 55%;
+      transform: scale(1.02);
+      transition: transform 1.2s ease;
+    }
+    .nt-hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        to top,
+        rgba(15, 20, 26, 0.95) 0%,
+        rgba(15, 20, 26, 0.56) 46%,
+        rgba(15, 20, 26, 0.34) 100%
+      );
+    }
+    .nt-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(226, 218, 203, 0.84);
+    }
+    .nt-title {
+      font-family: var(--font-display);
+      font-size: clamp(3.3rem, 9.8vw, 8.8rem);
+      font-weight: 500;
+      line-height: 0.92;
+      letter-spacing: -0.025em;
+      margin: 0 0 22px;
+      max-width: 12ch;
+      color: var(--ink-strong);
+    }
+    .nt-hero-bottom {
+      display: grid;
+      grid-template-columns: 1.2fr auto;
+      gap: 28px;
+      align-items: end;
+    }
+    .nt-hero-copy {
+      margin: 0;
+      font-size: clamp(1rem, 1.35vw, 1.14rem);
+      color: rgba(245, 240, 230, 0.88);
+      max-width: 48ch;
+      line-height: 1.6;
+    }
+    .nt-hero .dock-btn--ghost {
+      color: var(--ink-strong);
+      border-color: rgba(226, 218, 203, 0.28);
+    }
+    .nt-hero .dock-btn--ghost:hover {
+      border-color: var(--ink-strong);
+    }
+
+    /* Interactive Lighting And Water-Feature Mode Switcher */
+    .mode-section {
+      padding: clamp(56px, 7vw, 108px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-split {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 28px;
+      align-items: end;
+      margin-bottom: 32px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.02;
+      margin: 0;
+      color: var(--ink-strong);
+      text-wrap: balance;
+    }
+    .section-lead {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      line-height: 1.62;
+    }
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .mode-tab {
+      min-height: 42px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .mode-tab[aria-selected="true"] {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+    .mode-stage {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface-alt);
+    }
+    .mode-visual {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #0A0E12;
+    }
+    .mode-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.25s ease;
+    }
+    .mode-details {
+      padding: clamp(24px, 3.2vw, 40px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .mode-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 0 0 8px;
+    }
+    .mode-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 2.8vw, 2.45rem);
+      font-weight: 500;
+      margin: 0 0 12px;
+      color: var(--ink-strong);
+      line-height: 1.08;
+    }
+    .mode-desc {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      line-height: 1.62;
+    }
+    .mode-specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+    .mode-spec-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .mode-spec-val {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-strong);
+    }
+
+    /* Real Twilight Resort Gallery */
+    .gallery-section {
+      padding: clamp(56px, 7vw, 108px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .photo-note {
+      margin: 14px 0 28px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .photo-card {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface-alt);
+    }
+    .photo-frame {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #0A0E12;
+    }
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .photo-card:hover .photo-frame img {
+      transform: scale(1.03);
+    }
+    .photo-cap {
+      padding: 14px 16px 16px;
+      display: grid;
+      gap: 4px;
+    }
+    .photo-tag {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+    .photo-title {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      font-weight: 500;
+      color: var(--ink-strong);
+    }
+
+    /* Evening Craft Pillars */
+    .pillars-section {
+      padding: clamp(56px, 7vw, 96px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+      margin-top: 32px;
+    }
+    .pillar-item {
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+    }
+    .pillar-item h3 {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 500;
+      margin: 0 0 8px;
+      color: var(--ink-strong);
+    }
+    .pillar-item p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    /* Private Evening Consultation */
+    .consult-section {
+      padding: clamp(56px, 7vw, 96px) 0 0;
+    }
+    .consult-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 44px;
+      align-items: start;
+    }
+    .consult-form {
+      display: grid;
+      gap: 14px;
+    }
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+    .field label {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .field input {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      color: var(--ink-strong);
+      font: inherit;
+    }
+    .form-status {
+      margin: 4px 0 0;
+      font-size: 0.84rem;
+      color: var(--accent);
+      min-height: 1.2em;
+    }
+
+    @media (max-width: 960px) {
+      .photo-grid,
+      .pillars-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .mode-stage {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 820px) {
+      .nt-hero-bottom,
+      .section-split,
+      .consult-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .nt-hero-media img,
+      .photo-frame img,
+      .mode-visual img {
+        transition: none;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body class="has-hosp-switcher">
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <main id="main-content">
+    <section class="nt-hero">
+      <div class="nt-hero-media" aria-hidden="true">
+        <img src="/webdesign/assets/img/outdoor/nocturne-hero.webp" width="1200" height="675" alt="Illuminated luxury infinity pool at twilight with glowing spherical lights and warm evening pavilion" fetchpriority="high" decoding="async">
+      </div>
+      <div class="nt-hero-scrim" aria-hidden="true"></div>
+
+      <div class="container nt-meta">
+        <span>Nocturne Pool And Fire | Style 02: Resort Night Twilight</span>
+        <span>Obsidian Slate, Warm Limestone, Fire Amber</span>
+      </div>
+
+      <div class="container">
+        <h1 class="nt-title">Nocturne Pool And Fire</h1>
+        <div class="nt-hero-bottom">
+          <p class="nt-hero-copy">Dramatic evening resort atmosphere built for estate infinity pools, sunken fire lounges, and architectural water lighting that commands attention after sunset.</p>
+          <div class="glass-dock" role="navigation" aria-label="Primary Actions">
+            <a class="dock-btn dock-btn--primary" href="#evening-consult">Request Private Estate Review</a>
+            <a class="dock-btn dock-btn--ghost" href="#lighting-modes">Explore Lighting Modes</a>
+            <a class="dock-btn dock-btn--ghost" href="#twilight-gallery">View Night Gallery</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mode-section" id="lighting-modes" aria-labelledby="modes-heading">
+      <div class="container">
+        <div class="section-split">
+          <h2 id="modes-heading" class="section-title">Lighting And Water-Feature Mode Switcher</h2>
+          <p class="section-lead">Preview how automated low-voltage LED scenes, fire troughs, and spillway hydraulics transform one backyard across four evening settings.</p>
+        </div>
+
+        <div class="mode-tabs" role="tablist" aria-label="Evening Atmosphere Modes">
+          <button type="button" class="mode-tab" role="tab" aria-selected="true" data-mode="blue-hour">Blue Hour Reflection</button>
+          <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="fire-lounge">Fire Bowl Lounge</button>
+          <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="infinity-glow">Night Infinity Glow</button>
+          <button type="button" class="mode-tab" role="tab" aria-selected="false" data-mode="linear-flame">Linear Flame Terrace</button>
+        </div>
+
+        <div class="mode-stage" role="tabpanel" aria-live="polite">
+          <div class="mode-visual">
+            <img id="mode-img" src="/webdesign/assets/img/outdoor/nocturne-1.webp" width="640" height="480" alt="Zero-edge infinity pool reflecting coastal twilight horizon">
+          </div>
+          <div class="mode-details">
+            <div>
+              <p class="mode-kicker" id="mode-kicker">Evening Scene: Dusk Mirror</p>
+              <h3 class="mode-name" id="mode-name">Blue Hour Reflection</h3>
+              <p class="mode-desc" id="mode-desc">Low-turbulence perimeter overflow calms the water surface into a dark mirror while recessed 2700K step markers trace the coping perimeter without glare.</p>
+            </div>
+            <div class="mode-specs">
+              <div>
+                <span class="mode-spec-label">Color Temperature</span>
+                <span class="mode-spec-val" id="mode-kelvin">2700K Warm Architectural</span>
+              </div>
+              <div>
+                <span class="mode-spec-label">Hydraulic Setting</span>
+                <span class="mode-spec-val" id="mode-flow">Whisper Spillway (18 GPM)</span>
+              </div>
+              <div>
+                <span class="mode-spec-label">Fire Features</span>
+                <span class="mode-spec-val" id="mode-fire">Standby Electronic Ignition</span>
+              </div>
+              <div>
+                <span class="mode-spec-label">Control Trigger</span>
+                <span class="mode-spec-val" id="mode-trigger">Astronomical Sunset Timer</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="twilight-gallery" aria-labelledby="twilight-gallery-heading">
+      <div class="container">
+        <div class="section-split">
+          <h2 id="twilight-gallery-heading" class="section-title">Twilight Resort Portfolio</h2>
+          <p class="section-lead">Dark obsidian surfaces let illuminated waterlines, natural gas flame bowls, and warm cedar soffits glow off the screen.</p>
+        </div>
+        <p class="photo-note">Sample concept outdoor photography shown for layout preview. Live outdoor living builds swap in real photography from your own completed projects.</p>
+
+        <div class="photo-grid" aria-label="Twilight Pool And Fire Projects">
+          <figure class="photo-card">
+            <div class="photo-frame">
+              <img src="/webdesign/assets/img/outdoor/nocturne-1.webp" width="640" height="480" loading="lazy" decoding="async" alt="Coastal infinity edge swimming pool mirroring the dusk horizon">
+            </div>
+            <figcaption class="photo-cap">
+              <span class="photo-tag">Vanishing Edge</span>
+              <span class="photo-title">Horizon Infinity Spillway</span>
+            </figcaption>
+          </figure>
+          <figure class="photo-card">
+            <div class="photo-frame">
+              <img src="/webdesign/assets/img/outdoor/nocturne-2.webp" width="640" height="480" loading="lazy" decoding="async" alt="Dark stone outdoor patio centered around a glowing fire pit bowl at dusk">
+            </div>
+            <figcaption class="photo-cap">
+              <span class="photo-tag">Fire Feature</span>
+              <span class="photo-title">Cast Iron Hearth Bowl</span>
+            </figcaption>
+          </figure>
+          <figure class="photo-card">
+            <div class="photo-frame">
+              <img src="/webdesign/assets/img/outdoor/nocturne-3.webp" width="640" height="480" loading="lazy" decoding="async" alt="Nighttime turquoise illuminated infinity pool alongside a warm lit timber resort deck">
+            </div>
+            <figcaption class="photo-cap">
+              <span class="photo-tag">Night Lighting</span>
+              <span class="photo-title">Illuminated Lap Basin</span>
+            </figcaption>
+          </figure>
+          <figure class="photo-card">
+            <div class="photo-frame">
+              <img src="/webdesign/assets/img/outdoor/nocturne-4.webp" width="640" height="480" loading="lazy" decoding="async" alt="Linear modern natural gas fire trough burning brightly in an evening stone surround">
+            </div>
+            <figcaption class="photo-cap">
+              <span class="photo-tag">Gas Automation</span>
+              <span class="photo-title">Linear Stone Fire Trough</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="pillars-section" aria-labelledby="pillars-heading">
+      <div class="container">
+        <h2 id="pillars-heading" class="section-title">Evening Engineering Standards</h2>
+        <div class="pillars-grid">
+          <div class="pillar-item">
+            <h3>Dark-Sky Lighting</h3>
+            <p>Shielded brass uplights and submerged niche fixtures aimed strictly at stone textures and water basins.</p>
+          </div>
+          <div class="pillar-item">
+            <h3>Automated Fire Ignition</h3>
+            <p>CSA-certified electronic gas burners with wind-sensor relight tied directly into your pool automation app.</p>
+          </div>
+          <div class="pillar-item">
+            <h3>Acoustic Water Control</h3>
+            <p>Variable-speed pumps tuned to shift from lively daytime sheer descents to calm mirror reflections at dusk.</p>
+          </div>
+          <div class="pillar-item">
+            <h3>Thermal Spa Integration</h3>
+            <p>Dedicated high-efficiency heaters bringing raised perimeter-overflow spas to soaking temperature on demand.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="consult-section" id="evening-consult" aria-labelledby="nt-consult-heading">
+      <div class="container consult-grid">
+        <div>
+          <h2 id="nt-consult-heading" class="section-title">Commission An Estate Lighting And Pool Study</h2>
+          <p class="section-lead" style="margin-top: 14px;">Book a private twilight walkthrough to map sightlines from your main living room, patio elevation, and gas line routing.</p>
+        </div>
+        <form class="consult-form" data-demo-form>
+          <div class="field">
+            <label for="nt-name">Your Name</label>
+            <input id="nt-name" name="name" type="text" autocomplete="name" required placeholder="Jordan Smith">
+          </div>
+          <div class="field">
+            <label for="nt-city">Estate Location</label>
+            <input id="nt-city" name="city" type="text" required placeholder="Kemah, TX">
+          </div>
+          <div class="field">
+            <label for="nt-scope">Desired Features</label>
+            <input id="nt-scope" name="scope" type="text" required placeholder="Infinity Pool, Sunken Fire Pit, Architectural Lighting">
+          </div>
+          <button type="submit" class="dock-btn dock-btn--primary" style="justify-self: start;">Request Evening Study</button>
+          <p class="form-status" data-form-status aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Nocturne Pool And Fire</p>
+          <p class="footer-note">Sample Concept Preview (Style 02: Resort Night Twilight). All copy and specifications are illustrative until replaced with client-verified project details.</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Outdoor Living Styles</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/outdoor/architectural-mist/">01 Architectural Mist</a></li>
+            <li><a href="/webdesign/outdoor/resort-twilight/">02 Resort Night Twilight</a></li>
+            <li><a href="/webdesign/outdoor/mediterranean-villa/">03 Mediterranean Villa</a></li>
+            <li><a href="/webdesign/outdoor/coastal-marine/">04 Coastal Marine Modern</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Navigation</h2>
+          <ul class="footer-links">
+            <li><a href="#lighting-modes">Lighting Modes</a></li>
+            <li><a href="#twilight-gallery">Twilight Portfolio</a></li>
+            <li><a href="#evening-consult">Request Study</a></li>
+            <li><a href="/webdesign/outdoor/">All 4 Outdoor Styles</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+            <li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Nocturne Pool And Fire (Sample Concept Preview)</span>
+        <a class="built-by" href="https://rivastrategies.com">
+          <span class="built-by-mark" aria-hidden="true">R</span>
+          <span>Built By Riva Strategies</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="hosp-switcher-bar" aria-label="Outdoor Living Style Switcher">
+    <a class="hosp-switcher-link hosp-switcher-link--home" href="/webdesign/outdoor/">All 4 Styles</a>
+    <a class="hosp-switcher-link" href="/webdesign/outdoor/architectural-mist/">01 Architectural Mist</a>
+    <a class="hosp-switcher-link" href="/webdesign/outdoor/resort-twilight/" aria-current="page">02 Resort Twilight</a>
+    <a class="hosp-switcher-link" href="/webdesign/outdoor/mediterranean-villa/">03 Mediterranean Villa</a>
+    <a class="hosp-switcher-link" href="/webdesign/outdoor/coastal-marine/">04 Coastal Marine</a>
+    <a class="hosp-switcher-link" href="/webdesign/">Back To Design Menu</a>
+  </nav>
+
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+    <p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+    </div>
+  </aside>
+
+  <script src="/webdesign/assets/shared.js" defer></script>
+  <script>
+    (function () {
+      var modes = {
+        "blue-hour": {
+          img: "/assets/img/outdoor/nocturne-1.webp",
+          alt: "Zero-edge infinity pool reflecting coastal twilight horizon",
+          kicker: "Evening Scene: Dusk Mirror",
+          name: "Blue Hour Reflection",
+          desc: "Low-turbulence perimeter overflow calms the water surface into a dark mirror while recessed 2700K step markers trace the coping perimeter without glare.",
+          kelvin: "2700K Warm Architectural",
+          flow: "Whisper Spillway (18 GPM)",
+          fire: "Standby Electronic Ignition",
+          trigger: "Astronomical Sunset Timer"
+        },
+        "fire-lounge": {
+          img: "/assets/img/outdoor/nocturne-2.webp",
+          alt: "Dark stone outdoor patio centered around a glowing fire pit bowl at dusk",
+          kicker: "Evening Scene: Fireside Gathering",
+          name: "Fire Bowl Lounge",
+          desc: "Natural gas hearth bowls ignite across the sunken stone patio while surrounding path fixtures dim to 30% so open flame becomes the primary light source.",
+          kelvin: "2200K Candlelight Dim",
+          flow: "Calm Circulation (24 GPM)",
+          fire: "Active 65,000 BTU Hearth",
+          trigger: "One-Tap Wall Keypad"
+        },
+        "infinity-glow": {
+          img: "/assets/img/outdoor/nocturne-3.webp",
+          alt: "Nighttime turquoise illuminated infinity pool alongside a warm lit timber resort deck",
+          kicker: "Evening Scene: Late Swim",
+          name: "Night Infinity Glow",
+          desc: "Submerged micro-niche LEDs saturate the dark pebble finish in deep cyan while warm timber soffit downlights anchor the adjacent dining deck.",
+          kelvin: "Cyan Basin + 3000K Deck",
+          flow: "Full Vanishing Edge (42 GPM)",
+          fire: "Perimeter Bowls Low",
+          trigger: "Mobile App Scene Preset"
+        },
+        "linear-flame": {
+          img: "/assets/img/outdoor/nocturne-4.webp",
+          alt: "Linear modern natural gas fire trough burning brightly in an evening stone surround",
+          kicker: "Evening Scene: Entertaining",
+          name: "Linear Flame Terrace",
+          desc: "A 72-inch stainless ribbon burner cuts across honed basalt coping beside the spa weir, pairing crisp flame geometry with warm indirect wall washes.",
+          kelvin: "2400K Amber Wash",
+          flow: "Spa Spillway Active (36 GPM)",
+          fire: "Linear 90,000 BTU Ribbon",
+          trigger: "Voice Or Keypad Scene"
+        }
+      };
+
+      var tabs = document.querySelectorAll(".mode-tab");
+      var imgEl = document.getElementById("mode-img");
+      var kickerEl = document.getElementById("mode-kicker");
+      var nameEl = document.getElementById("mode-name");
+      var descEl = document.getElementById("mode-desc");
+      var kelvinEl = document.getElementById("mode-kelvin");
+      var flowEl = document.getElementById("mode-flow");
+      var fireEl = document.getElementById("mode-fire");
+      var triggerEl = document.getElementById("mode-trigger");
+
+      tabs.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-mode");
+          var m = modes[key];
+          if (!m) return;
+          tabs.forEach(function (t) {
+            t.setAttribute("aria-selected", t === btn ? "true" : "false");
+          });
+          imgEl.src = m.img;
+          imgEl.alt = m.alt;
+          kickerEl.textContent = m.kicker;
+          nameEl.textContent = m.name;
+          descEl.textContent = m.desc;
+          kelvinEl.textContent = m.kelvin;
+          flowEl.textContent = m.flow;
+          fireEl.textContent = m.fire;
+          triggerEl.textContent = m.trigger;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

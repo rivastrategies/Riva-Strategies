@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Outdoor Living Design Menu | Four Distinct Pool And Marine Website Styles By Riva Strategies</title>
+  <meta name="description" content="Compare four distinct pool, marine, and outdoor living website design directions side by side: Architectural Mist, Resort Night Twilight, Mediterranean Villa, and Coastal Marine Modern.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Playfair+Display:wght@500;600&family=Space+Grotesk:wght@500;600&display=swap">
+  <link rel="stylesheet" href="/webdesign/assets/shared.css">
+  <style>
+    :root {
+      --bg: #F6F7F5;
+      --ink: #14181C;
+      --ink-strong: #0B0E11;
+      --ink-muted: #525B64;
+      --surface-alt: #ECEEEB;
+      --accent: #FF5A1F;
+      --accent-ink: #111316;
+      --line: rgba(20, 24, 28, 0.14);
+      --glass-bg: rgba(246, 247, 245, 0.9);
+      --glass-solid: #ECEEEB;
+      --glass-solid-ink: #14181C;
+    }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .pk-header {
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+    }
+    .pk-header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .pk-brand {
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--ink-strong);
+    }
+    .pk-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.875rem;
+    }
+    .pk-nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+    }
+    .pk-nav a:hover {
+      color: var(--ink-strong);
+    }
+
+    .pk-hero {
+      padding: clamp(48px, 7vw, 92px) 0 clamp(36px, 5vw, 56px);
+      border-bottom: 1px solid var(--line);
+    }
+    .pk-title {
+      font-size: clamp(2.6rem, 6.8vw, 5.6rem);
+      font-weight: 500;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      margin: 0 0 22px;
+      color: var(--ink-strong);
+      text-wrap: balance;
+    }
+    .pk-hero-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 32px;
+      align-items: end;
+    }
+    .pk-lead {
+      margin: 0;
+      font-size: clamp(1rem, 1.3vw, 1.15rem);
+      color: var(--ink-muted);
+      max-width: 58ch;
+      line-height: 1.6;
+    }
+    .pk-note {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      border-left: 1px solid var(--line);
+      padding-left: 18px;
+    }
+
+    /* 4-Style Grid */
+    .pk-grid-section {
+      padding: clamp(40px, 6vw, 72px) 0 0;
+    }
+    .pk-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(24px, 3vw, 36px);
+    }
+    .style-panel {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #FFFFFF;
+    }
+    .style-thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #14181C;
+      border-bottom: 1px solid var(--line);
+    }
+    .style-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .style-panel:hover .style-thumb img {
+      transform: scale(1.03);
+    }
+    .style-body {
+      padding: 24px 26px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+    .style-lane {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin: 0 0 6px;
+    }
+    .style-specimen {
+      margin: 0;
+      line-height: 1.04;
+      color: var(--ink-strong);
+    }
+    .specimen-mist {
+      font-family: "Inter", system-ui, sans-serif;
+      font-size: 1.82rem;
+      font-weight: 500;
+      letter-spacing: -0.04em;
+    }
+    .specimen-twilight {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 2.12rem;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+    }
+    .specimen-villa {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.92rem;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+    .specimen-marine {
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: 1.82rem;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+    }
+    .style-summary {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+    .style-meta {
+      display: grid;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 0.84rem;
+    }
+    .swatch-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .swatch-60 { width: 60%; }
+    .swatch-30 { width: 30%; }
+    .swatch-10 { width: 10%; }
+    .swatch-caption {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+    .style-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .style-interactive {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+    .preview-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 20px;
+      border-radius: 10px;
+      background: var(--ink-strong);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .preview-btn:hover {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    @media (max-width: 920px) {
+      .pk-hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .pk-note {
+        border-left: none;
+        border-top: 1px solid var(--line);
+        padding-left: 0;
+        padding-top: 14px;
+      }
+    }
+    @media (max-width: 720px) {
+      .pk-grid {
+        grid-template-columns: 1fr;
+      }
+      .pk-header-inner {
+        flex-wrap: wrap;
+      }
+      .pk-nav {
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .style-panel:hover .style-thumb img {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip To Main Content</a>
+
+  <header class="pk-header">
+    <div class="container pk-header-inner">
+      <a class="pk-brand" href="/webdesign/">Riva Strategies Design Menu</a>
+      <nav class="pk-nav" aria-label="Vertical Navigation">
+        <a href="/webdesign/">All Verticals</a>
+        <a href="/webdesign/hospitality/">Hospitality</a>
+        <a href="/webdesign/contractor/">Contractor</a>
+        <a href="/webdesign/b2b-firm/">B2B Firm</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="pk-hero">
+      <div class="container">
+        <h1 class="pk-title">Outdoor Living Styles</h1>
+        <div class="pk-hero-grid">
+          <p class="pk-lead">Four polar-opposite pool, marine, and outdoor living website directions built as complete multi-section templates. Open any style to preview its typography, 60/30/10 palette, photography framing, and interactive showcase, then flip between all four with the bottom switcher bar.</p>
+          <p class="pk-note">Each preview ships with full WCAG 2.1 AA landmarks, consent-gated tracking baseline, and mobile-first layout structure. Choose the lane that fits the brand before custom buildout begins.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pk-grid-section" aria-label="Four Outdoor Living Website Styles">
+      <div class="container">
+        <div class="pk-grid">
+          <article class="style-panel">
+            <a class="style-thumb" href="/webdesign/outdoor/architectural-mist/" aria-label="Preview Architectural Mist Full Site">
+              <img src="/webdesign/assets/img/outdoor/clearwater-hero.webp" width="1200" height="675" alt="Sunlit modern architectural gunite swimming pool beside a clean contemporary residence and shaded patio" fetchpriority="high" decoding="async">
+            </a>
+            <div class="style-body">
+              <div>
+                <p class="style-lane">Style 01: Architectural Mist</p>
+                <h2 class="style-specimen specimen-mist">Clearwater Architectural Pools</h2>
+              </div>
+              <p class="style-summary">Cool glacier mist canvas, deep fjord ink, tight geometric sans typography, and focused amber consultation triggers. Built for modern custom pool builders, architectural cabanas, and design-build backyard firms.</p>
+              <div class="style-meta">
+                <div class="swatch-bar" aria-label="Architectural Mist 60 30 10 Palette">
+                  <span class="swatch-60" style="background:#DCEEEF"></span>
+                  <span class="swatch-30" style="background:#1F2E3D"></span>
+                  <span class="swatch-10" style="background:#FFB020"></span>
+                </div>
+                <div class="swatch-caption">Type: Inter + JetBrains Mono | 60% #DCEEEF, 30% #1F2E3D, 10% #FFB020</div>
+              </div>
+              <div class="style-footer">
+                <span class="style-interactive">Interactive: Pool Blueprint To Actual Wipe</span>
+                <a class="preview-btn" href="/webdesign/outdoor/architectural-mist/">Preview Full Site</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="style-panel">
+            <a class="style-thumb" href="/webdesign/outdoor/resort-twilight/" aria-label="Preview Resort Night Twilight Full Site">
+              <img src="/webdesign/assets/img/outdoor/nocturne-hero.webp" width="1200" height="675" alt="Illuminated luxury infinity pool at twilight with glowing spherical lights and warm evening pavilion" fetchpriority="high" decoding="async">
+            </a>
+            <div class="style-body">
+              <div>
+                <p class="style-lane">Style 02: Resort Night Twilight</p>
+                <h2 class="style-specimen specimen-twilight">Nocturne Pool And Fire</h2>
+              </div>
+              <p class="style-summary">Deep obsidian evening canvas, warm limestone typography, refined editorial serif headlines, and glowing fire-amber accents. Made for estate infinity pools, fire-and-water lounges, and architectural landscape lighting specialists.</p>
+              <div class="style-meta">
+                <div class="swatch-bar" aria-label="Resort Night Twilight 60 30 10 Palette">
+                  <span class="swatch-60" style="background:#0F141A"></span>
+                  <span class="swatch-30" style="background:#E2DACB"></span>
+                  <span class="swatch-10" style="background:#E87A24"></span>
+                </div>
+                <div class="swatch-caption">Type: Cormorant Garamond + Plus Jakarta Sans | 60% #0F141A, 30% #E2DACB, 10% #E87A24</div>
+              </div>
+              <div class="style-footer">
+                <span class="style-interactive">Interactive: Lighting And Water Mode Switcher</span>
+                <a class="preview-btn" href="/webdesign/outdoor/resort-twilight/">Preview Full Site</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="style-panel">
+            <a class="style-thumb" href="/webdesign/outdoor/mediterranean-villa/" aria-label="Preview Mediterranean Villa Full Site">
+              <img src="/webdesign/assets/img/outdoor/solara-hero.webp" width="1200" height="675" alt="Sunlit Mediterranean stone villa and warm travertine pool terrace under a golden evening sky" decoding="async">
+            </a>
+            <div class="style-body">
+              <div>
+                <p class="style-lane">Style 03: Mediterranean Villa</p>
+                <h2 class="style-specimen specimen-villa">Solara Outdoor Living</h2>
+              </div>
+              <p class="style-summary">Warm travertine cream surfaces, deep olive-charcoal text, classic editorial display serifs, and sunbaked terracotta CTAs. Crafted for stone courtyards, cedar pergolas, outdoor kitchens, and estate landscape architecture.</p>
+              <div class="style-meta">
+                <div class="swatch-bar" aria-label="Mediterranean Villa 60 30 10 Palette">
+                  <span class="swatch-60" style="background:#F8F3EA"></span>
+                  <span class="swatch-30" style="background:#252A24"></span>
+                  <span class="swatch-10" style="background:#C45735"></span>
+                </div>
+                <div class="swatch-caption">Type: Playfair Display + DM Sans | 60% #F8F3EA, 30% #252A24, 10% #C45735</div>
+              </div>
+              <div class="style-footer">
+                <span class="style-interactive">Interactive: Kitchen And Pavilion Spec Explorer</span>
+                <a class="preview-btn" href="/webdesign/outdoor/mediterranean-villa/">Preview Full Site</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="style-panel">
+            <a class="style-thumb" href="/webdesign/outdoor/coastal-marine/" aria-label="Preview Coastal Marine Modern Full Site">
+              <img src="/webdesign/assets/img/outdoor/baycrest-hero.webp" width="1200" height="675" alt="Crisp sunlit wooden boat pier extending into calm coastal water with boats moored along the slip" decoding="async">
+            </a>
+            <div class="style-body">
+              <div>
+                <p class="style-lane">Style 04: Coastal Marine Modern</p>
+                <h2 class="style-specimen specimen-marine">Baycrest Docks And Marine</h2>
+              </div>
+              <p class="style-summary">Bright sunlit white gallery grid, deep marine navy structure, crisp architectural sans type, and ocean teal controls. Engineered for custom boat docks, boathouses, bulkheads, and waterfront decking contractors.</p>
+              <div class="style-meta">
+                <div class="swatch-bar" aria-label="Coastal Marine Modern 60 30 10 Palette">
+                  <span class="swatch-60" style="background:#FAFDFE"></span>
+                  <span class="swatch-30" style="background:#102A43"></span>
+                  <span class="swatch-10" style="background:#0D9488"></span>
+                </div>
+                <div class="swatch-caption">Type: Space Grotesk + Inter | 60% #FAFDFE, 30% #102A43, 10% #0D9488</div>
+              </div>
+              <div class="style-footer">
+                <span class="style-interactive">Interactive: Waterfront Material Selector</span>
+                <a class="preview-btn" href="/webdesign/outdoor/coastal-marine/">Preview Full Site</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Riva Strategies Outdoor Living Menu</p>
+          <p class="footer-note">Internal design selection showcase for pool builders, marine contractors, and outdoor living firms. All four styles ship with Riva compliance and performance baselines.</p>
+        </div>
+        <div>
+          <h2 class="footer-heading">Outdoor Living Styles</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/outdoor/architectural-mist/">01 Architectural Mist</a></li>
+            <li><a href="/webdesign/outdoor/resort-twilight/">02 Resort Night Twilight</a></li>
+            <li><a href="/webdesign/outdoor/mediterranean-villa/">03 Mediterranean Villa</a></li>
+            <li><a href="/webdesign/outdoor/coastal-marine/">04 Coastal Marine Modern</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Other Verticals</h2>
+          <ul class="footer-links">
+            <li><a href="/webdesign/hospitality/">Hospitality And Dining</a></li>
+            <li><a href="/webdesign/contractor/">Contractor And Trades</a></li>
+            <li><a href="/webdesign/b2b-firm/">B2B Industrial</a></li>
+            <li><a href="/webdesign/">Back To Design Menu</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Compliance</h2>
+          <ul class="footer-links">
+            <li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+            <li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+            <li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Riva Strategies Outdoor Living Design Menu (Noindex Preview)</span>
+        <a class="built-by" href="https://rivastrategies.com">
+          <span class="built-by-mark" aria-hidden="true">R</span>
+          <span>Built By Riva Strategies</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+    <p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+      <button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+    </div>
+  </aside>
+
+  <script src="/webdesign/assets/shared.js" defer></script>
+</body>
+</html>
