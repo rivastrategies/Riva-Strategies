@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Straight Razor | Lantern And Blade | Riva Design Menu</title>
+<meta name="description" content="Straight Razor is a fictional barbershop website concept with a barber price list and an appointment time picker.">
+<link rel="stylesheet" href="/webdesign/assets/shared.css">
+<link rel="preload" as="image" href="/webdesign/assets/img/salon-boutique/barber-hero.webp">
+<link rel="preload" as="font" type="font/woff" href="/webdesign/assets/fonts/salon-boutique/straight-razor.woff" crossorigin>
+<style>
+/* Quanova Group 2 Forest Edition: 60% Forest Night #1E322F | 30% Champagne Gold #D6BF8A | 10% Flamingo Pink #FF6FA0 (quanova-color-palettes-2026-12-23.md) */
+@font-face { font-family:'Alfa Slab One'; src:url('/webdesign/assets/fonts/salon-boutique/straight-razor.woff') format('woff'); font-display:swap; font-weight:400; }
+:root {
+ --bg:#1E322F; --ink:#D6BF8A; --accent:#FF6FA0; --accent-ink:#1E322F;
+ --surface:color-mix(in srgb,#1E322F 88%,#D6BF8A 12%);
+ --surface-alt:color-mix(in srgb,#1E322F 80%,#D6BF8A 20%);
+ --line:color-mix(in srgb,#D6BF8A 38%,transparent);
+ --glass-bg:color-mix(in srgb,#1E322F 96%,transparent);
+ --glass-solid:#1E322F; --glass-solid-ink:#D6BF8A;
+ --display:'Alfa Slab One', 'Arial Black', serif; --radius:0px;
+}
+
+html,body{background:var(--bg);color:var(--ink);}
+body{font-family:Arial,"Helvetica Neue",Helvetica,sans-serif;}
+h1,h2,h3,p{margin-top:0;}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.02;letter-spacing:-.015em;margin-bottom:20px;text-wrap:balance;}
+h2{font-size:clamp(2rem,4.2vw,3.6rem);}
+h3{font-size:1.5rem;line-height:1.12;margin-bottom:10px;}
+a{text-underline-offset:3px;}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--bg);}
+.inv :focus-visible,.inv:focus-visible{outline-color:var(--bg);box-shadow:0 0 0 3px var(--ink);}
+.site-header{position:relative;z-index:10;}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px;}
+.brand{font-family:var(--display);font-size:1.55rem;font-weight:700;text-decoration:none;line-height:1.05;}
+.nav{display:flex;align-items:center;gap:26px;font-size:.9rem;}
+.nav a{text-decoration:none;padding:8px 0;}
+.nav a:hover{text-decoration:underline;}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;background:var(--accent);color:var(--accent-ink);border:2px solid var(--accent);border-radius:var(--radius);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;text-align:center;transition:filter .15s;}
+.btn:hover{filter:brightness(.94);}
+.text-link{font-weight:600;text-underline-offset:5px;}
+.lead{font-size:clamp(1rem,1.35vw,1.18rem);line-height:1.55;max-width:48ch;margin-bottom:24px;}
+.section{padding:clamp(48px,6vw,88px) 0;}
+.inv{background:var(--ink);color:var(--bg);}
+.intro{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:end;margin-bottom:36px;}
+.intro h2,.intro p{margin-bottom:0;}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;}
+.photo-note{font-size:.8rem;opacity:.9;margin:0 0 18px;background:transparent;white-space:nowrap;}
+.gallery figure{margin:0;}
+.gallery img,.service-img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radius);}
+.gallery figcaption{padding-top:10px;font-size:.88rem;}
+.service p{margin-bottom:0;}
+.service-img{margin-bottom:16px;}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start;}
+.process{list-style:none;padding:0;margin:0;counter-reset:none;}
+.process li{display:grid;grid-template-columns:minmax(120px,.7fr) 1.3fr;gap:24px;padding:22px 0;border-top:1px solid currentColor;}
+.process li:last-child{border-bottom:1px solid currentColor;}
+.process h3,.process p{margin:0;}
+details{border-top:1px solid var(--line);padding:18px 0;}
+details:last-child{border-bottom:1px solid var(--line);}
+summary{cursor:pointer;font-weight:700;font-size:1.05rem;}
+details p{margin:12px 0 0;max-width:65ch;}
+.fields{display:grid;gap:22px;}
+.field{display:grid;gap:8px;min-width:0;}
+.field label,.field-label{font-weight:700;font-size:.93rem;}
+.range-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;}
+.range-head output{font-family:var(--display);font-size:1.4rem;font-weight:700;}
+input,select,textarea{font:inherit;color:inherit;width:100%;min-width:0;}
+input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{min-height:46px;padding:11px 12px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-radius:var(--radius);}
+input[type=range]{accent-color:var(--ink);min-height:30px;margin:0;cursor:pointer;}
+select option{background:var(--bg);color:var(--ink);}
+.result{background:var(--ink);color:var(--bg);padding:clamp(24px,3vw,40px);border-radius:var(--radius);align-self:stretch;display:flex;flex-direction:column;justify-content:center;}
+.big{font-family:var(--display);font-size:clamp(3rem,6vw,5rem);line-height:1;margin:0 0 8px;font-weight:700;}
+.dl{margin:20px 0;display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.dl dt{font-size:.85rem;}
+.dl dd{margin:3px 0 0;font-size:1.25rem;font-weight:700;}
+.fine{font-size:.82rem;line-height:1.5;margin:16px 0 0;}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.choices.check4{grid-template-columns:repeat(2,minmax(0,1fr));}
+.choice{display:flex;gap:10px;align-items:center;min-height:50px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--radius);cursor:pointer;font-size:.92rem;}
+.choice input{width:18px;height:18px;flex:0 0 18px;accent-color:var(--ink);margin:0;}
+.choice:has(:checked){border-color:var(--ink);background:var(--surface);}
+fieldset{border:0;padding:0;margin:0;min-width:0;}
+legend{font-weight:700;font-size:.93rem;margin-bottom:10px;padding:0;}
+.result ul{padding-left:20px;margin:12px 0;}
+.result li{margin:6px 0;}
+.result a{color:inherit;}
+.contact-form{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.contact-form .wide{grid-column:1/-1;}
+.contact-form .btn{justify-self:start;}
+.preview-status{margin:0;}
+.site-footer{margin-top:0;background:var(--bg);color:var(--ink);border-top:1px solid var(--line);}
+.footer-note,.footer-heading,.footer-links a,.footer-bottom{opacity:1;}
+.footer-bottom .built-by{min-height:32px;}
+.hosp-switcher-bar{background:var(--bg);color:var(--ink);border-color:var(--line);}
+.hosp-switcher-bar .hosp-switcher-link{color:var(--ink);}
+.hosp-switcher-bar .hosp-switcher-link[aria-current="page"]{background:var(--ink);color:var(--bg);}
+.hosp-switcher-link--home{opacity:1;}
+.has-hosp-switcher{padding-bottom:calc(var(--switch-h,64px) + 28px);}
+.has-hosp-switcher .cookie-banner{bottom:calc(var(--switch-h,52px) + 26px);}
+.cookie-btn{border-color:currentColor;}
+section[id]{scroll-margin-top:16px;}
+[hidden]{display:none!important;}
+body .hosp-switcher-bar{background:var(--bg);border:1px solid var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.22);}
+body .cookie-banner{background:var(--glass-solid);color:var(--glass-solid-ink);border:1px solid color-mix(in srgb,var(--glass-solid-ink) 55%,var(--glass-solid));}
+body #cookie-banner :focus-visible{outline-color:var(--glass-solid-ink);box-shadow:none;}
+@media(max-width:1000px){
+ .intro{grid-template-columns:1.4fr 1fr;gap:24px;}
+ .grid4{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .header-inner{min-height:0;padding-block:14px;flex-wrap:wrap;gap:6px 20px;}
+ .nav{gap:18px;font-size:.86rem;}
+}
+@media(max-width:900px){
+ .hosp-switcher-bar{width:calc(100% - 16px);max-width:none;bottom:8px;border-radius:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:5px;overflow:visible;}
+ .hosp-switcher-bar .hosp-switcher-link{padding:3px 2px;min-height:32px;white-space:normal;text-align:center;line-height:1.1;font-size:.74rem;}
+ .hosp-switcher-bar .hosp-switcher-link--home{grid-column:span 2;border-radius:var(--radius-pill);border-right:0;text-transform:none;letter-spacing:0;font-family:inherit;}
+ .hosp-switcher-bar .switch-all{grid-column:span 2;}
+ .has-hosp-switcher .cookie-banner{bottom:calc(var(--switch-h,82px) + 18px);left:8px;right:8px;max-width:none;padding:8px 10px;border-radius:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;}
+ .cookie-banner p{font-size:.72rem;line-height:1.3;opacity:1;}
+ .cookie-actions{gap:4px;}
+ .cookie-btn{padding:0 8px;min-height:36px;font-size:.75rem;border-radius:7px;}
+}
+@media(max-width:700px){
+ :root{--gutter:16px;}
+ .header-inner{padding-block:10px 4px;gap:0;}
+ .brand{font-size:1.25rem;}
+ .nav{width:100%;justify-content:space-between;gap:6px;font-size:.76rem;}.nav a{white-space:nowrap;}
+ .intro,.split{grid-template-columns:1fr;gap:20px;}
+ .grid4{gap:22px 12px;}
+ .service h3{font-size:1.2rem;}
+ .service p,.gallery figcaption{font-size:.84rem;line-height:1.45;}
+ .process li{grid-template-columns:1fr 1fr;gap:12px;padding:18px 0;}
+ .process h3{font-size:1.2rem;}
+ .process p{font-size:.88rem;}
+ .footer-grid{grid-template-columns:1fr 1fr;gap:24px 16px;}
+ .photo-note{white-space:nowrap;font-size:.7rem;}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important;}
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+}
+
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 24px;}
+.toggle{font:inherit;font-weight:700;min-height:48px;padding:10px 12px;border:1px solid currentColor;background:transparent;color:inherit;border-radius:var(--radius);cursor:pointer;}
+.toggle[aria-selected=true],.toggle[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);}
+.inv .toggle[aria-selected=true],.inv .toggle[aria-pressed=true]{background:var(--bg);color:var(--ink);border-color:var(--bg);}
+.inv input[type=range],.inv input[type=checkbox],.inv input[type=radio]{accent-color:var(--bg);}
+.inv .choice{border-color:color-mix(in srgb,var(--bg) 40%,transparent);}
+.inv .choice:has(:checked){border-color:var(--bg);background:color-mix(in srgb,var(--ink) 88%,var(--bg) 12%);}
+.review-grid,.classes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;}
+.review-item{border-top:1px solid var(--line);padding-top:20px;margin:0;}
+.review-item p{margin:0;}
+.review-item .review-label{font-size:.82rem;font-weight:700;margin-top:16px;}
+.class-item{border-top:1px solid currentColor;padding-top:20px;min-width:0;}
+.class-meta{font-size:.9rem;font-weight:700;}
+.class-item p:last-child{margin-bottom:0;}
+.hero-photo{overflow:hidden;min-width:0;}
+.hero-photo img{width:100%;height:100%;object-fit:cover;}
+.sample-label{font-size:.8rem;line-height:1.4;margin:14px 0 0;}
+.result.result-light{background:var(--bg);color:var(--ink);}
+@media(max-width:1000px){
+ .review-grid,.classes{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .tabs{grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+@media(max-width:700px){
+ .intro{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;}
+ .intro p{font-size:.88rem;line-height:1.5;}
+ .photo-note{font-size:3.1vw;white-space:nowrap;background:transparent;}
+ .review-grid,.classes{gap:22px 12px;}
+ .class-item h3{font-size:1.2rem;}
+ .class-item p,.review-item p{font-size:.85rem;line-height:1.45;}
+ .choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+ .choice{padding:8px;font-size:.82rem;}
+}
+
+body{overflow-wrap:break-word;}
+.site-footer{margin-top:0;}
+.menu-list{margin:0;padding:0;list-style:none;}
+.menu-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:22px 0;border-bottom:1px solid color-mix(in srgb,currentColor 35%,transparent);}
+.menu-list li:first-child{border-top:1px solid color-mix(in srgb,currentColor 35%,transparent);}
+.menu-list h3{margin:0;}
+.menu-list p{margin:0;}
+.menu-list .price{font-family:var(--display);font-size:1.35rem;white-space:nowrap;}
+.menu-list .menu-desc{grid-column:1/-1;}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px);}
+.pair .menu-list:nth-child(2) li:first-child{border-top-color:color-mix(in srgb,currentColor 35%,transparent);}
+.result .btn{align-self:flex-start;margin-top:8px;}
+.result p{margin-bottom:0;}
+.result h3{margin-bottom:12px;}
+.inv details,.inv .class-item{border-color:color-mix(in srgb,var(--bg) 45%,transparent);}
+.btn + .sample-label{margin-top:14px;}
+noscript p{padding:12px;border:1px solid currentColor;}
+.tabs4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
+.tabs2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.toggle{padding:10px 8px;}
+.toggle:disabled{cursor:not-allowed;text-decoration:line-through;opacity:.72;}
+.gallery img{transition:transform .35s ease;}
+@media(hover:hover){.gallery figure:hover img{transform:scale(1.025);}}
+.gallery figure{overflow:hidden;}
+.inv .result{background:var(--bg);color:var(--ink);}
+.inv .result :focus-visible{outline-color:var(--ink);box-shadow:0 0 0 3px var(--bg);}
+h1,h2,h3{overflow-wrap:normal;}
+@media(max-width:700px){
+ .pair{gap:0 12px;}
+ .menu-list li{grid-template-columns:1fr;padding:16px 0;align-content:start;}
+ .menu-list h3{font-size:1.18rem;}
+ .menu-list .price{font-size:1.12rem;}
+ .menu-list .menu-desc{font-size:.85rem;line-height:1.45;}
+ .pair{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .tabs4{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .toggle{font-size:.85rem;}
+ .contact-form{gap:14px 10px;}
+ .brand{overflow-wrap:anywhere;}
+ .footer-links a{overflow-wrap:anywhere;}
+ .result{padding:24px;}
+}
+
+@media(max-width:700px){
+ .choices{align-items:stretch;}
+ .hero-grid .hero-photo{min-width:0;}
+}
+.toggle{min-width:0;overflow-wrap:normal;}
+.footer-bottom{flex-wrap:wrap;}
+
+
+:root{--radius:2px;}
+h1,h2,h3,.brand,.big,.price,.ticket{font-weight:400;}
+h1,h2{letter-spacing:-.025em;}
+h1{text-transform:uppercase;}
+.site-header{border-top:8px solid var(--ink);border-bottom:1px solid var(--ink);}
+.brand{font-size:1.35rem;letter-spacing:-.02em;}
+.hero{padding-top:32px;padding-bottom:48px;}
+.hero-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px;}
+.hero h1{grid-column:1/-1;font-size:clamp(3.4rem,6.6vw,6.4rem);line-height:1;margin:0;}
+.hero-photo{height:430px;border:0;}
+.hero-photo img{object-position:center 45%;filter:sepia(.18);}
+.hero-copy{background:var(--ink);color:var(--bg);padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;}
+.hero-copy :focus-visible{outline-color:var(--bg);box-shadow:0 0 0 3px var(--ink);}
+.btn{border-width:2px;}
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:3px double var(--bg);}
+.board article{display:flex;justify-content:space-between;gap:20px;padding:28px 0;border-bottom:1px solid color-mix(in srgb,var(--bg) 50%,transparent);}
+.board article:nth-child(odd){padding-right:36px;border-right:1px solid color-mix(in srgb,var(--bg) 35%,transparent);}
+.board article:nth-child(even){padding-left:36px;}
+.board h3{font-size:1.65rem;}
+.board p{margin:0;}.board h3+p{margin-top:10px;}
+.board .ticket{font-size:2rem;line-height:1;text-align:right;white-space:nowrap;}
+.ticket span{display:block;font-family:Arial,sans-serif;font-size:.82rem;margin-top:10px;}
+.receipt{border:8px solid var(--ink);outline:2px solid var(--ink);outline-offset:4px;}
+.booking .result .big{font-size:clamp(2.4rem,4vw,3.6rem);}
+#booking .toggle[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);}
+.gallery figure{padding:7px;background:var(--bg);}
+.gallery figcaption{color:var(--ink);padding:10px 3px 2px;}
+.process h3{font-size:1.35rem;}
+@media(max-width:1000px){
+ .hero{padding-top:24px;padding-bottom:0;}
+ .hero-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;}
+ .hero h1{font-size:clamp(2.6rem,6.4vw,4.8rem);}
+ .hero-photo{height:320px;}
+ .hero-copy{padding:24px;}
+ .board article:nth-child(odd){padding-right:16px;}
+ .board article:nth-child(even){padding-left:16px;}
+}
+@media(max-width:700px){
+ .hero{padding-top:18px;}
+ .hero h1{font-size:2.35rem;line-height:1.04;}
+ .hero-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+ .hero-photo{height:250px;}
+ .hero-photo img{object-position:68% center;}
+ .hero-copy{padding:14px;}
+ .hero-copy .lead{font-size:.86rem;line-height:1.4;margin-bottom:14px;}
+ .hero .btn{padding:9px 10px;font-size:.82rem;width:100%;}
+ .board{gap:0 12px;}
+ .board article,.board article:nth-child(odd),.board article:nth-child(even){padding:18px 0;border-right:0;flex-direction:column;justify-content:flex-start;gap:12px;}
+ .board h3{font-size:1.2rem;}
+ .board h3+p{font-size:.84rem;line-height:1.45;}
+ .board .ticket{text-align:left;font-size:1.6rem;margin-top:auto;}
+ .ticket span{display:inline;margin-left:6px;}
+ .receipt{border-width:4px;outline-offset:3px;}
+ .process h3{font-size:1.08rem;}
+}
+
+
+.hero h1{overflow-wrap:normal;}
+body .hosp-switcher-bar{background:var(--bg);}
+@media(max-width:700px){
+ .intro{grid-template-columns:1fr;gap:12px;margin-bottom:26px;}
+ .intro h2{font-size:2.15rem;line-height:1.05;overflow-wrap:break-word;}
+ .intro p{font-size:.95rem;max-width:60ch;}
+}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;transform-style:flat;}}
+</style>
+</head>
+<body class="has-hosp-switcher">
+<a class="skip-link" href="#main-content">Skip To Main Content</a>
+<header class="site-header"><div class="container header-inner">
+<a class="brand" href="#main-content">Lantern And Blade</a>
+<nav class="nav" aria-label="Lantern And Blade Navigation"><a href="#services">Prices</a><a href="#booking">Book A Chair</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main id="main-content">
+
+<section class="hero" aria-labelledby="hero-title">
+<div class="container hero-grid">
+ <h1 id="hero-title">A Proper Cut. No Rush.</h1>
+ <div class="hero-photo"><img src="/webdesign/assets/img/salon-boutique/barber-hero.webp" alt="Barber standing behind a client in a brick-walled barbershop" width="1440" height="900" fetchpriority="high"></div>
+ <div class="hero-copy"><p class="lead">Clipper cuts, scissor cuts, beard trims, and hot towel shaves. Pick your time and take a seat when you get here.</p>
+ <a class="btn" href="#booking">Choose A Barber Time</a></div>
+</div></section>
+
+<section id="services" class="section inv" aria-labelledby="services-heading"><div class="container">
+<div class="intro"><h2 id="services-heading">Barber Price List</h2><p>Sample prices for this fictional barbershop. Add a straight razor neckline finish to any haircut at no extra charge.</p></div>
+<div class="board">
+<article><div><h3>Classic Haircut</h3><p>Consultation, clipper or scissor work, and a styled finish.</p></div><p class="ticket">$35 <span>30 Min</span></p></article>
+<article><div><h3>Cut And Beard</h3><p>A full haircut followed by a beard trim and lined edges.</p></div><p class="ticket">$55 <span>45 Min</span></p></article>
+<article><div><h3>Beard Trim</h3><p>Shape the beard with clippers and scissors, then shave the neck.</p></div><p class="ticket">$25 <span>20 Min</span></p></article>
+<article><div><h3>Hot Towel Shave</h3><p>A straight razor shave with warm towels and a cooling finish.</p></div><p class="ticket">$40 <span>40 Min</span></p></article>
+</div></div></section>
+
+<section id="booking" class="section" aria-labelledby="booking-heading"><div class="container">
+<div class="intro"><h2 id="booking-heading">Take A Seat In The Chair</h2><p>Choose a service, a day, and an available time on this sample schedule.</p></div>
+<div class="split booking">
+<div class="fields">
+ <div class="field"><label for="barber-service">Service</label><select id="barber-service"><option value="0">Classic Haircut, $35</option><option value="1">Cut And Beard, $55</option><option value="2">Beard Trim, $25</option><option value="3">Hot Towel Shave, $40</option></select></div>
+ <fieldset><legend>Day</legend><div class="tabs4"><button type="button" class="toggle" data-day="Tuesday" aria-pressed="true">Tuesday</button><button type="button" class="toggle" data-day="Wednesday" aria-pressed="false">Wednesday</button><button type="button" class="toggle" data-day="Thursday" aria-pressed="false">Thursday</button><button type="button" class="toggle" data-day="Friday" aria-pressed="false">Friday</button></div></fieldset>
+ <fieldset><legend>Time</legend><div class="tabs4" id="slots"></div></fieldset>
+</div>
+<div class="result receipt">
+<div aria-live="polite" aria-atomic="true"><h3 id="book-service">Classic Haircut</h3>
+<p class="big" id="book-time">9:00 AM</p>
+<dl class="dl"><div><dt>Day</dt><dd id="book-day">Tuesday</dd></div><div><dt>Price</dt><dd id="book-price">$35</dd></div><div><dt>Duration</dt><dd id="book-duration">30 Minutes</dd></div></dl></div>
+<a class="btn" id="book-use" href="#contact">Request This Time</a>
+<p class="fine">Sample times only. Crossed-out times are marked as taken. This preview does not reserve a real appointment.</p>
+</div>
+</div>
+<noscript><div><p>JavaScript is off. Sample appointment times begin at 9:00 AM, Tuesday through Friday. Use the contact details to ask about a visit.</p></div></noscript>
+</div></section>
+
+<section id="visit" class="section" aria-labelledby="visit-heading"><div class="container split prose"><div><h2 id="visit-heading">In The Barber Chair</h2><p class="lead">You don't need to know the guard numbers. Tell your barber how short you want the sides and how much to leave on top.</p></div><ol class="process"><li><h3>Describe The Cut</h3><p>Bring a reference photo or explain what you liked and disliked about your last haircut.</p></li><li><h3>Choose Your Finish</h3><p>Ask for a matte product, a little shine, or nothing at all. We'll show you how to style it.</p></li><li><h3>Check Before You Go</h3><p>You'll see the back and sides in a hand mirror. Speak up if anything needs another pass.</p></li></ol></div></section>
+
+<section id="gallery" class="section inv" aria-labelledby="gallery-heading"><div class="container">
+<h2 id="gallery-heading">Along The Barber Mirrors</h2>
+<p class="photo-note">Sample concept photography from Pexels, for preview only.</p>
+<div class="grid4 gallery"><figure><img src="/webdesign/assets/img/salon-boutique/barber-g1.webp" alt="Barber cutting a client's hair in a shop with a decorated wall" width="640" height="480" loading="lazy" decoding="async"><figcaption>A Clipper Cut In Progress</figcaption></figure><figure><img src="/webdesign/assets/img/salon-boutique/barber-g2.webp" alt="Barber trimming the beard of a client reclining in a chair" width="640" height="480" loading="lazy" decoding="async"><figcaption>Shaping A Beard</figcaption></figure><figure><img src="/webdesign/assets/img/salon-boutique/barber-g3.webp" alt="Barber shaving a client beside the shop window" width="640" height="480" loading="lazy" decoding="async"><figcaption>Straight Razor Shaving</figcaption></figure><figure><img src="/webdesign/assets/img/salon-boutique/barber-g4.webp" alt="Scissors and a razor laid out on a wooden counter" width="640" height="480" loading="lazy" decoding="async"><figcaption>Tools At The Station</figcaption></figure></div></div></section>
+
+<section class="section" aria-labelledby="groups-heading"><div class="container split">
+<div><h2 id="groups-heading">Bring Someone Along</h2><p class="lead">Booking for a parent and child, a pair of friends, or a wedding party? Include everyone in one request.</p></div>
+<ul class="process">
+<li><h3>Kids' Haircuts</h3><p>Bring a favorite toy or book for younger clients. Tell us if your child prefers scissors to clippers.</p></li>
+<li><h3>Wedding Parties</h3><p>Let us know how many people need cuts or shaves and what time everyone needs to leave.</p></li>
+</ul>
+</div></section>
+
+<section id="reviews" class="section" aria-labelledby="reviews-heading"><div class="container">
+<div class="intro"><h2 id="reviews-heading">Sample Client Reviews</h2><p>These are sample content placeholders for a fictional business, not actual client reviews. A live build uses verified reviews and a dedicated <a href="/webdesign/reviews/">Reviews</a> page.</p></div>
+<div class="review-grid"><figure class="review-item"><p>Sample review slot about explaining a preferred fade.</p><p class="review-label">Sample Review Slot</p></figure><figure class="review-item"><p>Sample review slot about a beard trim between haircuts.</p><p class="review-label">Sample Review Slot</p></figure><figure class="review-item"><p>Sample review slot about bringing a child for a haircut.</p><p class="review-label">Sample Review Slot</p></figure><figure class="review-item"><p>Sample review slot about arriving for a scheduled appointment.</p><p class="review-label">Sample Review Slot</p></figure></div></div></section>
+
+<section id="questions" class="section " aria-labelledby="faq-heading"><div class="container split">
+<div><h2 id="faq-heading">Barbershop Questions</h2><p>Have a question about a specific cut? Add it to your appointment request.</p></div><div><details><summary>Do You Take Walk-Ins?</summary><p>Scheduled appointments come first. Send a request if you need to know whether there's room for a walk-in.</p></details><details><summary>What If My Skin Is Sensitive To Shaving?</summary><p>Tell your barber before the appointment. They can adjust the technique or use clippers instead.</p></details><details><summary>Can I Change My Appointment?</summary><p>Let the shop know as soon as you can so another client can use the time.</p></details></div></div></section>
+
+<section id="contact" class="section inv" aria-labelledby="contact-heading"><div class="container split">
+<div><h2 id="contact-heading">Request Your Barber Appointment</h2><p class="lead">Include your preferred time and a short description of the cut you want.</p><p class="fine">This is a preview form. Nothing you enter is sent or stored.</p></div>
+<form class="contact-form" data-preview-form>
+<div class="field"><label for="cf-name">Your Name</label><input id="cf-name" name="name" autocomplete="name" required></div>
+<div class="field"><label for="cf-city">City Or ZIP Code</label><input id="cf-city" name="city" autocomplete="postal-code" required></div>
+<div class="field wide"><label for="cf-service">What Brings You In</label><select id="cf-service" name="service"><option>Classic Haircut</option><option>Cut And Beard</option><option>Beard Trim</option><option>Hot Towel Shave</option><option>Group Appointment</option></select></div>
+<div class="field wide"><label for="cf-email">Email Address</label><input id="cf-email" name="email" type="email" autocomplete="email" required></div>
+<div class="field wide"><label for="cf-notes">Your Notes</label><textarea id="cf-notes" name="notes" rows="3"></textarea></div>
+<button type="submit" class="btn wide" style="justify-self:start">Request Barber Appointment</button>
+<p class="preview-status wide" aria-live="polite"></p>
+</form></div></section>
+
+</main>
+<footer class="site-footer"><div class="container">
+<div class="footer-grid">
+<div><p class="footer-brand">Lantern And Blade</p><p class="footer-note">Fictional sample concept built by Riva Strategies, a digital marketing and web development firm, to demonstrate the Straight Razor style.</p></div>
+<div><h2 class="footer-heading">Barbershop Navigation</h2><ul class="footer-links"><li><a href="#services">Prices</a></li><li><a href="#booking">Book A Chair</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#contact">Contact</a></li></ul></div>
+<div><h2 class="footer-heading">Design Menu</h2><ul class="footer-links">
+<li><a href="/webdesign/salon-boutique/">All 4 Salon And Boutique Styles</a></li>
+<li><a href="/webdesign/">Back To Design Menu</a></li>
+<li><a href="tel:+18329050570">Riva Direct: 832-905-0570</a></li>
+</ul></div>
+<div><h2 class="footer-heading">Compliance</h2><ul class="footer-links">
+<li><a href="https://rivastrategies.com/privacy-policy/">Privacy Policy</a></li>
+<li><a href="https://rivastrategies.com/terms/">Terms Of Service</a></li>
+<li><a href="https://rivastrategies.com/accessibility/">Accessibility Statement</a></li>
+</ul></div>
+</div>
+<div class="footer-bottom"><span>Straight Razor Style Preview (Noindex)</span>
+<a class="built-by" href="https://rivastrategies.com"><img src="/webdesign/assets/img/riva-logo-dark.webp" alt="Riva Strategies Logo" width="55" height="20" style="height:20px;width:auto;"><span>Built By Riva Strategies</span></a>
+</div></div></footer>
+<nav class="hosp-switcher-bar" aria-label="Salon And Boutique Style Switcher"><a class="hosp-switcher-link hosp-switcher-link--home" href="/webdesign/">Back To Design Menu</a><a class="hosp-switcher-link switch-all" href="/webdesign/salon-boutique/">All 4 Styles</a><a class="hosp-switcher-link" href="/webdesign/salon-boutique/velvet-comb/">Velvet Comb</a><a class="hosp-switcher-link" href="/webdesign/salon-boutique/straight-razor/" aria-current="page">Straight Razor</a><a class="hosp-switcher-link" href="/webdesign/salon-boutique/blue-hanger/">Blue Hanger</a><a class="hosp-switcher-link" href="/webdesign/salon-boutique/jelly-pop/">Jelly Pop</a></nav>
+<aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Cookie Consent" hidden>
+<p>This preview uses strictly necessary storage only. No analytics or tracking scripts fire unless you select Accept.</p>
+<div class="cookie-actions">
+<button type="button" class="cookie-btn" data-consent="decline">Decline</button>
+<button type="button" class="cookie-btn cookie-btn--accept" data-consent="accept">Accept</button>
+</div>
+</aside>
+<script src="/webdesign/assets/shared.js" defer></script>
+<script>
+(()=>{
+ const bar=document.querySelector(".hosp-switcher-bar");
+ if(bar){
+  const fit=()=>document.documentElement.style.setProperty("--switch-h",Math.ceil(bar.getBoundingClientRect().height)+"px");
+  fit();
+  if("ResizeObserver" in window)new ResizeObserver(fit).observe(bar);
+  window.addEventListener("resize",fit);
+ }
+})();
+</script>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const money=n=>"$"+Math.round(n).toLocaleString("en-US");
+
+function useSelection(value,option){
+ if(option){const sel=$("cf-service");if([...sel.options].some(o=>o.value===option))sel.value=option;}
+ $("cf-notes").value=value;
+}
+
+const barber=[["Classic Haircut",35,30],["Cut And Beard",55,45],["Beard Trim",25,20],["Hot Towel Shave",40,40]];
+const times=["9:00 AM","10:00 AM","11:00 AM","12:00 PM","1:00 PM","2:00 PM","3:00 PM","4:00 PM"];
+const taken={Tuesday:[1,5],Wednesday:[0,3,6],Thursday:[2,4],Friday:[1,3,7]};
+let day="Tuesday",slot=0;
+function renderBooking(){
+ const sv=barber[+$("barber-service").value];
+ const unavailable=i=>taken[day].includes(i)||(sv[2]>30&&i===7);
+ if(unavailable(slot))slot=times.findIndex((t,i)=>!unavailable(i));
+ $("slots").innerHTML=times.map((t,i)=>'<button type="button" class="toggle" data-slot="'+i+'" aria-pressed="'+(i===slot)+'"'+(unavailable(i)?' disabled aria-label="'+t+', Unavailable"':'')+'>'+t+'</button>').join("");
+ $("book-service").textContent=sv[0];$("book-time").textContent=times[slot];$("book-day").textContent=day;
+ $("book-price").textContent=money(sv[1]);$("book-duration").textContent=sv[2]+" Minutes";
+}
+document.querySelectorAll("[data-day]").forEach(b=>b.addEventListener("click",()=>{
+ day=b.dataset.day;document.querySelectorAll("[data-day]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));renderBooking();
+}));
+$("slots").addEventListener("click",e=>{
+ const b=e.target.closest("[data-slot]");if(!b||b.disabled)return;
+ slot=+b.dataset.slot;renderBooking();$("slots").querySelector('[data-slot="'+slot+'"]').focus();
+});
+$("barber-service").addEventListener("change",renderBooking);
+$("book-use").addEventListener("click",()=>{const sv=barber[+$("barber-service").value];useSelection(sv[0]+" on "+day+" at "+times[slot]+".",sv[0]);});
+renderBooking();
+
+})();
+</script>
+</body>
+</html>
