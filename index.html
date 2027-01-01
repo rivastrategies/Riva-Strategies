@@ -1303,7 +1303,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2 id="showcase-heading">See How Riva Designs And Engineers For Your Industry</h2>
-          <p id="showcase-intro">Prospects should not have to guess what our firm can build for their category. Inspect live multi-section concepts from the Riva Design Menu across <span data-vertical-count-word>twelve</span> specialized verticals.</p>
+          <p id="showcase-intro">Prospects should not have to guess what our firm can build for their category. Inspect live multi-section concepts from the Riva Design Menu across <span data-vertical-count-word>thirteen</span> specialized verticals.</p>
         </div>
 
         <div class="vertical-tabs" role="tablist" aria-label="Industry Vertical Showcase">
@@ -1319,6 +1319,7 @@
           <button class="vertical-tab" type="button" role="tab" aria-selected="false" data-vertical="homeservices">Home Services</button>
           <button class="vertical-tab" type="button" role="tab" aria-selected="false" data-vertical="fitness">Fitness And Wellness</button>
           <button class="vertical-tab" type="button" role="tab" aria-selected="false" data-vertical="salon">Salon And Boutique</button>
+          <button class="vertical-tab" type="button" role="tab" aria-selected="false" data-vertical="petcare">Pet Care</button>
         </div>
 
         <div class="showcase-stage" role="tabpanel" aria-live="polite">
@@ -1392,6 +1393,10 @@
           <a class="vertical-index-link" href="/webdesign/salon-boutique/" target="_blank" rel="noopener noreferrer">
             <strong>Salon And Boutique Menu</strong>
             <span>Salons, barbershops, boutiques, nails</span>
+          </a>
+          <a class="vertical-index-link" href="/webdesign/pet-care/" target="_blank" rel="noopener noreferrer">
+            <strong>Pet Care Menu</strong>
+            <span>Veterinary, boarding, grooming, hospitals</span>
           </a>
           <a class="vertical-index-link" href="/webdesign/" target="_blank" rel="noopener noreferrer">
             <strong>Full Design Menu</strong>
@@ -2015,11 +2020,26 @@
           liveText: 'Open Salon And Boutique Menu',
           divUrl: '/industries/retail-ecommerce/',
           divText: 'Explore Sector Practice'
+        },
+        petcare: {
+          img: '/assets/redesign/pet-care-hero.webp',
+          alt: 'Two veterinary staff members examining a brown dog on a clinic table',
+          title: 'Pet Care Concepts',
+          desc: 'Websites for veterinary clinics, boarding and daycare resorts, mobile groomers, and animal hospitals, with vaccine schedules, stay estimates, and care path guides.',
+          specs: [
+            ['Design Directions', 'Four Distinct Visual Systems'],
+            ['Signature Focus', 'Appointments, Boarding And Grooming'],
+            ['Sector Practice', 'Veterinary, Boarding And Grooming']
+          ],
+          liveUrl: '/webdesign/pet-care/',
+          liveText: 'Open Pet Care Menu',
+          divUrl: '/industries/healthcare-medical/',
+          divText: 'Explore Sector Practice'
         }
       };
 
       var verticalCount = document.querySelectorAll('.vertical-tab').length;
-      var verticalCountWords = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+      var verticalCountWords = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen'];
       var verticalCountWord = verticalCountWords[verticalCount] || String(verticalCount);
       document.querySelectorAll('[data-vertical-count-word]').forEach(function (el) {
         el.textContent = verticalCountWord;
